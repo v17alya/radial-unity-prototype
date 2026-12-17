@@ -45,9 +45,9 @@ namespace RadialPrototype.Game.Vortex
         {
             Vector3 center = _vortex.WorldPosition;
 
-            // A popped balloon ends the run: nothing more breaks off or is eaten until the retry, and what
-            // already broke off comes to rest.
-            float power = _flight.IsPopped ? 0f : _vortex.Power;
+            // The vortex works only while the balloon climbs: before the launch, after a pop and past the finish
+            // nothing breaks off or is eaten, and what already broke off comes to rest.
+            float power = _flight.IsFlying ? _vortex.Power : 0f;
             if (power > 0f)
             {
                 Detach(center, power);

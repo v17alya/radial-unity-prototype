@@ -8,8 +8,8 @@ namespace RadialPrototype.Game.Obstacles
 {
     /// <summary>
     /// Anything the balloon must not touch. It remembers where it was placed so a retry puts it back, and moves
-    /// by its behaviours through a kinematic body, so it pushes loose obstacles instead of passing through them.
-    /// A loose obstacle (a dynamic body) ignores behaviours: physics moves it.
+    /// by its behaviours through a kinematic body, so it pushes falling obstacles instead of passing through
+    /// them. A falling obstacle (a dynamic body) ignores behaviours: physics moves it.
     /// </summary>
     [AddComponentMenu(GameMenus.Root + "Obstacle")]
     public sealed class Obstacle : MonoBehaviour
@@ -30,11 +30,32 @@ namespace RadialPrototype.Game.Obstacles
         /// </summary>
         public bool IsMoving => _behaviours.Count > 0 && (_body == null || _body.isKinematic);
 
-        public void SetBehaviours(IReadOnlyList<ObstacleBehaviour> behaviours)
+        internal IReadOnlyList<ObstacleBehaviour> Behaviours => _behaviours;
+
+        /// <summary>
+        /// Sets where the obstacle stands and how it moves, and puts it there whole, as at the start of a run.
+        /// </summary>
+        public void Place(Vector3 position, Quaternion rotation, IReadOnlyList<ObstacleBehaviour> behaviours)
         {
             _behaviours.Clear();
             _behaviours.AddRange(behaviours);
             Prepare();
+            _placedPosition = position;
+            _placedRotation = rotation;
+            Restart(0f);
+        }
+
+        /// <summary>
+        /// Takes the obstacle out of play, whole, with every broken-off piece back in it.
+        /// </summary>
+        public void Store()
+        {
+            if (_fracturable != null)
+            {
+                _fracturable.Restore();
+            }
+
+            gameObject.SetActive(false);
         }
 
         /// <summary>
@@ -94,7 +115,8 @@ namespace RadialPrototype.Game.Obstacles
             Prepare();
         }
 
-        // Runs once, before anything moves the obstacle: what it finds here is its placement.
+        // Runs once, before anything moves the obstacle: what it finds here is its placement until Place says
+        // otherwise.
         private void Prepare()
         {
             if (!_isPlaced)

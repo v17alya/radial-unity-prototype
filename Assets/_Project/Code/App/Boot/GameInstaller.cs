@@ -1,6 +1,7 @@
 using RadialPrototype.Game.Balloon;
 using RadialPrototype.Game.Controls;
 using RadialPrototype.Game.Debris;
+using RadialPrototype.Game.Levels;
 using RadialPrototype.Game.Obstacles;
 using RadialPrototype.Game.Playfield;
 using RadialPrototype.Game.Scoring;
@@ -36,7 +37,10 @@ namespace RadialPrototype.App.Boot
         private CameraRig _cameraRig = null!;
 
         [SerializeField]
-        private SceneObstacles _sceneObstacles = null!;
+        private LevelConfig _levelConfig = null!;
+
+        [SerializeField]
+        private LevelRoot _levelRoot = null!;
 
         public void InstallBindings(ContainerBuilder containerBuilder)
         {
@@ -45,7 +49,8 @@ namespace RadialPrototype.App.Boot
             containerBuilder.RegisterValue(_balloonView, new[] { typeof(BalloonView), typeof(IBalloonContact) });
             containerBuilder.RegisterValue(_vortexView);
             containerBuilder.RegisterValue(_cameraRig);
-            containerBuilder.RegisterValue(_sceneObstacles);
+            containerBuilder.RegisterValue(_levelConfig);
+            containerBuilder.RegisterValue(_levelRoot);
 
             // The ticker runs in registration order: input, then the climb, then what reads both.
             containerBuilder.RegisterType(typeof(PointerDrag), new[] { typeof(IDragInput), typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
@@ -59,6 +64,8 @@ namespace RadialPrototype.App.Boot
             containerBuilder.RegisterType(typeof(LoosePieces), new[] { typeof(LoosePieces), typeof(IRestartable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(VortexAttractor), new[] { typeof(VortexAttractor), typeof(IFixedTickable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(RunScore), new[] { typeof(RunScore), typeof(IRestartable) }, Lifetime.Singleton, Resolution.Eager);
+            containerBuilder.RegisterType(typeof(ObstaclePool), new[] { typeof(ObstaclePool) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(LevelRun), new[] { typeof(LevelRun) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(GameSession), new[] { typeof(GameSession), typeof(ITickable) }, Lifetime.Singleton, Resolution.Eager);
         }
     }

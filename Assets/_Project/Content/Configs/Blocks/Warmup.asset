@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6acb40b62633249afb9c9276d49d0fc7, type: 3}
+  m_Name: Warmup
+  m_EditorClassIdentifier: RadialPrototype.Game::RadialPrototype.Game.Levels.BlockConfig
+  _difficulty: 0
+  _length: 28
+  _placements:
+  - _obstacle: {fileID: 11400000, guid: 066e58009c9944c1fa0a678a700e6e3e, type: 2}
+    _position: {x: -1.2, y: 3}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: 34813a01c13ca4b2394ee24dac25f884, type: 2}
+    _position: {x: 1.4, y: 8}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
+    _position: {x: 0, y: 13}
+    _angle: 15
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: 066e58009c9944c1fa0a678a700e6e3e, type: 2}
+    _position: {x: 1, y: 18}
+    _angle: 180
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
+    _position: {x: -0.8, y: 23}
+    _angle: -20
+    _behaviours: []
+  references:
+    version: 2
+    RefIds: []
