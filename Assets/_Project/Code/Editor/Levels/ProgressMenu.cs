@@ -15,6 +15,7 @@ namespace RadialPrototype.Editor.Levels
             PlayerPrefs.DeleteKey(PlayerPrefsProgress.LevelKey);
             PlayerPrefs.DeleteKey(PlayerPrefsProgress.ScoreKey);
             PlayerPrefs.DeleteKey(PlayerPrefsProgress.BestKey);
+            PlayerPrefs.DeleteKey(PlayerPrefsProgress.LevelBestKey);
             PlayerPrefs.Save();
         }
     }

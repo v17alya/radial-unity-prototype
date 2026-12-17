@@ -16,5 +16,10 @@ namespace RadialPrototype.Game.Progress
         int Score { get; set; }
 
         int Best { get; set; }
+
+        /// <summary>
+        /// How far the best attempt at the current level climbed, from 0 to 1.
+        /// </summary>
+        float LevelBest { get; set; }
     }
 }

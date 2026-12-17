@@ -14,5 +14,7 @@ namespace RadialPrototype.Game.Tests
         public int Score { get; set; }
 
         public int Best { get; set; }
+
+        public float LevelBest { get; set; }
     }
 }
