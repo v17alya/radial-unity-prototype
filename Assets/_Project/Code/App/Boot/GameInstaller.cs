@@ -1,3 +1,4 @@
+using RadialPrototype.Game.Audio;
 using RadialPrototype.Game.Balloon;
 using RadialPrototype.Game.Controls;
 using RadialPrototype.Game.Debris;
@@ -58,6 +59,12 @@ namespace RadialPrototype.App.Boot
         private EffectsView _effectsView = null!;
 
         [SerializeField]
+        private AudioConfig _audioConfig = null!;
+
+        [SerializeField]
+        private AudioView _audioView = null!;
+
+        [SerializeField]
         private UIDocument _screens = null!;
 
         [SerializeField]
@@ -75,6 +82,8 @@ namespace RadialPrototype.App.Boot
             containerBuilder.RegisterValue(_sceneryConfig);
             containerBuilder.RegisterValue(_skyView);
             containerBuilder.RegisterValue(_effectsView);
+            containerBuilder.RegisterValue(_audioConfig);
+            containerBuilder.RegisterValue(_audioView, new[] { typeof(IAudioOutput) });
             containerBuilder.RegisterValue(_screens);
             containerBuilder.RegisterValue(_scorePopupConfig);
 
@@ -105,6 +114,7 @@ namespace RadialPrototype.App.Boot
             containerBuilder.RegisterType(typeof(SilentHaptics), new[] { typeof(IHaptics) }, Lifetime.Singleton, Resolution.Lazy);
 #endif
             containerBuilder.RegisterType(typeof(HapticsPresenter), new[] { typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(AudioPresenter), new[] { typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
 
             // Screens read the game after it has ticked.
             containerBuilder.RegisterType(typeof(ScreenRouter), new[] { typeof(ILateTickable) }, Lifetime.Singleton, Resolution.Lazy);

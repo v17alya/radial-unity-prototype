@@ -21,3 +21,8 @@ Every push runs the repository checks in `scripts/ci/`: meta files, GUIDs, LFS, 
 
 ## Docs
 Third-party packages and their licences are listed in `docs/dependencies.md`.
+
+## Credits
+- Sounds: Kenney (https://kenney.nl), CC0.
+- Music: "Happy Lullaby (song17)" by cynicmusic, CC0 (https://opengameart.org/content/happy-lullaby-song17).
+- Font: Montserrat, SIL Open Font License 1.1; the licence sits next to the font.
