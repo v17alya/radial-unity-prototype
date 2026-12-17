@@ -1,6 +1,7 @@
 using System;
 using NUnit.Framework;
 using RadialPrototype.Game.Fracture;
+using RadialPrototype.Game.Playfield;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -42,6 +43,12 @@ namespace RadialPrototype.Game.Tests
         [TearDown]
         public void TearDown()
         {
+            // A detached piece has left the root, so it goes on its own.
+            foreach (BoxCollider collider in _colliders)
+            {
+                Object.DestroyImmediate(collider.gameObject);
+            }
+
             Object.DestroyImmediate(_root);
         }
 
@@ -95,6 +102,39 @@ namespace RadialPrototype.Game.Tests
             Assert.That(_whole.enabled, Is.True);
             Assert.That(_colliders, Has.All.Property(nameof(Collider.enabled)).True);
             Assert.That(_renderers, Has.All.Property(nameof(Renderer.enabled)).False);
+        }
+
+        [Test]
+        public void ADetachedPieceLeavesTheObstacleButStaysAlive()
+        {
+            _root.transform.position = new Vector3(0f, 3f, 0f);
+
+            Transform piece = _fracturable.Detach(1);
+
+            Assert.That(piece.parent, Is.Null);
+            Assert.That(piece.position, Is.EqualTo(new Vector3(0.5f, 3f, 0f)));
+            Assert.That(piece.gameObject.layer, Is.EqualTo(GameLayers.LoosePiece));
+            Assert.That(_fracturable.IsDetached(1), Is.True);
+            Assert.That(_fracturable.TryGetPiece(_colliders[1], out _), Is.True);
+            Assert.That(_fracturable.AliveCount, Is.EqualTo(3));
+            Assert.That(_whole.enabled, Is.False);
+            Assert.That(_renderers, Has.All.Property(nameof(Renderer.enabled)).True);
+        }
+
+        [Test]
+        public void RestoreBringsADetachedPieceHome()
+        {
+            Transform piece = _fracturable.Detach(2);
+            piece.SetPositionAndRotation(new Vector3(9f, 9f, 0f), Quaternion.Euler(0f, 0f, 45f));
+            _fracturable.Capture(2);
+
+            _fracturable.Restore();
+
+            Assert.That(piece.parent, Is.EqualTo(_root.transform));
+            Assert.That(piece.localPosition, Is.EqualTo(new Vector3(1f, 0f, 0f)));
+            Assert.That(piece.localRotation, Is.EqualTo(Quaternion.identity));
+            Assert.That(piece.gameObject.layer, Is.EqualTo(GameLayers.Obstacle));
+            Assert.That(_fracturable.IsDetached(2), Is.False);
         }
     }
 }

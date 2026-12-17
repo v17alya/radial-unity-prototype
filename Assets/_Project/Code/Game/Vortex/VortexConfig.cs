@@ -34,26 +34,27 @@ namespace RadialPrototype.Game.Vortex
 
         [SerializeField]
         [Min(0.05f)]
-        [Tooltip("Loose obstacles inside this circle are pulled in and spun, world units.")]
-        private float _pullRadius = 2.6f;
+        [Tooltip("A piece that touches this circle breaks off its obstacle and starts to slide in, world units. Keep it just outside the core.")]
+        private float _detachRadius = 1.15f;
+
+        [SerializeField]
+        [Min(0.05f)]
+        [Tooltip("Broken-off pieces inside this circle slide towards the centre, world units.")]
+        private float _pullRadius = 1.8f;
 
         [SerializeField]
         [Min(0f)]
-        [Tooltip("Pull towards the centre at the core's edge, m/s². It fades to zero at the pull radius.")]
-        private float _pullAcceleration = 45f;
-
-        [SerializeField]
-        [Tooltip("Sideways pull that makes loose obstacles circle the vortex, m/s². Positive turns counter-clockwise.")]
-        private float _swirlAcceleration = 8f;
+        [Tooltip("How fast a broken-off piece slides in at the core's edge, world units per second. It fades to zero at the pull radius.")]
+        private float _suckSpeed = 5f;
 
         [SerializeField]
         [Min(0f)]
-        [Tooltip("How fast a loose obstacle loses speed away from the centre while in the pull, 1/s.")]
-        private float _outwardDamping = 12f;
+        [Tooltip("How fast a broken-off piece reaches its slide speed, or loses it once the vortex has left, m/s².")]
+        private float _suckResponse = 40f;
 
         [SerializeField]
-        [Tooltip("Spin given to loose obstacles, rad/s². Positive turns counter-clockwise.")]
-        private float _spinAcceleration = 14f;
+        [Tooltip("Spin given to broken-off pieces near the core, degrees per second. Positive turns counter-clockwise.")]
+        private float _spinSpeed = 360f;
 
         [Header("Power")]
         [SerializeField]
@@ -116,15 +117,15 @@ namespace RadialPrototype.Game.Vortex
 
         public float CoreRadius => _coreRadius;
 
+        public float DetachRadius => _detachRadius;
+
         public float PullRadius => _pullRadius;
 
-        public float PullAcceleration => _pullAcceleration;
+        public float SuckSpeed => _suckSpeed;
 
-        public float SwirlAcceleration => _swirlAcceleration;
+        public float SuckResponse => _suckResponse;
 
-        public float SpinAcceleration => _spinAcceleration;
-
-        public float OutwardDamping => _outwardDamping;
+        public float SpinSpeed => _spinSpeed;
 
         public float SwallowDuration => _swallowDuration;
 

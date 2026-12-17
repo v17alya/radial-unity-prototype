@@ -22,11 +22,11 @@ MonoBehaviour:
     height: 0.62
   _viewportStart: {x: 0.5, y: 0.55}
   _coreRadius: 0.85
-  _pullRadius: 2.6
-  _pullAcceleration: 45
-  _swirlAcceleration: 8
-  _outwardDamping: 12
-  _spinAcceleration: 14
+  _detachRadius: 1.15
+  _pullRadius: 1.8
+  _suckSpeed: 5
+  _suckResponse: 40
+  _spinSpeed: 360
   _fullPowerSpeed: 6
   _noPowerSpeed: 20
   _minPower: 0.25
