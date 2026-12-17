@@ -21,3 +21,19 @@ MonoBehaviour:
     width: 0.88
     height: 0.62
   _viewportStart: {x: 0.5, y: 0.55}
+  _coreRadius: 0.85
+  _pullRadius: 2.6
+  _pullAcceleration: 45
+  _swirlAcceleration: 8
+  _outwardDamping: 12
+  _spinAcceleration: 14
+  _fullPowerSpeed: 6
+  _noPowerSpeed: 20
+  _minPower: 0.25
+  _powerDropRate: 6
+  _powerRecoverRate: 0.8
+  _swallowDuration: 0.45
+  _funnelRadius: 1.2
+  _funnelDepth: 2.5
+  _swallowTurns: 1.25
+  _maxSwallowed: 1024

@@ -20,7 +20,9 @@ namespace RadialPrototype.Game.Vortex
         private readonly CameraRig _rig;
         private readonly VortexView _view;
         private readonly VortexMotion _motion;
+        private readonly VortexPower _power;
         private bool _isPlaced;
+        private bool _isMoving;
 
         public VortexController(VortexConfig config, IDragInput input, BalloonFlight flight, CameraRig rig, VortexView view)
         {
@@ -30,7 +32,23 @@ namespace RadialPrototype.Game.Vortex
             _rig = rig;
             _view = view;
             _motion = new VortexMotion(config.FollowRate);
+            _power = new VortexPower(config);
         }
+
+        /// <summary>
+        /// The vortex's centre in the world, as of this frame's tick.
+        /// </summary>
+        public Vector3 WorldPosition { get; private set; }
+
+        /// <summary>
+        /// How fast the vortex moved over the last frame, world units per second.
+        /// </summary>
+        public Vector3 Velocity { get; private set; }
+
+        /// <summary>
+        /// The vortex's strength this frame, from the config's minimum to 1; it falls while the vortex moves fast.
+        /// </summary>
+        public float Power => _power.Value;
 
         public void Tick(float deltaTime)
         {
@@ -51,8 +69,19 @@ namespace RadialPrototype.Game.Vortex
                 _motion.Drag(_input.Delta * (screenHeight * _config.DragScale));
             }
 
+            Vector2 before = _motion.Position;
             _motion.Tick(deltaTime);
-            _view.SetPosition(new Vector3(_motion.Position.x, _flight.Height + _motion.Position.y, 0f));
+            if (deltaTime > 0f)
+            {
+                _power.Tick((_motion.Position - before).magnitude / deltaTime, deltaTime);
+            }
+
+            var position = new Vector3(_motion.Position.x, _flight.Height + _motion.Position.y, 0f);
+            Velocity = _isMoving && deltaTime > 0f ? (position - WorldPosition) / deltaTime : Vector3.zero;
+            WorldPosition = position;
+            _isMoving = true;
+            _view.SetPosition(WorldPosition);
+            _view.Show(_power.Value, deltaTime);
         }
     }
 }
