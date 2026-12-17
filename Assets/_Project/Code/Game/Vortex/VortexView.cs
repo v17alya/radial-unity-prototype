@@ -36,6 +36,7 @@ namespace RadialPrototype.Game.Vortex
 
         private MaterialPropertyBlock? _block;
         private Color _rimColor = Color.white;
+        private Vector3 _baseScale = Vector3.one;
 
         public void SetPosition(Vector3 position)
         {
@@ -48,19 +49,27 @@ namespace RadialPrototype.Game.Vortex
         }
 
         /// <summary>
-        /// Spins the funnel and shows the vortex's power: a weak vortex shrinks, fades and turns slower.
+        /// Spins the funnel and shows the vortex's power: a weak vortex shrinks, fades and turns slower. Visibility
+        /// from 1 to 0 shrinks and fades the whole vortex away.
         /// </summary>
-        public void Show(float power, float deltaTime)
+        public void Show(float power, float visibility, float deltaTime)
         {
             float strength = Mathf.Clamp01(power);
+            float shown = Mathf.Clamp01(visibility);
             _funnel.Rotate(0f, 0f, _spinSpeed * Mathf.Lerp(0.3f, 1f, strength) * deltaTime, Space.Self);
             _funnel.localScale = Vector3.one * Mathf.Lerp(_weakScale, 1f, strength);
+            transform.localScale = _baseScale * Mathf.Lerp(0.5f, 1f, shown);
             _block ??= new MaterialPropertyBlock();
             _funnelRenderer.GetPropertyBlock(_block);
-            float alpha = Mathf.Lerp(_weakAlpha, 1f, strength);
+            float alpha = Mathf.Lerp(_weakAlpha, 1f, strength) * shown;
             _block.SetColor(s_baseColor, new Color(1f, 1f, 1f, alpha));
             _funnelRenderer.SetPropertyBlock(_block);
             Paint(_rim, new Color(_rimColor.r, _rimColor.g, _rimColor.b, alpha));
+        }
+
+        private void Awake()
+        {
+            _baseScale = transform.localScale;
         }
 
         private void Paint(Renderer target, Color color)

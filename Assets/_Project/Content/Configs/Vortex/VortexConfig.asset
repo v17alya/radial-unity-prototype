@@ -20,7 +20,7 @@ MonoBehaviour:
     y: 0.3
     width: 0.88
     height: 0.62
-  _viewportStart: {x: 0.5, y: 0.55}
+  _viewportStart: {x: 0.5, y: 0.62}
   _coreRadius: 0.62246186
   _detachRadius: 0.8421543
   _pullRadius: 1.3181546

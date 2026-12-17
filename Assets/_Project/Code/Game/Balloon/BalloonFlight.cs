@@ -5,13 +5,17 @@ using UnityEngine;
 namespace RadialPrototype.Game.Balloon
 {
     /// <summary>
-    /// The balloon's climb. It eases up to its speed after a launch. The camera, the vortex and the level all
-    /// measure from its height.
+    /// The balloon's climb. It eases up to its speed after a launch and slows down to stop on the finish. The
+    /// camera, the vortex and the level all measure from its height.
     /// </summary>
     public sealed class BalloonFlight : ITickable, IRestartable
     {
+        // The slowest the balloon gets while braking, as a share of its speed, so it still reaches the finish.
+        private const float CrawlShare = 0.1f;
+
         private readonly BalloonConfig _config;
         private float _flyingFor;
+        private float _stopHeight = float.PositiveInfinity;
 
         public BalloonFlight(BalloonConfig config)
         {
@@ -23,14 +27,18 @@ namespace RadialPrototype.Game.Balloon
         public bool IsFlying { get; private set; }
 
         /// <summary>
-        /// True from the moment the balloon is hit until the run restarts.
+        /// True from the moment the balloon reaches the finish until the run restarts.
         /// </summary>
-        public bool IsPopped { get; private set; }
+        public bool IsFinished { get; private set; }
 
-        public void Launch()
+        /// <summary>
+        /// Starts the climb; it slows down near the given height and stops on it.
+        /// </summary>
+        public void Launch(float stopHeight = float.PositiveInfinity)
         {
             IsFlying = true;
             _flyingFor = 0f;
+            _stopHeight = stopHeight;
         }
 
         public void Stop()
@@ -38,17 +46,17 @@ namespace RadialPrototype.Game.Balloon
             IsFlying = false;
         }
 
-        public void Pop()
+        public void Finish()
         {
             IsFlying = false;
-            IsPopped = true;
+            IsFinished = true;
         }
 
         public void Restart()
         {
             Height = 0f;
             IsFlying = false;
-            IsPopped = false;
+            IsFinished = false;
         }
 
         public void Tick(float deltaTime)
@@ -60,7 +68,14 @@ namespace RadialPrototype.Game.Balloon
 
             _flyingFor += deltaTime;
             float ramp = _config.LaunchRamp > 0f ? Mathf.Clamp01(_flyingFor / _config.LaunchRamp) : 1f;
-            Height += _config.RiseSpeed * Mathf.SmoothStep(0f, 1f, ramp) * deltaTime;
+            float speed = _config.RiseSpeed * Mathf.SmoothStep(0f, 1f, ramp);
+            float left = _stopHeight - Height;
+            if (left < _config.BrakeDistance)
+            {
+                speed *= Mathf.Max(CrawlShare, left / _config.BrakeDistance);
+            }
+
+            Height = Mathf.Min(_stopHeight, Height + (speed * deltaTime));
         }
     }
 }
