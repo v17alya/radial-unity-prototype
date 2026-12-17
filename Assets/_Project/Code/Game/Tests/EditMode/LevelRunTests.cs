@@ -3,6 +3,7 @@ using System.Linq;
 using NUnit.Framework;
 using RadialPrototype.Game.Levels;
 using RadialPrototype.Game.Obstacles;
+using RadialPrototype.Game.Progress;
 using UnityEngine;
 
 namespace RadialPrototype.Game.Tests
@@ -13,7 +14,7 @@ namespace RadialPrototype.Game.Tests
         private ObstacleConfig _kind = null!;
         private LevelRoot _root = null!;
         private ObstacleField _field = null!;
-        private FakeLevelProgress _progress = null!;
+        private FakeProgress _progress = null!;
 
         [SetUp]
         public void SetUp()
@@ -26,7 +27,7 @@ namespace RadialPrototype.Game.Tests
             _created.Add(root);
             _root = root.AddComponent<LevelRoot>();
             _field = new ObstacleField();
-            _progress = new FakeLevelProgress(1);
+            _progress = new FakeProgress(1);
         }
 
         [TearDown]

@@ -12,6 +12,8 @@ namespace RadialPrototype.Game.Playfield
         [SerializeField]
         private Camera _camera = null!;
 
+        public Camera Camera => _camera;
+
         public void Follow(float height)
         {
             transform.position = new Vector3(0f, height, 0f);
