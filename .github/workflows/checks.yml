@@ -1,0 +1,49 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Meta files
+        run: scripts/ci/check-meta-files.sh
+      - name: Duplicate GUIDs
+        if: ${{ !cancelled() }}
+        run: scripts/ci/check-duplicate-guids.sh
+      - name: Conflict markers
+        if: ${{ !cancelled() }}
+        run: scripts/ci/check-conflict-markers.sh
+      - name: Large files outside LFS
+        if: ${{ !cancelled() }}
+        run: scripts/ci/check-large-files.sh
+      - name: Tracked secrets
+        if: ${{ !cancelled() }}
+        run: scripts/ci/check-secrets.sh
+      - name: Namespaces
+        if: ${{ !cancelled() }}
+        run: python3 scripts/ci/check-namespaces.py
+      - name: Analyzer config of the areas
+        if: ${{ !cancelled() }}
+        run: scripts/ci/check-analyzer-config.sh
+      - name: Code policy
+        if: ${{ !cancelled() }}
+        run: python3 scripts/ci/check-code-policy.py
+
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: C# layout
+        run: scripts/ci/check-format.sh

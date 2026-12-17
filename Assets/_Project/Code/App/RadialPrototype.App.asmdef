@@ -1,0 +1,13 @@
+{
+  "name": "RadialPrototype.App",
+  "rootNamespace": "RadialPrototype.App",
+  "references": [
+    "RadialPrototype.Shared",
+    "RadialPrototype.UI",
+    "Reflex",
+    "PrimeTween.Runtime",
+    "RadialPrototype.Game"
+  ],
+  "includePlatforms": [],
+  "autoReferenced": false
+}

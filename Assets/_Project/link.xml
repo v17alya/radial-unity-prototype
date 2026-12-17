@@ -1,0 +1,12 @@
+<linker>
+  <!-- One entry per library that creates types by reflection, added with the library:
+  <assembly fullname="Library.Assembly">
+    <type fullname="Library.Namespace.Type" preserve="all" />
+  </assembly>
+  -->
+  <!-- The DI container builds the project's types by reflection: own runtime assemblies are kept whole. -->
+  <assembly fullname="RadialPrototype.Shared" preserve="all" />
+  <assembly fullname="RadialPrototype.Game" preserve="all" />
+  <assembly fullname="RadialPrototype.UI" preserve="all" />
+  <assembly fullname="RadialPrototype.App" preserve="all" />
+</linker>

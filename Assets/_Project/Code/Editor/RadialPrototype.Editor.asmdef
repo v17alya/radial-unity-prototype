@@ -1,0 +1,14 @@
+{
+  "name": "RadialPrototype.Editor",
+  "rootNamespace": "RadialPrototype.Editor",
+  "references": [
+    "RadialPrototype.Shared",
+    "RadialPrototype.Game",
+    "RadialPrototype.UI",
+    "RadialPrototype.App"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false
+}

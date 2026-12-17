@@ -1,0 +1,94 @@
+# Macros
+[attr]lfs filter=lfs diff=lfs merge=lfs -text
+[attr]unity-json text eol=lf linguist-language=json
+[attr]unity-yaml text merge=unityyamlmerge eol=lf linguist-language=yaml
+
+* text=auto
+
+# Text
+*.cs text eol=lf diff=csharp
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.xml text eol=lf
+*.sh text eol=lf
+*.shader text eol=lf
+*.hlsl text eol=lf
+*.cginc text eol=lf
+*.compute text eol=lf
+*.uss text eol=lf
+*.uxml text eol=lf
+*.globalconfig text eol=lf
+
+# Unity JSON
+*.asmdef unity-json
+*.asmref unity-json
+*.inputactions unity-json
+*.shadergraph unity-json
+*.shadersubgraph unity-json
+
+# Unity YAML, merged by UnityYAMLMerge
+*.anim unity-yaml
+*.asset unity-yaml
+*.controller unity-yaml
+*.lighting unity-yaml
+*.mask unity-yaml
+*.mat unity-yaml
+*.meta unity-yaml
+*.mixer unity-yaml
+*.overrideController unity-yaml
+*.physicMaterial unity-yaml
+*.physicsMaterial2D unity-yaml
+*.playable unity-yaml
+*.prefab unity-yaml
+*.preset unity-yaml
+*.renderTexture unity-yaml
+*.scenetemplate unity-yaml
+*.shadervariants unity-yaml
+*.spriteatlas unity-yaml
+*.spriteatlasv2 unity-yaml
+*.terrainlayer unity-yaml
+*.unity unity-yaml
+
+# Binary assets in Git LFS
+*.png lfs
+*.jpg lfs
+*.jpeg lfs
+*.psd lfs
+*.tga lfs
+*.tif lfs
+*.tiff lfs
+*.exr lfs
+*.hdr lfs
+*.gif lfs
+*.wav lfs
+*.mp3 lfs
+*.ogg lfs
+*.aif lfs
+*.aiff lfs
+*.mp4 lfs
+*.mov lfs
+*.webm lfs
+*.fbx lfs
+*.obj lfs
+*.blend lfs
+*.ttf lfs
+*.otf lfs
+*.pdf lfs
+*.zip lfs
+*.tgz lfs
+*.dll lfs
+*.so lfs
+*.a lfs
+*.aar lfs
+*.jar lfs
+*.bundle lfs
+*.cubemap lfs
+# Baked data Unity writes as binary
+LightingData.asset lfs
+*-Terrain.asset lfs
+*-NavMesh.asset lfs
+# TextMesh Pro's static font assets keep their atlas inline (LiberationSans SDF is 2.2 MB); dynamic ones stay text
+*[[:space:]]SDF.asset lfs

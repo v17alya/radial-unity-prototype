@@ -1,0 +1,23 @@
+{
+  "Rules": [
+    {"Id": "find-object", "Pattern": "\\bGameObject\\.Find\\w*\\(|\\bFind(First|Any)?Objects?(ByType|OfType)\\b|\\btransform\\.Find\\(", "Reason": "No lookup by name or type: a serialized reference or a constructor argument."},
+    {"Id": "string-message", "Pattern": "\\b(SendMessage(Upwards)?|BroadcastMessage)\\(|(?<![\\w.])(Invoke|InvokeRepeating|CancelInvoke)\\(", "Reason": "No string-named calls: call the method, or await a delay."},
+    {"Id": "legacy-input", "Pattern": "(?<![\\w.])Input\\.[A-Za-z]|\\bUnityEngine\\.Input\\.", "Reason": "The legacy Input class is off: read Input System actions."},
+    {"Id": "blocking-wait", "Pattern": "\\bThread\\.Sleep\\(|\\.Wait\\(\\)|\\.Result\\b(?!\\s*<)|\\.GetAwaiter\\(\\)\\.GetResult\\(\\)", "Reason": "Never block the main thread: await."},
+    {"Id": "app-domain", "Pattern": "\\bAppDomain\\.", "Reason": "No AppDomain: a player has one domain under IL2CPP; TypeCache in Editor code.", "Scope": "all"},
+    {"Id": "binary-formatter", "Pattern": "\\bBinaryFormatter\\b", "Reason": "BinaryFormatter is unsafe: JSON DTOs.", "Scope": "all"},
+    {"Id": "instance-id", "Pattern": "\\bGetInstanceID\\(", "Reason": "Instance ids change between sessions: an explicit id or the reference."},
+    {"Id": "dead-message", "Pattern": "\\bvoid\\s+(OnPreCull|OnPreRender|OnPostRender|OnRenderImage|OnMouse\\w+|OnGUI|OnAudioFilterRead)\\s*\\(|\\bCamera\\.on(PreCull|PreRender|PostRender)\\b|\\[\\s*(ImageEffect\\w*|GUITarget)\\b", "Reason": "Never fires under URP or the Input System: RenderPipelineManager, the EventSystem."},
+    {"Id": "edit-mode-execution", "Pattern": "\\[\\s*ExecuteInEditMode\\b|\\brunInEditMode\\b", "Scope": "all", "Reason": "Banned: [ExecuteAlways] on a visual-only component."},
+    {"Id": "binary-serialization", "Pattern": "\\[\\s*PreferBinarySerialization\\b", "Scope": "all", "Reason": "Binary assets don't diff or merge: text serialization."},
+    {"Id": "editor-hooks", "Pattern": "\\[\\s*(OnCode\\w+|OnEnteringEditMode|OnExitingEditMode|InitializeOnEnterPlayMode|InitializeOnLoad\\w*)\\b", "Reason": "Code-reload and edit-mode hooks belong in Editor code."},
+    {"Id": "scene-by-index", "Pattern": "\\bLoadScene(Async)?\\(\\s*\\d", "Scope": "all", "Reason": "Load a scene by its name, never by build index."},
+    {"Id": "tags", "Pattern": "\\b(CompareTag|FindWithTag|FindGameObjectsWithTag)\\(|\\.tag\\s*[!=]=", "Reason": "Identify objects by component, interface or layer, never by tag."},
+    {"Id": "shader-find", "Pattern": "\\bShader\\.Find\\(", "Reason": "A shader reaches code through a material or a serialized field; the build strips the rest."},
+    {"Id": "material-clone", "Pattern": "\\b\\w*[Rr]enderer\\w*(>?\\(\\))?\\s*\\.\\s*materials?\\b(?!\\w)|\\bnew\\s+Material\\(", "Reason": "renderer.material clones a material: sharedMaterial, a MaterialPropertyBlock or a global property."},
+    {"Id": "async-void", "Pattern": "\\basync\\s+void\\b", "Scope": "all", "Reason": "async void loses its exception: return an Awaitable or a Task."},
+    {"Id": "empty-catch", "Pattern": "\\bcatch\\b[^{;]*\\{\\s*\\}", "Scope": "all", "Raw": true, "Reason": "An empty catch hides a bug: handle it, or say in a comment why it is safe to ignore."},
+    {"Id": "message-visibility", "Pattern": "\\b(public\\s+|protected\\s+(?!virtual\\b|override\\b|abstract\\b))(static\\s+)?(async\\s+)?(void|IEnumerator|Awaitable)\\s+((Awake|Start|OnEnable|OnDisable|OnDestroy|Update|LateUpdate|FixedUpdate|OnValidate|Reset|OnApplicationQuit)\\s*\\(\\s*\\)|OnApplication(Pause|Focus)\\s*\\(\\s*bool\\b)", "Reason": "Unity messages are private, or protected virtual when a base class needs an override; a plain class names its methods otherwise."},
+    {"Id": "on-validate", "Pattern": "\\bDebug\\.\\w+\\(|\\bAssetDatabase\\.|\\bFind\\w*\\(", "Scope": "all", "Inside": "OnValidate", "Reason": "OnValidate only clamps or derives the object's own fields: a rule over other objects is a validator."}
+  ]
+}

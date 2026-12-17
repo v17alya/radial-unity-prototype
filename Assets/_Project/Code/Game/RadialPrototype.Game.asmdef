@@ -1,0 +1,10 @@
+{
+  "name": "RadialPrototype.Game",
+  "rootNamespace": "RadialPrototype.Game",
+  "references": [
+    "RadialPrototype.Shared",
+    "PrimeTween.Runtime"
+  ],
+  "includePlatforms": [],
+  "autoReferenced": false
+}
