@@ -1,0 +1,48 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="project://database/Assets/_Project/Content/UI/Game.uss" />
+    <ui:VisualElement name="popups" class="layer" picking-mode="Ignore">
+        <ui:Label name="balloon-score" class="balloon-score" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:VisualElement name="safe-area" class="layer" picking-mode="Ignore">
+        <ui:VisualElement name="hud" class="screen" picking-mode="Ignore">
+            <ui:VisualElement class="progress" picking-mode="Ignore">
+                <ui:Label name="hud-level" class="progress__level" picking-mode="Ignore" />
+                <ui:VisualElement class="progress__track" picking-mode="Ignore">
+                    <ui:VisualElement name="hud-fill" class="progress__fill" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="hud-next" class="progress__level" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="menu" class="screen" picking-mode="Ignore">
+            <ui:VisualElement class="scores" picking-mode="Ignore">
+                <ui:VisualElement class="scores__column" picking-mode="Ignore">
+                    <ui:Label text="SCORE" class="caption" picking-mode="Ignore" />
+                    <ui:Label name="menu-score" class="number" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="scores__column" picking-mode="Ignore">
+                    <ui:Label text="BEST" class="caption" picking-mode="Ignore" />
+                    <ui:Label name="menu-best" class="number" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label text="LEVEL" class="caption" picking-mode="Ignore" />
+            <ui:Label name="menu-level" class="level-badge" picking-mode="Ignore" />
+            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+            <ui:Label text="protect the balloon" class="hint" picking-mode="Ignore" />
+            <ui:Label text="TAP ANYWHERE TO PLAY" class="call" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="fail" class="screen screen--dim" picking-mode="Ignore">
+            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+            <ui:Label text="POP!" class="title" picking-mode="Ignore" />
+            <ui:Label text="TAP TO RETRY" class="call" picking-mode="Ignore" />
+            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="win" class="screen screen--dim" picking-mode="Ignore">
+            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+            <ui:Label name="win-title" class="title" picking-mode="Ignore" />
+            <ui:Label name="win-score" class="number number--big" picking-mode="Ignore" />
+            <ui:Label name="win-best" class="caption" picking-mode="Ignore" />
+            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+            <ui:Label text="TAP TO CONTINUE" class="call" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

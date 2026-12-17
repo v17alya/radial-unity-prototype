@@ -5,6 +5,7 @@ using RadialPrototype.Game.Balloon;
 using RadialPrototype.Game.Controls;
 using RadialPrototype.Game.Levels;
 using RadialPrototype.Game.Obstacles;
+using RadialPrototype.Game.Progress;
 using RadialPrototype.Game.Session;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -37,7 +38,7 @@ namespace RadialPrototype.Game.Tests
             _catalog.Set(Array.Empty<LevelConfig>(), Array.Empty<BlockConfig>(), Array.Empty<LevelTemplate>(), Finish, 1f);
             _levelRoot = new GameObject("Level");
             LevelRoot root = _levelRoot.AddComponent<LevelRoot>();
-            _level = new LevelRun(new LevelPlanner(_catalog), new FakeLevelProgress(1), new ObstaclePool(root), new ObstacleField(), root);
+            _level = new LevelRun(new LevelPlanner(_catalog), new FakeProgress(1), new ObstaclePool(root), new ObstacleField(), root);
             _session = new GameSession(_input, _flight, _contact, _level, new List<IRestartable> { _flight, _restartable });
         }
 
@@ -161,30 +162,6 @@ namespace RadialPrototype.Game.Tests
             _input.Press();
 
             Assert.That(_level.Number, Is.EqualTo(1));
-        }
-
-        private sealed class FakeDragInput : IDragInput
-        {
-            public event Action Pressed;
-
-            public bool IsHeld => false;
-
-            public Vector2 Delta => Vector2.zero;
-
-            public void Press()
-            {
-                Pressed?.Invoke();
-            }
-        }
-
-        private sealed class FakeContact : IBalloonContact
-        {
-            public event Action Hit;
-
-            public void Touch()
-            {
-                Hit?.Invoke();
-            }
         }
 
         private sealed class CountingRestartable : IRestartable

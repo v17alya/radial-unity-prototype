@@ -12,7 +12,7 @@
     --space-3: 32px;
     --radius-m: 24px;
     --hit-min: 144px;
-    --text-title: 78px;
-    --text-body: 47px;
-    --text-caption: 33px;
+    --text-title: 110px;
+    --text-body: 64px;
+    --text-caption: 44px;
 }

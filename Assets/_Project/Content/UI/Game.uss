@@ -1,0 +1,142 @@
+/* The game's screens. Text is white with a soft shadow so it reads over the light sky. */
+.layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.screen {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-3);
+}
+
+.screen--dim {
+    background-color: rgba(20, 24, 40, 0.55);
+}
+
+.spacer {
+    flex-grow: 1;
+}
+
+Label {
+    color: var(--color-text);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+    margin: 0;
+    padding: 0;
+}
+
+.title {
+    font-size: 96px;
+    margin-bottom: var(--space-3);
+}
+
+.caption {
+    font-size: var(--text-caption);
+    opacity: 0.9;
+}
+
+.number {
+    font-size: var(--text-title);
+}
+
+.number--big {
+    font-size: 160px;
+}
+
+.call {
+    font-size: var(--text-body);
+    margin-top: var(--space-3);
+}
+
+.hint {
+    font-size: var(--text-caption);
+    -unity-font-style: italic;
+    opacity: 0.8;
+}
+
+.scores {
+    flex-direction: row;
+    margin-top: 120px;
+    margin-bottom: 80px;
+}
+
+.scores__column {
+    align-items: center;
+    margin-left: 60px;
+    margin-right: 60px;
+}
+
+.level-badge {
+    font-size: var(--text-title);
+    width: 190px;
+    height: 190px;
+    margin-top: var(--space-2);
+    border-width: 6px;
+    border-color: var(--color-text);
+    border-radius: 95px;
+}
+
+.progress {
+    flex-direction: row;
+    align-items: center;
+    width: 86%;
+    margin-top: var(--space-2);
+}
+
+.progress__level {
+    font-size: var(--text-caption);
+    width: 100px;
+    height: 100px;
+    border-width: 5px;
+    border-color: var(--color-text);
+    border-radius: 50px;
+}
+
+.progress__track {
+    flex-grow: 1;
+    height: 18px;
+    margin-left: var(--space-2);
+    margin-right: var(--space-2);
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+}
+
+.progress__fill {
+    width: 0;
+    height: 100%;
+    border-radius: 9px;
+    background-color: var(--color-text);
+}
+
+.balloon-score {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 400px;
+    height: 80px;
+    margin-left: -200px;
+    margin-top: -40px;
+    font-size: var(--text-title);
+}
+
+.popup {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 160px;
+    height: 80px;
+    margin-left: -80px;
+    margin-top: -40px;
+    font-size: 64px;
+}

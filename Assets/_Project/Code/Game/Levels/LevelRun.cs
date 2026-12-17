@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RadialPrototype.Game.Obstacles;
+using RadialPrototype.Game.Progress;
 using UnityEngine;
 
 namespace RadialPrototype.Game.Levels
@@ -12,13 +13,13 @@ namespace RadialPrototype.Game.Levels
     public sealed class LevelRun
     {
         private readonly LevelPlanner _planner;
-        private readonly ILevelProgress _progress;
+        private readonly IPlayerProgress _progress;
         private readonly ObstaclePool _pool;
         private readonly ObstacleField _field;
         private readonly LevelRoot _root;
         private readonly List<Obstacle> _built = new List<Obstacle>();
 
-        public LevelRun(LevelPlanner planner, ILevelProgress progress, ObstaclePool pool, ObstacleField field, LevelRoot root)
+        public LevelRun(LevelPlanner planner, IPlayerProgress progress, ObstaclePool pool, ObstacleField field, LevelRoot root)
         {
             _planner = planner;
             _progress = progress;

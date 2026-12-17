@@ -1,9 +1,9 @@
-using System;
 using System.Collections.Generic;
 using RadialPrototype.Game.Balloon;
 using RadialPrototype.Game.Debris;
 using RadialPrototype.Game.Fracture;
 using RadialPrototype.Game.Playfield;
+using RadialPrototype.Game.Scoring;
 using RadialPrototype.Shared.Ticking;
 using UnityEngine;
 
@@ -23,23 +23,20 @@ namespace RadialPrototype.Game.Vortex
         private readonly DebrisSystem _debris;
         private readonly LoosePieces _loose;
         private readonly BalloonFlight _flight;
+        private readonly RunScore _score;
         private readonly Collider[] _hits = new Collider[MaxHits];
         private readonly Dictionary<Collider, Fracturable?> _owners = new Dictionary<Collider, Fracturable?>();
         private readonly List<Material> _materials = new List<Material>(4);
 
-        public VortexAttractor(VortexConfig config, VortexController vortex, DebrisSystem debris, LoosePieces loose, BalloonFlight flight)
+        public VortexAttractor(VortexConfig config, VortexController vortex, DebrisSystem debris, LoosePieces loose, BalloonFlight flight, RunScore score)
         {
             _config = config;
             _vortex = vortex;
             _debris = debris;
             _loose = loose;
             _flight = flight;
+            _score = score;
         }
-
-        /// <summary>
-        /// Raised for every swallowed piece, with the piece's world position at that moment.
-        /// </summary>
-        public event Action<Vector3>? FragmentSwallowed;
 
         public void FixedTick(float deltaTime)
         {
@@ -89,7 +86,7 @@ namespace RadialPrototype.Game.Vortex
                     _debris.Spawn(world, mesh, submesh, _materials[submesh]);
                 }
 
-                FragmentSwallowed?.Invoke(world.GetPosition());
+                _score.Add(world.GetPosition());
             }
         }
 
