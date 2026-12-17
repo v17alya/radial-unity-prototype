@@ -121,12 +121,8 @@ Label {
 }
 
 /* A won level slides out to the left and the next one grows in the middle. */
-.carousel__row--sliding {
-    transition: translate 0.25s ease-in-out;
-}
-
 .carousel__row--sliding > .carousel__item {
-    transition: width 0.25s ease-in-out, height 0.25s ease-in-out, font-size 0.25s ease-in-out, border-width 0.25s ease-in-out, border-radius 0.25s ease-in-out, opacity 0.25s ease-in-out;
+    transition: width 0.4s ease-in-out-sine, height 0.4s ease-in-out-sine, font-size 0.4s ease-in-out-sine, border-width 0.4s ease-in-out-sine, border-radius 0.4s ease-in-out-sine, opacity 0.4s ease-in-out-sine;
 }
 
 .carousel__item {

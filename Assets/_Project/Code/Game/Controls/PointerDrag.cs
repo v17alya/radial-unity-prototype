@@ -16,9 +16,11 @@ namespace RadialPrototype.Game.Controls
         private const int MouseFingerId = int.MaxValue;
 
         private readonly DragTracker _tracker = new DragTracker();
+        private readonly PressFilters _filters;
 
-        public PointerDrag()
+        public PointerDrag(PressFilters filters)
         {
+            _filters = filters;
             EnhancedTouchSupport.Enable();
         }
 
@@ -41,13 +43,14 @@ namespace RadialPrototype.Game.Controls
                 }
 
                 isTouched = true;
-                isPressed |= _tracker.Sample(touch.finger.index, touch.screenPosition);
+                isPressed |= _tracker.Sample(touch.finger.index, touch.screenPosition) && !_filters.Ignores(touch.screenPosition);
             }
 
             Mouse? mouse = Mouse.current;
             if (!isTouched && mouse != null && mouse.leftButton.isPressed)
             {
-                isPressed |= _tracker.Sample(MouseFingerId, mouse.position.ReadValue());
+                Vector2 position = mouse.position.ReadValue();
+                isPressed |= _tracker.Sample(MouseFingerId, position) && !_filters.Ignores(position);
             }
 
             _tracker.EndFrame();

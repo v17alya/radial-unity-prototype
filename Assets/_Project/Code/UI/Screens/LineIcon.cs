@@ -79,6 +79,27 @@ namespace RadialPrototype.UI.Screens
             painter.Stroke();
         }
 
+        // An arc open at the top that turns anticlockwise, ending in a filled head at the right of the gap.
+        private static void DrawRetry(Painter2D painter, Vector2 centre, float unit)
+        {
+            const float Radius = 0.5f;
+            const float EndAngle = -55f;
+            painter.BeginPath();
+            painter.Arc(centre, unit * Radius, EndAngle, 235f);
+            painter.Stroke();
+            float angle = EndAngle * Mathf.Deg2Rad;
+            Vector2 end = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * Radius;
+            var forward = new Vector2(Mathf.Sin(angle), -Mathf.Cos(angle));
+            var side = new Vector2(-forward.y, forward.x);
+            painter.fillColor = painter.strokeColor;
+            painter.BeginPath();
+            painter.MoveTo(centre + ((end + (forward * 0.2f)) * unit));
+            painter.LineTo(centre + ((end + (side * 0.17f)) * unit));
+            painter.LineTo(centre + ((end - (side * 0.17f)) * unit));
+            painter.ClosePath();
+            painter.Fill();
+        }
+
         private void Draw(MeshGenerationContext context)
         {
             Rect area = contentRect;
@@ -115,10 +136,7 @@ namespace RadialPrototype.UI.Screens
                     Polyline(painter, centre, unit, true, new Vector2(-0.3f, -0.42f), new Vector2(0.45f, 0f), new Vector2(-0.3f, 0.42f));
                     break;
                 case Shape.Retry:
-                    painter.BeginPath();
-                    painter.Arc(centre, unit * 0.42f, -60f, 240f);
-                    painter.Stroke();
-                    Polyline(painter, centre, unit, false, new Vector2(0.05f, -0.5f), new Vector2(0.24f, -0.36f), new Vector2(0.06f, -0.2f));
+                    DrawRetry(painter, centre, unit);
                     break;
                 case Shape.Chart:
                     Polyline(painter, centre, unit, true, new Vector2(-0.42f, 0.38f), new Vector2(-0.42f, -0.1f), new Vector2(-0.16f, -0.1f), new Vector2(-0.16f, 0.38f));
