@@ -6,13 +6,15 @@ namespace RadialPrototype.Game.Tests
 {
     public sealed class ObstacleTests
     {
+        private static readonly Vector3 s_placed = new Vector3(1f, 5f, 0f);
+        private static readonly Quaternion s_placedRotation = Quaternion.Euler(0f, 0f, 10f);
+
         private GameObject _root = null!;
 
         [SetUp]
         public void SetUp()
         {
             _root = new GameObject("Obstacle");
-            _root.transform.SetPositionAndRotation(new Vector3(1f, 5f, 0f), Quaternion.Euler(0f, 0f, 10f));
         }
 
         [TearDown]
@@ -25,7 +27,7 @@ namespace RadialPrototype.Game.Tests
         public void APoseIsThePlacementPlusTheBehaviours()
         {
             Obstacle obstacle = _root.AddComponent<Obstacle>();
-            obstacle.SetBehaviours(new ObstacleBehaviour[] { new Rotate(20f, 0f), new Slide(new Vector2(0f, 2f), 2f, 0f) });
+            obstacle.Place(s_placed, s_placedRotation, new ObstacleBehaviour[] { new Rotate(20f, 0f), new Slide(new Vector2(0f, 2f), 2f, 0f) });
 
             (Vector3 position, Quaternion rotation) = obstacle.PoseAt(1f);
 
@@ -38,7 +40,7 @@ namespace RadialPrototype.Game.Tests
         {
             Obstacle obstacle = _root.AddComponent<Obstacle>();
 
-            obstacle.SetBehaviours(new ObstacleBehaviour[] { new Rotate() });
+            obstacle.Place(s_placed, s_placedRotation, new ObstacleBehaviour[] { new Rotate() });
 
             Assert.That(obstacle.IsMoving, Is.True);
             Assert.That(_root.GetComponent<Rigidbody>().isKinematic, Is.True);
@@ -50,7 +52,7 @@ namespace RadialPrototype.Game.Tests
             _root.AddComponent<Rigidbody>();
             Obstacle obstacle = _root.AddComponent<Obstacle>();
 
-            obstacle.SetBehaviours(new ObstacleBehaviour[] { new Rotate() });
+            obstacle.Place(s_placed, s_placedRotation, new ObstacleBehaviour[] { new Rotate() });
 
             Assert.That(obstacle.IsMoving, Is.False);
         }
@@ -59,7 +61,7 @@ namespace RadialPrototype.Game.Tests
         public void RestartPutsAKnockedObstacleBack()
         {
             Obstacle obstacle = _root.AddComponent<Obstacle>();
-            obstacle.SetBehaviours(new ObstacleBehaviour[0]);
+            obstacle.Place(s_placed, s_placedRotation, new ObstacleBehaviour[0]);
             _root.transform.SetPositionAndRotation(new Vector3(-4f, 0f, 0f), Quaternion.identity);
             _root.SetActive(false);
 
@@ -68,6 +70,17 @@ namespace RadialPrototype.Game.Tests
             Assert.That(_root.activeSelf, Is.True);
             Assert.That(_root.transform.position, Is.EqualTo(new Vector3(1f, 5f, 0f)));
             Assert.That(Quaternion.Angle(_root.transform.rotation, Quaternion.Euler(0f, 0f, 10f)), Is.LessThan(1e-3f));
+        }
+
+        [Test]
+        public void StoreTakesTheObstacleOutOfPlay()
+        {
+            Obstacle obstacle = _root.AddComponent<Obstacle>();
+            obstacle.Place(s_placed, s_placedRotation, new ObstacleBehaviour[0]);
+
+            obstacle.Store();
+
+            Assert.That(_root.activeSelf, Is.False);
         }
     }
 }

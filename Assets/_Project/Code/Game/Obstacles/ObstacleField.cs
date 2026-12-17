@@ -13,14 +13,6 @@ namespace RadialPrototype.Game.Obstacles
         private readonly List<Obstacle> _obstacles = new List<Obstacle>();
         private readonly List<Obstacle> _moving = new List<Obstacle>();
 
-        public ObstacleField(SceneObstacles scene)
-        {
-            foreach (Obstacle obstacle in scene.Collect())
-            {
-                Add(obstacle);
-            }
-        }
-
         /// <summary>
         /// Seconds since the run started, counted on the physics step.
         /// </summary>
@@ -33,6 +25,12 @@ namespace RadialPrototype.Game.Obstacles
             {
                 _moving.Add(obstacle);
             }
+        }
+
+        public void Clear()
+        {
+            _obstacles.Clear();
+            _moving.Clear();
         }
 
         public void FixedTick(float deltaTime)

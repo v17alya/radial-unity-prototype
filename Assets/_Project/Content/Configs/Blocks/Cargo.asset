@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6acb40b62633249afb9c9276d49d0fc7, type: 3}
+  m_Name: Cargo
+  m_EditorClassIdentifier: RadialPrototype.Game::RadialPrototype.Game.Levels.BlockConfig
+  _difficulty: 1
+  _length: 30
+  _placements:
+  - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
+    _position: {x: 0, y: 3}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: d576dfd88cbca40c18bd377d42114c20, type: 2}
+    _position: {x: -0.8, y: 3.8}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: b89b7017cea87401c864ca3c06550f6f, type: 2}
+    _position: {x: 0.9, y: 3.32}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: 777188b819a9e4129901fc2565f06f73, type: 2}
+    _position: {x: -2.3, y: 11}
+    _angle: 90
+    _behaviours:
+    - rid: 1517075755693768980
+  - _obstacle: {fileID: 11400000, guid: 777188b819a9e4129901fc2565f06f73, type: 2}
+    _position: {x: 2.3, y: 11}
+    _angle: 90
+    _behaviours:
+    - rid: 1517075755693768981
+  - _obstacle: {fileID: 11400000, guid: 066e58009c9944c1fa0a678a700e6e3e, type: 2}
+    _position: {x: 0, y: 15.5}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: 066e58009c9944c1fa0a678a700e6e3e, type: 2}
+    _position: {x: 0, y: 18.5}
+    _angle: 180
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
+    _position: {x: -1.9, y: 22}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
+    _position: {x: 1.9, y: 22}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
+    _position: {x: 0, y: 23.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: 34813a01c13ca4b2394ee24dac25f884, type: 2}
+    _position: {x: -1.2, y: 26}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: 34813a01c13ca4b2394ee24dac25f884, type: 2}
+    _position: {x: 1.2, y: 26}
+    _angle: 0
+    _behaviours: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1517075755693768980
+      type: {class: Slide, ns: RadialPrototype.Game.Obstacles, asm: RadialPrototype.Game}
+      data:
+        _offset: {x: -1.2, y: 0}
+        _period: 2.6
+        _phase: 0
+    - rid: 1517075755693768981
+      type: {class: Slide, ns: RadialPrototype.Game.Obstacles, asm: RadialPrototype.Game}
+      data:
+        _offset: {x: 1.2, y: 0}
+        _period: 2.6
+        _phase: 0

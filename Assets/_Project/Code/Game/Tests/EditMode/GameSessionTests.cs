@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using RadialPrototype.Game.Balloon;
 using RadialPrototype.Game.Controls;
+using RadialPrototype.Game.Levels;
+using RadialPrototype.Game.Obstacles;
 using RadialPrototype.Game.Session;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -11,7 +13,12 @@ namespace RadialPrototype.Game.Tests
 {
     public sealed class GameSessionTests
     {
+        private const float Finish = 20f;
+
         private BalloonConfig _config = null!;
+        private LevelConfig _levelConfig = null!;
+        private GameObject _levelRoot = null!;
+        private LevelRun _level = null!;
         private FakeDragInput _input = null!;
         private FakeContact _contact = null!;
         private CountingRestartable _restartable = null!;
@@ -26,7 +33,12 @@ namespace RadialPrototype.Game.Tests
             _contact = new FakeContact();
             _restartable = new CountingRestartable();
             _flight = new BalloonFlight(_config);
-            _session = new GameSession(_input, _flight, _contact, new List<IRestartable> { _flight, _restartable });
+            _levelConfig = ScriptableObject.CreateInstance<LevelConfig>();
+            _levelConfig.Set(Finish, Array.Empty<BlockConfig>());
+            _levelRoot = new GameObject("Level");
+            LevelRoot root = _levelRoot.AddComponent<LevelRoot>();
+            _level = new LevelRun(_levelConfig, new ObstaclePool(root), new ObstacleField(), root);
+            _session = new GameSession(_input, _flight, _contact, _level, new List<IRestartable> { _flight, _restartable });
         }
 
         [TearDown]
@@ -34,6 +46,8 @@ namespace RadialPrototype.Game.Tests
         {
             _session.Dispose();
             Object.DestroyImmediate(_config);
+            Object.DestroyImmediate(_levelConfig);
+            Object.DestroyImmediate(_levelRoot);
         }
 
         [Test]
@@ -84,7 +98,7 @@ namespace RadialPrototype.Game.Tests
         {
             _input.Press();
             _contact.Touch();
-            _session.Tick(GameSession.RetryDelay * 0.5f);
+            _session.Tick(GameSession.NextRunDelay * 0.5f);
 
             _input.Press();
 
@@ -98,7 +112,7 @@ namespace RadialPrototype.Game.Tests
             _input.Press();
             _flight.Tick(2f);
             _contact.Touch();
-            _session.Tick(GameSession.RetryDelay);
+            _session.Tick(GameSession.NextRunDelay);
 
             _input.Press();
 
@@ -107,6 +121,46 @@ namespace RadialPrototype.Game.Tests
             Assert.That(_flight.Height, Is.Zero);
             Assert.That(_flight.IsPopped, Is.False);
             Assert.That(_flight.IsFlying, Is.True);
+        }
+
+        [Test]
+        public void ReachingTheFinishWinsAndStopsTheClimb()
+        {
+            _input.Press();
+            _flight.Tick(Finish);
+
+            _session.Tick(0.02f);
+
+            Assert.That(_session.State, Is.EqualTo(SessionState.Won));
+            Assert.That(_flight.IsFlying, Is.False);
+        }
+
+        [Test]
+        public void ATouchAfterAWinStartsTheNextLevel()
+        {
+            _input.Press();
+            _flight.Tick(Finish);
+            _session.Tick(0.02f);
+            _session.Tick(GameSession.NextRunDelay);
+
+            _input.Press();
+
+            Assert.That(_level.Number, Is.EqualTo(2));
+            Assert.That(_restartable.Count, Is.EqualTo(1));
+            Assert.That(_session.State, Is.EqualTo(SessionState.Playing));
+            Assert.That(_flight.Height, Is.Zero);
+        }
+
+        [Test]
+        public void ARetryAfterALossKeepsTheLevel()
+        {
+            _input.Press();
+            _contact.Touch();
+            _session.Tick(GameSession.NextRunDelay);
+
+            _input.Press();
+
+            Assert.That(_level.Number, Is.EqualTo(1));
         }
 
         private sealed class FakeDragInput : IDragInput
