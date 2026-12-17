@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="RadialLaunchActivityTheme" parent="BaseUnityGameActivityTheme">
+    <item name="android:windowBackground">@drawable/radial_launch_window_background</item>
+  </style>
+</resources>

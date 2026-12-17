@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launch screen of Android 8-11, which have no system splash: the sky colour with the icon centred at its launch size. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <item>
+    <color android:color="@color/radial_launch_background" />
+  </item>
+  <item
+      android:width="@dimen/radial_launch_icon_size"
+      android:height="@dimen/radial_launch_icon_size"
+      android:gravity="center">
+    <bitmap
+        android:gravity="fill"
+        android:src="@drawable/radial_launch_splash_art" />
+  </item>
+</layer-list>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- The launch icon on screen, in dp: the Android 8-11 window background draws it at this size, and the Android 12+
+       splash icon is inset to land on it. -->
+  <dimen name="radial_launch_icon_size">130dp</dimen>
+  <!-- The menu's sky, so the launch screen hands over to the first frame without a flash. -->
+  <color name="radial_launch_background">#94B88C</color>
+</resources>

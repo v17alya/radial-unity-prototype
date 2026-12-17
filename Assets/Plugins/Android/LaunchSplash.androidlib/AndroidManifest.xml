@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Holds the Android 12+ system splash theme the main manifest's launcher activity uses (the app icon instead of the empty
+     one Unity's theme sets) and the provider that covers the launcher activity with the launch icon until Unity's first frame. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.vitaliinovosad.radialprototype.launchsplash"
+          android:versionCode="1"
+          android:versionName="1.0">
+  <application>
+    <provider
+        android:name="com.vitaliinovosad.radialprototype.launchsplash.LaunchSplashHold"
+        android:authorities="${applicationId}.launchsplash"
+        android:exported="false" />
+  </application>
+</manifest>

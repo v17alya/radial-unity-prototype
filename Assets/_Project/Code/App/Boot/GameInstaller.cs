@@ -28,6 +28,8 @@ namespace RadialPrototype.App.Boot
     [AddComponentMenu(AppMenus.Root + "Game Installer")]
     public sealed class GameInstaller : MonoBehaviour, IInstaller
     {
+        private const int TargetFrameRate = 60;
+
         [SerializeField]
         private BalloonConfig _balloonConfig = null!;
 
@@ -72,6 +74,9 @@ namespace RadialPrototype.App.Boot
 
         public void InstallBindings(ContainerBuilder containerBuilder)
         {
+            // Phones cap a game at 30 fps unless it asks for more.
+            Application.targetFrameRate = TargetFrameRate;
+
             containerBuilder.RegisterValue(_balloonConfig);
             containerBuilder.RegisterValue(_vortexConfig);
             containerBuilder.RegisterValue(_balloonView, new[] { typeof(BalloonView), typeof(IBalloonContact) });
@@ -115,6 +120,7 @@ namespace RadialPrototype.App.Boot
 #endif
             containerBuilder.RegisterType(typeof(HapticsPresenter), new[] { typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(AudioPresenter), new[] { typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(LaunchSplashRelease), new[] { typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
 
             // Screens read the game after it has ticked.
             containerBuilder.RegisterType(typeof(ScreenRouter), new[] { typeof(ILateTickable) }, Lifetime.Singleton, Resolution.Lazy);
