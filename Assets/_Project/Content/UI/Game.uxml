@@ -1,51 +1,67 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:rp="RadialPrototype.UI.Screens">
     <Style src="project://database/Assets/_Project/Content/UI/Game.uss" />
     <ui:VisualElement name="popups" class="layer" picking-mode="Ignore">
         <ui:Label name="balloon-score" class="balloon-score" picking-mode="Ignore" />
     </ui:VisualElement>
+    <!-- Positions are shares of the screen's height, as in the reference; the balloon stands at 71% of it. -->
+    <ui:VisualElement name="menu" class="screen" picking-mode="Ignore">
+        <ui:VisualElement class="menu__column menu__column--left" picking-mode="Ignore">
+            <ui:Label text="SCORE:" class="menu__caption" picking-mode="Ignore" />
+            <ui:Label name="menu-score" class="menu__number" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="menu__column menu__column--right" picking-mode="Ignore">
+            <ui:Label name="menu-best-caption" text="BEST:" class="menu__caption" picking-mode="Ignore" />
+            <ui:Label name="menu-best" class="menu__number" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label text="LEVEL" class="menu__level" picking-mode="Ignore" />
+        <ui:VisualElement class="carousel" picking-mode="Ignore">
+            <ui:VisualElement name="menu-carousel-row" class="carousel__row" picking-mode="Ignore">
+                <ui:Label name="menu-level-before-2" class="carousel__item" picking-mode="Ignore" />
+                <ui:Label name="menu-level-before-1" class="carousel__item" picking-mode="Ignore" />
+                <ui:Label name="menu-level" class="carousel__item" picking-mode="Ignore" />
+                <ui:Label name="menu-level-after-1" class="carousel__item" picking-mode="Ignore" />
+                <ui:Label name="menu-level-after-2" class="carousel__item" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="track track--menu" picking-mode="Ignore">
+            <ui:VisualElement name="menu-progress-fill" class="track__fill" picking-mode="Ignore">
+                <ui:VisualElement class="track__glow" picking-mode="Ignore" />
+                <ui:VisualElement class="track__knob" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="menu-progress-text" class="menu__percent" picking-mode="Ignore" />
+        <ui:VisualElement class="menu__hint-row" picking-mode="Ignore">
+            <ui:Label text="protect me" class="menu__hint" picking-mode="Ignore" />
+            <rp:HintArrow class="menu__arrow" />
+        </ui:VisualElement>
+        <ui:Label text="TAP ANYWHERE TO PLAY" class="menu__call" picking-mode="Ignore" />
+        <rp:LineIcon kind="Gear" has-ring="false" line-width="5" class="menu__gear" />
+    </ui:VisualElement>
     <ui:VisualElement name="safe-area" class="layer" picking-mode="Ignore">
         <ui:VisualElement name="hud" class="screen" picking-mode="Ignore">
-            <ui:VisualElement class="progress" picking-mode="Ignore">
-                <ui:Label name="hud-level" class="progress__level" picking-mode="Ignore" />
-                <ui:VisualElement class="progress__track" picking-mode="Ignore">
-                    <ui:VisualElement name="hud-fill" class="progress__fill" picking-mode="Ignore">
-                        <ui:VisualElement class="progress__glow" picking-mode="Ignore" />
-                        <ui:VisualElement class="progress__knob" picking-mode="Ignore" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:Label name="hud-next" class="progress__level" picking-mode="Ignore" />
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="menu" class="screen" picking-mode="Ignore">
-            <ui:VisualElement class="scores" picking-mode="Ignore">
-                <ui:VisualElement class="scores__column" picking-mode="Ignore">
-                    <ui:Label text="SCORE" class="caption" picking-mode="Ignore" />
-                    <ui:Label name="menu-score" class="number" picking-mode="Ignore" />
-                </ui:VisualElement>
-                <ui:VisualElement class="scores__column" picking-mode="Ignore">
-                    <ui:Label text="BEST" class="caption" picking-mode="Ignore" />
-                    <ui:Label name="menu-best" class="number" picking-mode="Ignore" />
+            <ui:VisualElement class="track track--hud" picking-mode="Ignore">
+                <ui:VisualElement name="hud-fill" class="track__fill" picking-mode="Ignore">
+                    <ui:VisualElement class="track__glow" picking-mode="Ignore" />
+                    <ui:VisualElement class="track__knob" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Label text="LEVEL" class="caption" picking-mode="Ignore" />
-            <ui:Label name="menu-level" class="level-badge" picking-mode="Ignore" />
-            <ui:VisualElement class="spacer" picking-mode="Ignore" />
-            <ui:Label text="protect the balloon" class="hint" picking-mode="Ignore" />
-            <ui:Label text="TAP ANYWHERE TO PLAY" class="call" picking-mode="Ignore" />
-        </ui:VisualElement>
-        <ui:VisualElement name="fail" class="screen screen--dim" picking-mode="Ignore">
-            <ui:VisualElement class="spacer" picking-mode="Ignore" />
-            <ui:Label text="POP!" class="title" picking-mode="Ignore" />
-            <ui:Label text="TAP TO RETRY" class="call" picking-mode="Ignore" />
-            <ui:VisualElement class="spacer" picking-mode="Ignore" />
-        </ui:VisualElement>
-        <ui:VisualElement name="win" class="screen screen--dim screen--dim-light" picking-mode="Ignore">
-            <ui:VisualElement class="spacer" picking-mode="Ignore" />
-            <ui:Label name="win-title" class="title" picking-mode="Ignore" />
-            <ui:Label name="win-score" class="number number--big" picking-mode="Ignore" />
-            <ui:Label name="win-best" class="caption" picking-mode="Ignore" />
-            <ui:VisualElement class="spacer" picking-mode="Ignore" />
-            <ui:Label text="TAP TO CONTINUE" class="call" picking-mode="Ignore" />
         </ui:VisualElement>
     </ui:VisualElement>
+    <ui:VisualElement name="fail" class="screen" picking-mode="Ignore">
+        <ui:Label text="TRY AGAIN!" class="end__title end__title--single" picking-mode="Ignore" />
+        <ui:Label name="fail-score" class="end__score" picking-mode="Ignore" />
+        <ui:Label name="fail-best" class="end__best" picking-mode="Ignore" />
+        <rp:LineIcon kind="Retry" line-width="8" class="end__button" />
+        <rp:LineIcon kind="Chart" class="end__icon end__icon--left" />
+        <rp:LineIcon kind="Home" class="end__icon end__icon--right" />
+    </ui:VisualElement>
+    <ui:VisualElement name="win" class="screen screen--after-pause" picking-mode="Ignore">
+        <ui:Label name="win-title" class="end__title" picking-mode="Ignore" />
+        <ui:Label name="win-score" class="end__score" picking-mode="Ignore" />
+        <ui:Label name="win-best" class="end__best" picking-mode="Ignore" />
+        <rp:LineIcon kind="Play" line-width="8" class="end__button" />
+        <rp:LineIcon kind="Chart" class="end__icon end__icon--left" />
+        <rp:LineIcon kind="Home" class="end__icon end__icon--right" />
+    </ui:VisualElement>
+    <ui:VisualElement name="curtain" class="curtain" picking-mode="Ignore" />
 </ui:UXML>

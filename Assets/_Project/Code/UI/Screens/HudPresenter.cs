@@ -3,6 +3,7 @@ using RadialPrototype.Game.Balloon;
 using RadialPrototype.Game.Levels;
 using RadialPrototype.Game.Playfield;
 using RadialPrototype.Game.Scoring;
+using RadialPrototype.Game.Session;
 using RadialPrototype.Shared.Ticking;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -10,8 +11,8 @@ using UnityEngine.UIElements;
 namespace RadialPrototype.UI.Screens
 {
     /// <summary>
-    /// The HUD: the climb's progress to the finish between this level's number and the next, and the score
-    /// under the balloon.
+    /// The HUD: the climb's progress to the finish and the score under the balloon, dimmed with the world under
+    /// the end screens.
     /// </summary>
     public sealed class HudPresenter : ILateTickable
     {
@@ -21,17 +22,16 @@ namespace RadialPrototype.UI.Screens
         private readonly BalloonView _balloon;
         private readonly LevelRun _level;
         private readonly ScoreTotals _score;
+        private readonly GameSession _session;
         private readonly Camera _camera;
         private readonly UIDocument _document;
         private VisualElement _fill;
-        private Label _levelLabel;
-        private Label _nextLabel;
         private Label _scoreLabel;
-        private int _shownLevel = -1;
         private int _shownScore = -1;
 
-        public HudPresenter(UIDocument document, BalloonFlight flight, BalloonView balloon, LevelRun level, ScoreTotals score, CameraRig rig)
+        public HudPresenter(UIDocument document, BalloonFlight flight, BalloonView balloon, LevelRun level, ScoreTotals score, GameSession session, CameraRig rig)
         {
+            _session = session;
             _flight = flight;
             _balloon = balloon;
             _level = level;
@@ -51,19 +51,10 @@ namespace RadialPrototype.UI.Screens
                 }
 
                 _fill = root.Q("hud-fill");
-                _levelLabel = root.Q<Label>("hud-level");
-                _nextLabel = root.Q<Label>("hud-next");
                 _scoreLabel = root.Q<Label>("balloon-score");
             }
 
             _fill.style.width = Length.Percent(100f * Mathf.Clamp01(_flight.Height / _level.FinishHeight));
-            if (_shownLevel != _level.Number)
-            {
-                _shownLevel = _level.Number;
-                _levelLabel.text = _shownLevel.ToString(CultureInfo.InvariantCulture);
-                _nextLabel.text = (_shownLevel + 1).ToString(CultureInfo.InvariantCulture);
-            }
-
             // The number changes only when a piece is swallowed, so the string is built only then.
             if (_shownScore != _score.Total)
             {
@@ -71,8 +62,10 @@ namespace RadialPrototype.UI.Screens
                 _scoreLabel.text = _shownScore.ToString(CultureInfo.InvariantCulture);
             }
 
-            // The menu and the end screens show the score themselves.
-            _scoreLabel.EnableInClassList("balloon-score--hidden", !_flight.IsFlying);
+            // The menu shows the score itself; the end screens show it too, over the dimmed one.
+            SessionState state = _session.State;
+            _scoreLabel.EnableInClassList("balloon-score--hidden", state == SessionState.Ready);
+            _scoreLabel.EnableInClassList("balloon-score--dimmed", state is SessionState.Failed or SessionState.Won or SessionState.Switching);
             Vector2 point = RuntimePanelUtils.CameraTransformWorldToPanel(_scoreLabel.panel, _balloon.transform.position + s_scoreOffset, _camera);
             _scoreLabel.style.translate = new Translate(point.x, point.y);
         }

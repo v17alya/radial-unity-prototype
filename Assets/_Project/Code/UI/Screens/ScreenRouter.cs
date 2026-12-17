@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using RadialPrototype.Game.Levels;
+using RadialPrototype.Game.Progress;
 using RadialPrototype.Game.Scoring;
 using RadialPrototype.Game.Session;
 using RadialPrototype.Shared.Ticking;
@@ -10,31 +11,62 @@ using UnityEngine.UIElements;
 namespace RadialPrototype.UI.Screens
 {
     /// <summary>
-    /// Shows the screen that matches the session: the menu before the first launch, the HUD while playing, and
-    /// the fail or win screen at the end of a run. Screens fade in and out (the timing is in the style sheet).
-    /// Every screen lets touches through: a tap anywhere is read by the game's input, not by the UI.
+    /// Shows the screen that matches the session: the menu before a launch, the HUD while playing, and the fail or
+    /// win screen over the dimmed HUD at the end of a run. Screens fade in and out (the timing is in the style
+    /// sheet); between runs a black curtain closes, and the screens behind it change at once. Every screen lets
+    /// touches through: a tap anywhere is read by the game's input, not by the UI.
     /// </summary>
     public sealed class ScreenRouter : ILateTickable, IDisposable
     {
         private const string HiddenClass = "screen--hidden";
+        private const string DimmedClass = "screen--dimmed";
+        private const string CurtainShownClass = "curtain--shown";
+        private const string GrowingClass = "track__fill--growing";
+        private const string SlidingClass = "carousel__row--sliding";
+        private const string CurrentItemClass = "carousel__item--current";
+        private const string FarItemClass = "carousel__item--far";
+        private const string GoneItemClass = "carousel__item--gone";
+        private const int MiddleSlot = 2;
+
+        // A small carousel item with its side margins, in UI units: the row's step from one level to the next.
+        private const float CarouselStep = 96f;
+
+        // The menu's progress grows once the menu has begun to fade in, milliseconds.
+        private const long GrowDelay = 250;
+
+        // After a win the menu first shows the won level, then slides to the next one, milliseconds.
+        private const long SlideDelay = 700;
+        private const long SlideTime = 300;
 
         private readonly GameSession _session;
         private readonly LevelRun _level;
         private readonly ScoreTotals _score;
+        private readonly BestProgress _best;
         private readonly UIDocument _document;
+        private readonly Label[] _carousel = new Label[5];
         private VisualElement _menu;
         private VisualElement _hud;
         private VisualElement _fail;
         private VisualElement _win;
+        private VisualElement _curtain;
+        private VisualElement _carouselRow;
         private Label _menuScore;
         private Label _menuBest;
-        private Label _menuLevel;
+        private Label _menuBestCaption;
+        private VisualElement _menuFill;
+        private Label _menuPercent;
         private Label _winTitle;
         private Label _winScore;
         private Label _winBest;
+        private Label _failScore;
+        private Label _failBest;
+        private SessionState _shownState;
+        private bool _isAfterWin;
+        private float _menuProgress;
 
-        public ScreenRouter(UIDocument document, GameSession session, LevelRun level, ScoreTotals score)
+        public ScreenRouter(UIDocument document, GameSession session, LevelRun level, ScoreTotals score, BestProgress best)
         {
+            _best = best;
             _session = session;
             _level = level;
             _score = score;
@@ -55,12 +87,23 @@ namespace RadialPrototype.UI.Screens
             _hud = root.Q("hud");
             _fail = root.Q("fail");
             _win = root.Q("win");
+            _curtain = root.Q("curtain");
             _menuScore = root.Q<Label>("menu-score");
             _menuBest = root.Q<Label>("menu-best");
-            _menuLevel = root.Q<Label>("menu-level");
+            _menuBestCaption = root.Q<Label>("menu-best-caption");
+            _menuFill = root.Q("menu-progress-fill");
+            _menuPercent = root.Q<Label>("menu-progress-text");
+            _carouselRow = root.Q("menu-carousel-row");
+            _carousel[0] = root.Q<Label>("menu-level-before-2");
+            _carousel[1] = root.Q<Label>("menu-level-before-1");
+            _carousel[2] = root.Q<Label>("menu-level");
+            _carousel[3] = root.Q<Label>("menu-level-after-1");
+            _carousel[4] = root.Q<Label>("menu-level-after-2");
             _winTitle = root.Q<Label>("win-title");
             _winScore = root.Q<Label>("win-score");
             _winBest = root.Q<Label>("win-best");
+            _failScore = root.Q<Label>("fail-score");
+            _failBest = root.Q<Label>("fail-best");
             // Every screen starts out of the layout; the session's screen then fades in.
             foreach (VisualElement screen in new[] { _menu, _hud, _fail, _win })
             {
@@ -71,6 +114,7 @@ namespace RadialPrototype.UI.Screens
 
             VisualElement safeArea = root.Q("safe-area");
             root.RegisterCallback<GeometryChangedEvent>(_ => FitSafeArea(safeArea));
+            _shownState = _session.State;
             Show(_session.State);
         }
 
@@ -84,9 +128,16 @@ namespace RadialPrototype.UI.Screens
             return value.ToString(CultureInfo.InvariantCulture);
         }
 
-        private static void SetShown(VisualElement screen, bool isShown)
+        private static void SetShown(VisualElement screen, bool isShown, bool isBehindCurtain)
         {
             bool isHidden = screen.ClassListContains(HiddenClass);
+            if (!isShown && isBehindCurtain)
+            {
+                screen.AddToClassList(HiddenClass);
+                screen.style.display = DisplayStyle.None;
+                return;
+            }
+
             if (isShown && (isHidden || screen.resolvedStyle.display == DisplayStyle.None))
             {
                 // The screen enters the layout transparent, and the fade starts on the next frame.
@@ -122,6 +173,46 @@ namespace RadialPrototype.UI.Screens
             area.style.paddingBottom = bottomRight.y;
         }
 
+        // The current level sits in the middle, two before and two after it on the sides; there is no level 0.
+        private void FillCarousel(int current)
+        {
+            for (int i = 0; i < _carousel.Length; i++)
+            {
+                int number = current + i - 2;
+                _carousel[i].text = number >= 1 ? Text(number) : string.Empty;
+                _carousel[i].visible = number >= 1;
+            }
+        }
+
+        // Marks the item in the given slot as the current level and fades the others by their distance from it.
+        private void MarkCarousel(int currentSlot)
+        {
+            for (int i = 0; i < _carousel.Length; i++)
+            {
+                int distance = Mathf.Abs(i - currentSlot);
+                _carousel[i].EnableInClassList(CurrentItemClass, distance == 0);
+                _carousel[i].EnableInClassList(FarItemClass, distance == 2);
+                _carousel[i].EnableInClassList(GoneItemClass, distance > 2);
+            }
+        }
+
+        private void SlideCarousel()
+        {
+            _carouselRow.AddToClassList(SlidingClass);
+            MarkCarousel(MiddleSlot + 1);
+            _carouselRow.style.translate = new Translate(-CarouselStep, 0f);
+            _carouselRow.schedule.Execute(SettleCarousel).ExecuteLater(SlideTime);
+        }
+
+        // The slid row looks the same as the next level's row at rest, so it is swapped for it at once.
+        private void SettleCarousel()
+        {
+            _carouselRow.RemoveFromClassList(SlidingClass);
+            FillCarousel(_level.Number);
+            MarkCarousel(MiddleSlot);
+            _carouselRow.style.translate = new Translate(0f, 0f);
+        }
+
         private void Show(SessionState state)
         {
             if (_menu == null)
@@ -129,22 +220,76 @@ namespace RadialPrototype.UI.Screens
                 return;
             }
 
-            SetShown(_menu, state == SessionState.Ready);
-            SetShown(_hud, state == SessionState.Playing);
-            SetShown(_fail, state == SessionState.Failed);
-            SetShown(_win, state == SessionState.Won);
-            if (state == SessionState.Ready)
+            bool isBehindCurtain = _shownState == SessionState.Switching;
+            _shownState = state;
+            _curtain.EnableInClassList(CurtainShownClass, state == SessionState.Switching);
+            if (state == SessionState.Switching)
             {
-                _menuScore.text = Text(_score.Total);
-                _menuBest.text = Text(_score.Best);
-                _menuLevel.text = Text(_level.Number);
+                // The end screen stays while the curtain closes over it.
+                return;
             }
-            else if (state == SessionState.Won)
+
+            bool isEnd = state is SessionState.Failed or SessionState.Won;
+            if (isEnd)
             {
-                _winTitle.text = "LEVEL " + Text(_level.Number) + "\nCOMPLETE";
-                _winScore.text = Text(_score.Total);
-                _winBest.text = "BEST: " + Text(_score.Best);
+                _isAfterWin = state == SessionState.Won;
             }
+
+            SetShown(_menu, state == SessionState.Ready, isBehindCurtain);
+            SetShown(_hud, state == SessionState.Playing || isEnd, isBehindCurtain);
+            _hud.EnableInClassList(DimmedClass, isEnd);
+            SetShown(_fail, state == SessionState.Failed, isBehindCurtain);
+            SetShown(_win, state == SessionState.Won, isBehindCurtain);
+            switch (state)
+            {
+                case SessionState.Ready:
+                    FillMenu();
+                    break;
+                case SessionState.Failed:
+                    _failScore.text = Text(_score.Total);
+                    _failBest.text = "BEST : " + Text(_score.Best);
+                    break;
+                case SessionState.Won:
+                    _winTitle.text = "LEVEL " + Text(_level.Number) + "\nCOMPLETE";
+                    _winScore.text = Text(_score.Total);
+                    _winBest.text = "BEST : " + Text(_score.Best);
+                    break;
+            }
+        }
+
+        private void FillMenu()
+        {
+            _menuScore.text = Text(_score.Total);
+            _menuBest.text = Text(_score.Best);
+            _menuBestCaption.text = _score.IsNewBest ? "NEW BEST:" : "BEST:";
+            _carouselRow.RemoveFromClassList(SlidingClass);
+            _carouselRow.style.translate = new Translate(0f, 0f);
+            MarkCarousel(MiddleSlot);
+            if (_isAfterWin)
+            {
+                _isAfterWin = false;
+                FillCarousel(_level.Number - 1);
+                _carouselRow.schedule.Execute(SlideCarousel).ExecuteLater(SlideDelay);
+            }
+            else
+            {
+                FillCarousel(_level.Number);
+            }
+
+            int percent = Mathf.RoundToInt(_best.Value * 100f);
+            _menuPercent.text = Text(percent) + "%";
+
+            // The bar grows from empty once the menu is on screen.
+            _menuProgress = percent;
+            _menuFill.RemoveFromClassList(GrowingClass);
+            _menuFill.style.width = 0f;
+            _menuFill.schedule.Execute(GrowMenuProgress).ExecuteLater(GrowDelay);
+        }
+
+        private void GrowMenuProgress()
+        {
+            _menuFill.AddToClassList(GrowingClass);
+            _menuFill.style.width = Length.Percent(_menuProgress);
         }
     }
 }
