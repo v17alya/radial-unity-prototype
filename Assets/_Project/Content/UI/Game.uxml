@@ -8,7 +8,10 @@
             <ui:VisualElement class="progress" picking-mode="Ignore">
                 <ui:Label name="hud-level" class="progress__level" picking-mode="Ignore" />
                 <ui:VisualElement class="progress__track" picking-mode="Ignore">
-                    <ui:VisualElement name="hud-fill" class="progress__fill" picking-mode="Ignore" />
+                    <ui:VisualElement name="hud-fill" class="progress__fill" picking-mode="Ignore">
+                        <ui:VisualElement class="progress__glow" picking-mode="Ignore" />
+                        <ui:VisualElement class="progress__knob" picking-mode="Ignore" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:Label name="hud-next" class="progress__level" picking-mode="Ignore" />
             </ui:VisualElement>

@@ -21,9 +21,9 @@ MonoBehaviour:
     width: 0.88
     height: 0.62
   _viewportStart: {x: 0.5, y: 0.55}
-  _coreRadius: 0.85
-  _detachRadius: 1.15
-  _pullRadius: 1.8
+  _coreRadius: 0.62246186
+  _detachRadius: 0.8421543
+  _pullRadius: 1.3181546
   _suckSpeed: 5
   _suckResponse: 40
   _spinSpeed: 360
@@ -33,7 +33,7 @@ MonoBehaviour:
   _powerDropRate: 6
   _powerRecoverRate: 0.8
   _swallowDuration: 0.45
-  _funnelRadius: 1.2
-  _funnelDepth: 2.5
+  _funnelRadius: 0.8787698
+  _funnelDepth: 1.8307701
   _swallowTurns: 1.25
   _maxSwallowed: 1024

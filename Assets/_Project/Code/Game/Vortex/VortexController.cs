@@ -72,7 +72,8 @@ namespace RadialPrototype.Game.Vortex
                 _isPlaced = true;
             }
 
-            if (_input.IsHeld)
+            // The finger steers only during a climb: on the end screens it is just waiting to tap.
+            if (_input.IsHeld && _flight.IsFlying)
             {
                 float screenHeight = _rig.PlaneArea(s_screen).height;
                 _motion.Drag(_input.Delta * (screenHeight * _config.DragScale));

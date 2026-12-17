@@ -109,7 +109,6 @@ Label {
     margin-right: var(--space-2);
     border-radius: 9px;
     background-color: rgba(255, 255, 255, 0.3);
-    overflow: hidden;
 }
 
 .progress__fill {
@@ -117,6 +116,27 @@ Label {
     height: 100%;
     border-radius: 9px;
     background-color: var(--color-text);
+}
+
+/* The knob rides the fill's end; a wider faint disc behind it stands in for a glow. */
+.progress__knob {
+    position: absolute;
+    right: -17px;
+    top: -8px;
+    width: 34px;
+    height: 34px;
+    border-radius: 17px;
+    background-color: var(--color-text);
+}
+
+.progress__glow {
+    position: absolute;
+    right: -36px;
+    top: -27px;
+    width: 72px;
+    height: 72px;
+    border-radius: 36px;
+    background-color: rgba(255, 255, 255, 0.3);
 }
 
 .balloon-score {
@@ -135,8 +155,8 @@ Label {
     left: 0;
     top: 0;
     width: 160px;
-    height: 80px;
+    height: 90px;
     margin-left: -80px;
-    margin-top: -40px;
-    font-size: 64px;
+    margin-top: -45px;
+    font-size: 68px;
 }
