@@ -1063,6 +1063,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9177337525872365704}
   - component: {fileID: 4112845763780352178}
+  - component: {fileID: 6414805599121686126}
   m_Layer: 0
   m_Name: Bracket
   m_TagString: Untagged
@@ -1217,6 +1218,22 @@ MonoBehaviour:
   - {fileID: 6362214723619801712}
   - {fileID: 5557149323970142670}
   - {fileID: 5796911819904305514}
+--- !u!114 &6414805599121686126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3464550027581880703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3344eb47fbc944a95a9a9f9497e1db0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RadialPrototype.Game::RadialPrototype.Game.Obstacles.Obstacle
+  _behaviours: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &3587888933388099817
 GameObject:
   m_ObjectHideFlags: 0

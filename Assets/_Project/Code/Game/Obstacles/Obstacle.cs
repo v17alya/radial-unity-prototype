@@ -1,0 +1,122 @@
+using System.Collections.Generic;
+using RadialPrototype.Game.Fracture;
+using RadialPrototype.Game.Playfield;
+using RadialPrototype.Shared.Inspector;
+using UnityEngine;
+
+namespace RadialPrototype.Game.Obstacles
+{
+    /// <summary>
+    /// Anything the balloon must not touch. It remembers where it was placed so a retry puts it back, and moves
+    /// by its behaviours through a kinematic body, so it pushes loose obstacles instead of passing through them.
+    /// A loose obstacle (a dynamic body) ignores behaviours: physics moves it.
+    /// </summary>
+    [AddComponentMenu(GameMenus.Root + "Obstacle")]
+    public sealed class Obstacle : MonoBehaviour
+    {
+        [SerializeReference]
+        [SubclassPicker]
+        [Tooltip("How the obstacle moves; their shares add up.")]
+        private List<ObstacleBehaviour> _behaviours = new List<ObstacleBehaviour>();
+
+        private Rigidbody? _body;
+        private Fracturable? _fracturable;
+        private Vector3 _placedPosition;
+        private Quaternion _placedRotation;
+        private bool _isPlaced;
+
+        /// <summary>
+        /// True when the obstacle has behaviours and nothing else moves it.
+        /// </summary>
+        public bool IsMoving => _behaviours.Count > 0 && (_body == null || _body.isKinematic);
+
+        public void SetBehaviours(IReadOnlyList<ObstacleBehaviour> behaviours)
+        {
+            _behaviours.Clear();
+            _behaviours.AddRange(behaviours);
+            Prepare();
+        }
+
+        /// <summary>
+        /// Where the obstacle stands at <paramref name="time"/>: its placement plus what its behaviours add.
+        /// </summary>
+        public (Vector3 Position, Quaternion Rotation) PoseAt(float time)
+        {
+            Prepare();
+            var pose = default(ObstaclePose);
+            for (int i = 0; i < _behaviours.Count; i++)
+            {
+                _behaviours[i]?.Apply(time, ref pose);
+            }
+
+            Vector3 position = _placedPosition + new Vector3(pose.Offset.x, pose.Offset.y, 0f);
+            return (position, _placedRotation * Quaternion.Euler(0f, 0f, pose.Angle));
+        }
+
+        /// <summary>
+        /// Moves the obstacle to its pose at <paramref name="time"/>; call on the physics step.
+        /// </summary>
+        public void Move(float time)
+        {
+            (Vector3 position, Quaternion rotation) = PoseAt(time);
+            _body!.MovePosition(position);
+            _body.MoveRotation(rotation);
+        }
+
+        /// <summary>
+        /// Puts the obstacle back as it was placed, whole, still and in its pose at <paramref name="time"/>.
+        /// </summary>
+        public void Restart(float time)
+        {
+            Prepare();
+            gameObject.SetActive(true);
+            (Vector3 position, Quaternion rotation) = IsMoving ? PoseAt(time) : (_placedPosition, _placedRotation);
+            transform.SetPositionAndRotation(position, rotation);
+            if (_body != null)
+            {
+                _body.position = position;
+                _body.rotation = rotation;
+                if (!_body.isKinematic)
+                {
+                    _body.linearVelocity = Vector3.zero;
+                    _body.angularVelocity = Vector3.zero;
+                }
+            }
+
+            if (_fracturable != null)
+            {
+                _fracturable.Restore();
+            }
+        }
+
+        private void Awake()
+        {
+            Prepare();
+        }
+
+        // Runs once, before anything moves the obstacle: what it finds here is its placement.
+        private void Prepare()
+        {
+            if (!_isPlaced)
+            {
+                _isPlaced = true;
+                foreach (Transform part in GetComponentsInChildren<Transform>(true))
+                {
+                    part.gameObject.layer = GameLayers.Obstacle;
+                }
+
+                _placedPosition = transform.position;
+                _placedRotation = transform.rotation;
+                TryGetComponent(out _fracturable);
+                TryGetComponent(out _body);
+            }
+
+            if (_behaviours.Count > 0 && _body == null)
+            {
+                _body = gameObject.AddComponent<Rigidbody>();
+                _body.isKinematic = true;
+                _body.interpolation = RigidbodyInterpolation.Interpolate;
+            }
+        }
+    }
+}

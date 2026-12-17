@@ -1036,6 +1036,7 @@ GameObject:
   - component: {fileID: 7413139070894482918}
   - component: {fileID: 7285898701752269614}
   - component: {fileID: 3745286921288740368}
+  - component: {fileID: 7661502644949446315}
   m_Layer: 0
   m_Name: Plank
   m_TagString: Untagged
@@ -1129,3 +1130,19 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 56
   m_CollisionDetection: 0
+--- !u!114 &7661502644949446315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8883414343517530078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3344eb47fbc944a95a9a9f9497e1db0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RadialPrototype.Game::RadialPrototype.Game.Obstacles.Obstacle
+  _behaviours: []
+  references:
+    version: 2
+    RefIds: []
