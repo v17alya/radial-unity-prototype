@@ -103,6 +103,7 @@ namespace RadialPrototype.App.Boot
             containerBuilder.RegisterValue(_scorePopupConfig);
 
             // The ticker runs in registration order: input, then the climb, then what reads both.
+            containerBuilder.RegisterType(typeof(PressFilters), new[] { typeof(PressFilters) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(PointerDrag), new[] { typeof(IDragInput), typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(BalloonFlight), new[] { typeof(BalloonFlight), typeof(ITickable), typeof(IRestartable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(VortexController), new[] { typeof(VortexController), typeof(ITickable), typeof(IRestartable) }, Lifetime.Singleton, Resolution.Lazy);

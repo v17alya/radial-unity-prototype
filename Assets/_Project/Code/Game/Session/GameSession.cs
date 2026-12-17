@@ -33,6 +33,7 @@ namespace RadialPrototype.Game.Session
         private readonly IRestartable[] _restartables;
         private float _endedFor;
         private bool _toNextLevel;
+        private bool _toMenu;
 
         public GameSession(IDragInput input, BalloonFlight flight, IBalloonContact contact, LevelRun level, IEnumerable<IRestartable> restartables)
         {
@@ -66,6 +67,14 @@ namespace RadialPrototype.Game.Session
             }
         }
 
+        /// <summary>
+        /// Closes the end screen into the menu instead of the next run; a won level still moves on to the next one.
+        /// </summary>
+        public void ToMenu()
+        {
+            CloseEndScreen(true);
+        }
+
         public void Dispose()
         {
             _input.Pressed -= OnInputPressed;
@@ -80,12 +89,18 @@ namespace RadialPrototype.Game.Session
                 return;
             }
 
+            CloseEndScreen(false);
+        }
+
+        private void CloseEndScreen(bool toMenu)
+        {
             if (State is not (SessionState.Failed or SessionState.Won) || _endedFor < NextRunDelay)
             {
                 return;
             }
 
             _toNextLevel = State == SessionState.Won;
+            _toMenu = toMenu;
             End(SessionState.Switching);
         }
 
@@ -101,7 +116,7 @@ namespace RadialPrototype.Game.Session
                 _restartables[i].Restart();
             }
 
-            if (_toNextLevel)
+            if (_toNextLevel || _toMenu)
             {
                 SetState(SessionState.Ready);
             }

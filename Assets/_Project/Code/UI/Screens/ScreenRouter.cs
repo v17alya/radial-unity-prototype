@@ -1,5 +1,7 @@
 using System;
 using System.Globalization;
+using PrimeTween;
+using RadialPrototype.Game.Controls;
 using RadialPrototype.Game.Levels;
 using RadialPrototype.Game.Progress;
 using RadialPrototype.Game.Scoring;
@@ -16,7 +18,7 @@ namespace RadialPrototype.UI.Screens
     /// sheet); between runs a black curtain closes, and the screens behind it change at once. Every screen lets
     /// touches through: a tap anywhere is read by the game's input, not by the UI.
     /// </summary>
-    public sealed class ScreenRouter : ILateTickable, IDisposable
+    public sealed class ScreenRouter : ILateTickable, IPressFilter, IDisposable
     {
         private const string HiddenClass = "screen--hidden";
         private const string DimmedClass = "screen--dimmed";
@@ -26,7 +28,12 @@ namespace RadialPrototype.UI.Screens
         private const string CurrentItemClass = "carousel__item--current";
         private const string FarItemClass = "carousel__item--far";
         private const string GoneItemClass = "carousel__item--gone";
+        private const string HomeClass = "end__icon--right";
+        private const string ChartClass = "end__icon--left";
+        // The opacity of .carousel__item--far in Game.uss.
+        private const float FarItemOpacity = 0.25f;
         private const int MiddleSlot = 2;
+        private const float ButtonMargin = 24f;
 
         // A small carousel item with its side margins, in UI units: the row's step from one level to the next.
         private const float CarouselStep = 96f;
@@ -36,7 +43,7 @@ namespace RadialPrototype.UI.Screens
 
         // After a win the menu first shows the won level, then slides to the next one, milliseconds.
         private const long SlideDelay = 700;
-        private const long SlideTime = 300;
+        private const long SlideTime = 400;
 
         private readonly GameSession _session;
         private readonly LevelRun _level;
@@ -45,6 +52,7 @@ namespace RadialPrototype.UI.Screens
         private readonly UIDocument _document;
         private readonly Label[] _carousel = new Label[5];
         private VisualElement _menu;
+        private VisualElement _gear;
         private VisualElement _hud;
         private VisualElement _fail;
         private VisualElement _win;
@@ -64,8 +72,9 @@ namespace RadialPrototype.UI.Screens
         private bool _isAfterWin;
         private float _menuProgress;
 
-        public ScreenRouter(UIDocument document, GameSession session, LevelRun level, ScoreTotals score, BestProgress best)
+        public ScreenRouter(UIDocument document, GameSession session, LevelRun level, ScoreTotals score, BestProgress best, PressFilters pressFilters)
         {
+            pressFilters.Add(this);
             _best = best;
             _session = session;
             _level = level;
@@ -84,6 +93,7 @@ namespace RadialPrototype.UI.Screens
 
             VisualElement root = _document.rootVisualElement;
             _menu = root.Q("menu");
+            _gear = root.Q(className: "menu__gear");
             _hud = root.Q("hud");
             _fail = root.Q("fail");
             _win = root.Q("win");
@@ -118,9 +128,44 @@ namespace RadialPrototype.UI.Screens
             Show(_session.State);
         }
 
+        // A tap on a screen's own button is not a tap on the game: the gear and the chart are stubs, home opens the menu.
+        public bool Ignores(Vector2 screenPosition)
+        {
+            if (_shownState == SessionState.Ready)
+            {
+                return Hits(_gear, screenPosition);
+            }
+
+            if (_shownState is not (SessionState.Failed or SessionState.Won))
+            {
+                return false;
+            }
+
+            VisualElement screen = _shownState == SessionState.Failed ? _fail : _win;
+            if (Hits(screen.Q(className: HomeClass), screenPosition))
+            {
+                _session.ToMenu();
+                return true;
+            }
+
+            return Hits(screen.Q(className: ChartClass), screenPosition);
+        }
+
         public void Dispose()
         {
             _session.StateChanged -= Show;
+        }
+
+        private static bool Hits(VisualElement element, Vector2 screenPosition)
+        {
+            if (element == null || element.panel == null)
+            {
+                return false;
+            }
+
+            Vector2 point = RuntimePanelUtils.ScreenToPanel(element.panel, new Vector2(screenPosition.x, Screen.height - screenPosition.y));
+            Rect area = element.worldBound;
+            return Rect.MinMaxRect(area.xMin - ButtonMargin, area.yMin - ButtonMargin, area.xMax + ButtonMargin, area.yMax + ButtonMargin).Contains(point);
         }
 
         private static string Text(int value)
@@ -200,8 +245,8 @@ namespace RadialPrototype.UI.Screens
         {
             _carouselRow.AddToClassList(SlidingClass);
             MarkCarousel(MiddleSlot + 1);
-            _carouselRow.style.translate = new Translate(-CarouselStep, 0f);
-            _carouselRow.schedule.Execute(SettleCarousel).ExecuteLater(SlideTime);
+            Tween.Custom(this, 0f, -CarouselStep, SlideTime / 1000f, (router, x) => router._carouselRow.style.translate = new Translate(x, 0f), Ease.InOutSine)
+                .OnComplete(this, router => router.SettleCarousel());
         }
 
         // The slid row looks the same as the next level's row at rest, so it is swapped for it at once.
@@ -211,6 +256,12 @@ namespace RadialPrototype.UI.Screens
             FillCarousel(_level.Number);
             MarkCarousel(MiddleSlot);
             _carouselRow.style.translate = new Translate(0f, 0f);
+
+            // The level two steps ahead had no item in the slid row: it fades in instead of popping up.
+            VisualElement newcomer = _carousel[_carousel.Length - 1];
+            newcomer.style.opacity = 0f;
+            Tween.Custom(newcomer, 0f, FarItemOpacity, SlideTime / 1000f, (item, x) => item.style.opacity = x, Ease.InOutSine)
+                .OnComplete(newcomer, item => item.style.opacity = StyleKeyword.Null);
         }
 
         private void Show(SessionState state)

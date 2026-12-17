@@ -151,6 +151,20 @@ namespace RadialPrototype.Game.Tests
         }
 
         [Test]
+        public void HomeOnTheLossScreenOpensTheMenuWithoutALaunch()
+        {
+            _input.Press();
+            _contact.Touch();
+            _session.Tick(GameSession.NextRunDelay);
+
+            _session.ToMenu();
+            _session.Tick(GameSession.SwitchTime);
+
+            Assert.That(_session.State, Is.EqualTo(SessionState.Ready));
+            Assert.That(_restartable.Count, Is.EqualTo(1));
+        }
+
+        [Test]
         public void TheBalloonStopsOnTheFinish()
         {
             _input.Press();
