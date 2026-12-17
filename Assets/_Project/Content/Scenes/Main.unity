@@ -635,7 +635,7 @@ MonoBehaviour:
   _balloonView: {fileID: 1860716518}
   _vortexView: {fileID: 1890485075}
   _cameraRig: {fileID: 689509096}
-  _levelConfig: {fileID: 11400000, guid: 7b45dce63e5a9494da8aa506d849eb51, type: 2}
+  _levelCatalog: {fileID: 11400000, guid: 24e5b229b4b2b4a95a3ee5221a92778f, type: 2}
   _levelRoot: {fileID: 585692816}
 --- !u!114 &786306971
 MonoBehaviour:

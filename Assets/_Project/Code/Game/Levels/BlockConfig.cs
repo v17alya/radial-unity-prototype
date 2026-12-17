@@ -20,11 +20,17 @@ namespace RadialPrototype.Game.Levels
         private float _length = 30f;
 
         [SerializeField]
+        [Tooltip("Lets a generated level flip the block left to right. Off for a block that only reads one way.")]
+        private bool _mirrorable = true;
+
+        [SerializeField]
         private List<ObstaclePlacement> _placements = new List<ObstaclePlacement>();
 
         public BlockDifficulty Difficulty => _difficulty;
 
         public float Length => _length;
+
+        public bool Mirrorable => _mirrorable;
 
         public IReadOnlyList<ObstaclePlacement> Placements => _placements;
 
@@ -33,6 +39,11 @@ namespace RadialPrototype.Game.Levels
             _difficulty = difficulty;
             _length = length;
             SetPlacements(placements);
+        }
+
+        internal void SetMirrorable(bool mirrorable)
+        {
+            _mirrorable = mirrorable;
         }
 
         internal void SetPlacements(IEnumerable<ObstaclePlacement> placements)

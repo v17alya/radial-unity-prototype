@@ -24,6 +24,7 @@ namespace RadialPrototype.Game.Obstacles
         private Vector3 _placedPosition;
         private Quaternion _placedRotation;
         private bool _isPlaced;
+        private bool _mirrored;
 
         /// <summary>
         /// True when the obstacle has behaviours and nothing else moves it.
@@ -35,10 +36,12 @@ namespace RadialPrototype.Game.Obstacles
         /// <summary>
         /// Sets where the obstacle stands and how it moves, and puts it there whole, as at the start of a run.
         /// </summary>
-        public void Place(Vector3 position, Quaternion rotation, IReadOnlyList<ObstacleBehaviour> behaviours)
+        /// <param name="mirrored">Flips the motion left to right, for a block placed mirrored.</param>
+        public void Place(Vector3 position, Quaternion rotation, IReadOnlyList<ObstacleBehaviour> behaviours, bool mirrored)
         {
             _behaviours.Clear();
             _behaviours.AddRange(behaviours);
+            _mirrored = mirrored;
             Prepare();
             _placedPosition = position;
             _placedRotation = rotation;
@@ -68,6 +71,13 @@ namespace RadialPrototype.Game.Obstacles
             for (int i = 0; i < _behaviours.Count; i++)
             {
                 _behaviours[i]?.Apply(time, ref pose);
+            }
+
+            // Mirroring the summed pose flips any behaviour, so none of them needs to know about it.
+            if (_mirrored)
+            {
+                pose.Offset.x = -pose.Offset.x;
+                pose.Angle = -pose.Angle;
             }
 
             Vector3 position = _placedPosition + new Vector3(pose.Offset.x, pose.Offset.y, 0f);

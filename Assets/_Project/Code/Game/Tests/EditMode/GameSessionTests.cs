@@ -16,7 +16,7 @@ namespace RadialPrototype.Game.Tests
         private const float Finish = 20f;
 
         private BalloonConfig _config = null!;
-        private LevelConfig _levelConfig = null!;
+        private LevelCatalog _catalog = null!;
         private GameObject _levelRoot = null!;
         private LevelRun _level = null!;
         private FakeDragInput _input = null!;
@@ -33,11 +33,11 @@ namespace RadialPrototype.Game.Tests
             _contact = new FakeContact();
             _restartable = new CountingRestartable();
             _flight = new BalloonFlight(_config);
-            _levelConfig = ScriptableObject.CreateInstance<LevelConfig>();
-            _levelConfig.Set(Finish, Array.Empty<BlockConfig>());
+            _catalog = ScriptableObject.CreateInstance<LevelCatalog>();
+            _catalog.Set(Array.Empty<LevelConfig>(), Array.Empty<BlockConfig>(), Array.Empty<LevelTemplate>(), Finish, 1f);
             _levelRoot = new GameObject("Level");
             LevelRoot root = _levelRoot.AddComponent<LevelRoot>();
-            _level = new LevelRun(_levelConfig, new ObstaclePool(root), new ObstacleField(), root);
+            _level = new LevelRun(new LevelPlanner(_catalog), new FakeLevelProgress(1), new ObstaclePool(root), new ObstacleField(), root);
             _session = new GameSession(_input, _flight, _contact, _level, new List<IRestartable> { _flight, _restartable });
         }
 
@@ -46,7 +46,7 @@ namespace RadialPrototype.Game.Tests
         {
             _session.Dispose();
             Object.DestroyImmediate(_config);
-            Object.DestroyImmediate(_levelConfig);
+            Object.DestroyImmediate(_catalog);
             Object.DestroyImmediate(_levelRoot);
         }
 

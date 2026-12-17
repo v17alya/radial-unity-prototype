@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6acb40b62633249afb9c9276d49d0fc7, type: 3}
+  m_Name: Mill
+  m_EditorClassIdentifier: RadialPrototype.Game::RadialPrototype.Game.Levels.BlockConfig
+  _difficulty: 2
+  _length: 32
+  _mirrorable: 1
+  _placements:
+  - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
+    _position: {x: 0, y: 3}
+    _angle: 0
+    _behaviours:
+    - rid: 1517075755693768998
+  - _obstacle: {fileID: 11400000, guid: 34813a01c13ca4b2394ee24dac25f884, type: 2}
+    _position: {x: -1.4, y: 8}
+    _angle: 0
+    _behaviours:
+    - rid: 1517075755693768999
+  - _obstacle: {fileID: 11400000, guid: 34813a01c13ca4b2394ee24dac25f884, type: 2}
+    _position: {x: 1.4, y: 11}
+    _angle: 0
+    _behaviours:
+    - rid: 1517075755693769000
+  - _obstacle: {fileID: 11400000, guid: 777188b819a9e4129901fc2565f06f73, type: 2}
+    _position: {x: -2.4, y: 17}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: 777188b819a9e4129901fc2565f06f73, type: 2}
+    _position: {x: 2.4, y: 17}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
+    _position: {x: 0, y: 17}
+    _angle: 0
+    _behaviours:
+    - rid: 1517075755693769001
+  - _obstacle: {fileID: 11400000, guid: 1623fb4a9d0f64dcbbb66fcae369f833, type: 2}
+    _position: {x: -3.2, y: 22.5}
+    _angle: 0
+    _behaviours:
+    - rid: 1517075755693769002
+  - _obstacle: {fileID: 11400000, guid: 1623fb4a9d0f64dcbbb66fcae369f833, type: 2}
+    _position: {x: 3.2, y: 26}
+    _angle: 0
+    _behaviours:
+    - rid: 1517075755693769003
+  - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
+    _position: {x: 0, y: 30}
+    _angle: 0
+    _behaviours:
+    - rid: 1517075755693769004
+  references:
+    version: 2
+    RefIds:
+    - rid: 1517075755693768998
+      type: {class: Rotate, ns: RadialPrototype.Game.Obstacles, asm: RadialPrototype.Game}
+      data:
+        _speed: 120
+        _phase: 0
+    - rid: 1517075755693768999
+      type: {class: Slide, ns: RadialPrototype.Game.Obstacles, asm: RadialPrototype.Game}
+      data:
+        _offset: {x: 2.8, y: 0}
+        _period: 1.8
+        _phase: 0
+    - rid: 1517075755693769000
+      type: {class: Slide, ns: RadialPrototype.Game.Obstacles, asm: RadialPrototype.Game}
+      data:
+        _offset: {x: -2.8, y: 0}
+        _period: 1.8
+        _phase: 0
+    - rid: 1517075755693769001
+      type: {class: Swing, ns: RadialPrototype.Game.Obstacles, asm: RadialPrototype.Game}
+      data:
+        _amplitude: 50
+        _period: 1.6
+        _phase: 0
+    - rid: 1517075755693769002
+      type: {class: Rotate, ns: RadialPrototype.Game.Obstacles, asm: RadialPrototype.Game}
+      data:
+        _speed: 120
+        _phase: 0
+    - rid: 1517075755693769003
+      type: {class: Rotate, ns: RadialPrototype.Game.Obstacles, asm: RadialPrototype.Game}
+      data:
+        _speed: -120
+        _phase: 0
+    - rid: 1517075755693769004
+      type: {class: Rotate, ns: RadialPrototype.Game.Obstacles, asm: RadialPrototype.Game}
+      data:
+        _speed: -90
+        _phase: 0
