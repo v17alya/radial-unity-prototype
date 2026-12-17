@@ -11715,6 +11715,7 @@ MonoBehaviour:
   _effectsView: {fileID: 2125617038}
   _audioConfig: {fileID: 11400000, guid: 6bcbbc5604ad246a9a110217dce46452, type: 2}
   _audioView: {fileID: 16798169}
+  _hapticsConfig: {fileID: 11400000, guid: a855e70e1aef14b7abfe752a9c902d6a, type: 2}
   _pipelines: {fileID: -6766982352335285333, guid: 5f1e74482e61942f1bb1c50293de164e, type: 3}
   _screens: {fileID: 121528400}
   _scorePopupConfig: {fileID: 11400000, guid: 3542c67ace3d8478cbd66b127c9fea50, type: 2}
@@ -18253,7 +18254,7 @@ Transform:
   m_GameObject: {fileID: 1610443977}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 23.2}
+  m_LocalPosition: {x: 0, y: 0, z: 12}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
