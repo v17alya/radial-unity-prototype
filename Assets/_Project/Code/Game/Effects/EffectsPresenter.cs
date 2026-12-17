@@ -7,13 +7,21 @@ using UnityEngine;
 namespace RadialPrototype.Game.Effects
 {
     /// <summary>
-    /// Plays the effects for how a run ends: shreds when the balloon pops, stars on a win; a new run clears them.
+    /// Plays the effects for how a run ends: the veil and confetti at once on a loss, the veil and stars after a
+    /// short pause on a win; the next run clears them.
     /// </summary>
     public sealed class EffectsPresenter : IDisposable
     {
-        // Stars fill the screen around its centre, in front of the obstacles.
-        private static readonly Vector2 s_starsViewport = new Vector2(0.5f, 0.55f);
-        private const float StarsDepth = -2f;
+        /// <summary>
+        /// How long the balloon rests on the finish before the win screen fades in, seconds. The win screen's style
+        /// waits as long.
+        /// </summary>
+        public const float WinPause = 0.5f;
+
+        private static readonly Rect s_screen = new Rect(0f, 0f, 1f, 1f);
+
+        // The particles fly in front of the obstacles and the veil.
+        private const float ParticlesDepth = -2f;
 
         private readonly EffectsView _view;
         private readonly GameSession _session;
@@ -38,17 +46,30 @@ namespace RadialPrototype.Game.Effects
         {
             switch (state)
             {
+                case SessionState.Ready:
                 case SessionState.Playing:
                     _view.Clear();
                     break;
                 case SessionState.Failed:
-                    _view.Pop(new Vector3(0f, _flight.Height, 0f));
+                    _view.Veil(0f);
+                    _view.SprayConfetti(ScreenCentre(), ScreenHalfSize());
                     break;
                 case SessionState.Won:
-                    Vector2 centre = _rig.PlanePoint(s_starsViewport);
-                    _view.Celebrate(new Vector3(centre.x, _flight.Height + centre.y, StarsDepth));
+                    _view.Veil(WinPause);
+                    _view.SprayStars(ScreenCentre(), ScreenHalfSize());
                     break;
             }
+        }
+
+        private Vector3 ScreenCentre()
+        {
+            Rect screen = _rig.PlaneArea(s_screen);
+            return new Vector3(screen.center.x, _flight.Height + screen.center.y, ParticlesDepth);
+        }
+
+        private Vector2 ScreenHalfSize()
+        {
+            return _rig.PlaneArea(s_screen).size * 0.5f;
         }
     }
 }
