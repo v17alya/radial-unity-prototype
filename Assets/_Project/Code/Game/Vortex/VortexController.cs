@@ -15,6 +15,9 @@ namespace RadialPrototype.Game.Vortex
     {
         private static readonly Rect s_screen = new Rect(0f, 0f, 1f, 1f);
 
+        // How long the vortex takes to vanish once the balloon reaches the finish, seconds.
+        private const float HideTime = 0.25f;
+
         private readonly VortexConfig _config;
         private readonly IDragInput _input;
         private readonly BalloonFlight _flight;
@@ -24,6 +27,7 @@ namespace RadialPrototype.Game.Vortex
         private readonly VortexPower _power;
         private bool _isPlaced;
         private bool _isMoving;
+        private float _visibility = 1f;
 
         public VortexController(VortexConfig config, IDragInput input, BalloonFlight flight, CameraRig rig, VortexView view)
         {
@@ -56,6 +60,7 @@ namespace RadialPrototype.Game.Vortex
             _isPlaced = false;
             _isMoving = false;
             Velocity = Vector3.zero;
+            _visibility = 1f;
             _power.Refill();
         }
 
@@ -91,7 +96,8 @@ namespace RadialPrototype.Game.Vortex
             WorldPosition = position;
             _isMoving = true;
             _view.SetPosition(WorldPosition);
-            _view.Show(_power.Value, deltaTime);
+            _visibility = Mathf.MoveTowards(_visibility, _flight.IsFinished ? 0f : 1f, deltaTime / HideTime);
+            _view.Show(_power.Value, _visibility, deltaTime);
         }
     }
 }

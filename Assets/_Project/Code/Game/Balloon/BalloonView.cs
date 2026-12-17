@@ -13,10 +13,6 @@ namespace RadialPrototype.Game.Balloon
         private static readonly int s_baseColor = Shader.PropertyToID("_BaseColor");
 
         [SerializeField]
-        [Tooltip("The balloon's model, hidden while it is popped.")]
-        private GameObject _model = null!;
-
-        [SerializeField]
         [Tooltip("A soft shadow lying on the ground under the start; it shrinks and fades as the balloon climbs.")]
         private Renderer? _groundShadow;
 
@@ -40,14 +36,6 @@ namespace RadialPrototype.Game.Balloon
         {
             transform.position = new Vector3(0f, height, 0f);
             ShowShadow(height);
-        }
-
-        public void SetVisible(bool isVisible)
-        {
-            if (_model.activeSelf != isVisible)
-            {
-                _model.SetActive(isVisible);
-            }
         }
 
         private void ShowShadow(float height)

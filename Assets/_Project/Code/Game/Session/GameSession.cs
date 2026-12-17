@@ -10,8 +10,9 @@ namespace RadialPrototype.Game.Session
 {
     /// <summary>
     /// The run's flow: a touch on the menu launches the balloon; an obstacle touching it ends the run, reaching the
-    /// finish wins it. After a loss the next touch replays the level and launches at once; after a win it builds
-    /// the next level and shows its menu, and the touch after that launches.
+    /// finish wins it. A touch on an end screen closes the screen for a moment while the next run is set up behind
+    /// it: after a loss the level replays and launches at once; after a win the next level shows its menu, and the
+    /// touch after that launches.
     /// </summary>
     public sealed class GameSession : ITickable, IDisposable
     {
@@ -20,12 +21,18 @@ namespace RadialPrototype.Game.Session
         /// </summary>
         public const float NextRunDelay = 0.35f;
 
+        /// <summary>
+        /// How long the screen stays closed between runs, seconds.
+        /// </summary>
+        public const float SwitchTime = 0.25f;
+
         private readonly IDragInput _input;
         private readonly BalloonFlight _flight;
         private readonly IBalloonContact _contact;
         private readonly LevelRun _level;
         private readonly IRestartable[] _restartables;
         private float _endedFor;
+        private bool _toNextLevel;
 
         public GameSession(IDragInput input, BalloonFlight flight, IBalloonContact contact, LevelRun level, IEnumerable<IRestartable> restartables)
         {
@@ -46,12 +53,16 @@ namespace RadialPrototype.Game.Session
         {
             if (State == SessionState.Playing && _flight.Height >= _level.FinishHeight)
             {
-                _flight.Stop();
+                _flight.Finish();
                 End(SessionState.Won);
             }
-            else if (State is SessionState.Failed or SessionState.Won)
+            else if (State is SessionState.Failed or SessionState.Won or SessionState.Switching)
             {
                 _endedFor += deltaTime;
+                if (State == SessionState.Switching && _endedFor >= SwitchTime)
+                {
+                    StartNextRun();
+                }
             }
         }
 
@@ -74,8 +85,13 @@ namespace RadialPrototype.Game.Session
                 return;
             }
 
-            bool won = State == SessionState.Won;
-            if (won)
+            _toNextLevel = State == SessionState.Won;
+            End(SessionState.Switching);
+        }
+
+        private void StartNextRun()
+        {
+            if (_toNextLevel)
             {
                 _level.Next();
             }
@@ -85,7 +101,7 @@ namespace RadialPrototype.Game.Session
                 _restartables[i].Restart();
             }
 
-            if (won)
+            if (_toNextLevel)
             {
                 SetState(SessionState.Ready);
             }
@@ -99,7 +115,7 @@ namespace RadialPrototype.Game.Session
         {
             if (State == SessionState.Playing)
             {
-                _flight.Pop();
+                _flight.Stop();
                 End(SessionState.Failed);
             }
         }
@@ -112,7 +128,7 @@ namespace RadialPrototype.Game.Session
 
         private void Launch()
         {
-            _flight.Launch();
+            _flight.Launch(_level.FinishHeight);
             SetState(SessionState.Playing);
         }
 

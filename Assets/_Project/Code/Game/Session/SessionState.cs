@@ -6,5 +6,10 @@ namespace RadialPrototype.Game.Session
         Playing = 1,
         Failed = 2,
         Won = 3,
+
+        /// <summary>
+        /// The screen closes between a finished run and the next one.
+        /// </summary>
+        Switching = 4,
     }
 }

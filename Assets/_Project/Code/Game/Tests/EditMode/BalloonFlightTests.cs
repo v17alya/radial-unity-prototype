@@ -67,5 +67,19 @@ namespace RadialPrototype.Game.Tests
             Assert.That(flight.Height, Is.Zero);
             Assert.That(flight.IsFlying, Is.False);
         }
+
+        [Test]
+        public void TheBalloonSlowsDownNearItsStopHeight()
+        {
+            var flight = new BalloonFlight(_config);
+            flight.Launch(_config.BrakeDistance * 0.5f);
+            flight.Tick(_config.LaunchRamp);
+            float before = flight.Height;
+
+            flight.Tick(0.01f);
+
+            Assert.That((flight.Height - before) / 0.01f, Is.LessThan(_config.RiseSpeed));
+            Assert.That(flight.Height, Is.LessThanOrEqualTo(_config.BrakeDistance * 0.5f));
+        }
     }
 }

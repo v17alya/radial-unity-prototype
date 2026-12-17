@@ -78,11 +78,11 @@ namespace RadialPrototype.Game.Tests
             _contact.Touch();
 
             Assert.That(_session.State, Is.EqualTo(SessionState.Ready));
-            Assert.That(_flight.IsPopped, Is.False);
+            Assert.That(_flight.IsFlying, Is.False);
         }
 
         [Test]
-        public void AHitPopsTheBalloonAndEndsTheRun()
+        public void AHitStopsTheBalloonAndEndsTheRun()
         {
             _input.Press();
             _flight.Tick(1f);
@@ -90,7 +90,6 @@ namespace RadialPrototype.Game.Tests
             _contact.Touch();
 
             Assert.That(_session.State, Is.EqualTo(SessionState.Failed));
-            Assert.That(_flight.IsPopped, Is.True);
             Assert.That(_flight.IsFlying, Is.False);
         }
 
@@ -116,11 +115,11 @@ namespace RadialPrototype.Game.Tests
             _session.Tick(GameSession.NextRunDelay);
 
             _input.Press();
+            _session.Tick(GameSession.SwitchTime);
 
             Assert.That(_restartable.Count, Is.EqualTo(1));
             Assert.That(_session.State, Is.EqualTo(SessionState.Playing));
             Assert.That(_flight.Height, Is.Zero);
-            Assert.That(_flight.IsPopped, Is.False);
             Assert.That(_flight.IsFlying, Is.True);
         }
 
@@ -134,6 +133,33 @@ namespace RadialPrototype.Game.Tests
 
             Assert.That(_session.State, Is.EqualTo(SessionState.Won));
             Assert.That(_flight.IsFlying, Is.False);
+            Assert.That(_flight.IsFinished, Is.True);
+        }
+
+        [Test]
+        public void ATouchOnAnEndScreenClosesTheScreenBeforeTheNextRun()
+        {
+            _input.Press();
+            _contact.Touch();
+            _session.Tick(GameSession.NextRunDelay);
+
+            _input.Press();
+            _session.Tick(GameSession.SwitchTime * 0.5f);
+
+            Assert.That(_session.State, Is.EqualTo(SessionState.Switching));
+            Assert.That(_restartable.Count, Is.Zero);
+        }
+
+        [Test]
+        public void TheBalloonStopsOnTheFinish()
+        {
+            _input.Press();
+            for (int i = 0; i < 1000; i++)
+            {
+                _flight.Tick(0.05f);
+            }
+
+            Assert.That(_flight.Height, Is.EqualTo(Finish));
         }
 
         [Test]
@@ -145,6 +171,7 @@ namespace RadialPrototype.Game.Tests
             _session.Tick(GameSession.NextRunDelay);
 
             _input.Press();
+            _session.Tick(GameSession.SwitchTime);
 
             Assert.That(_level.Number, Is.EqualTo(2));
             Assert.That(_restartable.Count, Is.EqualTo(1));
@@ -161,6 +188,7 @@ namespace RadialPrototype.Game.Tests
             _session.Tick(0.02f);
             _session.Tick(GameSession.NextRunDelay);
             _input.Press();
+            _session.Tick(GameSession.SwitchTime);
 
             _input.Press();
 
@@ -176,6 +204,7 @@ namespace RadialPrototype.Game.Tests
             _session.Tick(GameSession.NextRunDelay);
 
             _input.Press();
+            _session.Tick(GameSession.SwitchTime);
 
             Assert.That(_level.Number, Is.EqualTo(1));
         }
