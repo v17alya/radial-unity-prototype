@@ -48,6 +48,9 @@ namespace RadialPrototype.App.Boot
         [SerializeField]
         private UIDocument _screens = null!;
 
+        [SerializeField]
+        private ScorePopupConfig _scorePopupConfig = null!;
+
         public void InstallBindings(ContainerBuilder containerBuilder)
         {
             containerBuilder.RegisterValue(_balloonConfig);
@@ -58,6 +61,7 @@ namespace RadialPrototype.App.Boot
             containerBuilder.RegisterValue(_levelCatalog);
             containerBuilder.RegisterValue(_levelRoot);
             containerBuilder.RegisterValue(_screens);
+            containerBuilder.RegisterValue(_scorePopupConfig);
 
             // The ticker runs in registration order: input, then the climb, then what reads both.
             containerBuilder.RegisterType(typeof(PointerDrag), new[] { typeof(IDragInput), typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);

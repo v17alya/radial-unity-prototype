@@ -15,7 +15,7 @@ namespace RadialPrototype.UI.Screens
     /// </summary>
     public sealed class HudPresenter : ILateTickable
     {
-        private static readonly Vector3 s_scoreOffset = new Vector3(0f, -2.1f, 0f);
+        private static readonly Vector3 s_scoreOffset = new Vector3(0f, -1.7f, 0f);
 
         private readonly BalloonFlight _flight;
         private readonly BalloonView _balloon;

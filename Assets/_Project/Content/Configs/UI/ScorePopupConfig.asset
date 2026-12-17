@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 197eebba1d8ee4ff79f742b9f5885141, type: 3}
+  m_Name: ScorePopupConfig
+  m_EditorClassIdentifier: RadialPrototype.UI::RadialPrototype.UI.Screens.ScorePopupConfig
+  _interval: 0.12
+  _capacity: 12
+  _lifetime: 0.7
+  _riseSpeed: 240
+  _lift: 110
+  _spread: 60
+  _colors:
+  - {r: 0.93, g: 0.27, b: 0.27, a: 1}
+  - {r: 1, g: 0.58, b: 0.26, a: 1}
+  - {r: 1, g: 0.86, b: 0.55, a: 1}
+  - {r: 0.42, g: 0.73, b: 1, a: 1}
+  - {r: 0.62, g: 0.9, b: 0.26, a: 1}
+  - {r: 0.45, g: 0.42, b: 0.6, a: 1}
+  - {r: 0.1, g: 0.1, b: 0.14, a: 1}
