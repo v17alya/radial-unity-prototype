@@ -1,6 +1,7 @@
 using RadialPrototype.Game.Balloon;
 using RadialPrototype.Game.Controls;
 using RadialPrototype.Game.Debris;
+using RadialPrototype.Game.Obstacles;
 using RadialPrototype.Game.Playfield;
 using RadialPrototype.Game.Scoring;
 using RadialPrototype.Game.Session;
@@ -34,23 +35,30 @@ namespace RadialPrototype.App.Boot
         [SerializeField]
         private CameraRig _cameraRig = null!;
 
+        [SerializeField]
+        private SceneObstacles _sceneObstacles = null!;
+
         public void InstallBindings(ContainerBuilder containerBuilder)
         {
             containerBuilder.RegisterValue(_balloonConfig);
             containerBuilder.RegisterValue(_vortexConfig);
-            containerBuilder.RegisterValue(_balloonView);
+            containerBuilder.RegisterValue(_balloonView, new[] { typeof(BalloonView), typeof(IBalloonContact) });
             containerBuilder.RegisterValue(_vortexView);
             containerBuilder.RegisterValue(_cameraRig);
+            containerBuilder.RegisterValue(_sceneObstacles);
 
             // The ticker runs in registration order: input, then the climb, then what reads both.
             containerBuilder.RegisterType(typeof(PointerDrag), new[] { typeof(IDragInput), typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
-            containerBuilder.RegisterType(typeof(BalloonFlight), new[] { typeof(BalloonFlight), typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
-            containerBuilder.RegisterType(typeof(VortexController), new[] { typeof(VortexController), typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
-            containerBuilder.RegisterType(typeof(DebrisSystem), new[] { typeof(DebrisSystem), typeof(ITickable), typeof(ILateTickable) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(BalloonFlight), new[] { typeof(BalloonFlight), typeof(ITickable), typeof(IRestartable) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(VortexController), new[] { typeof(VortexController), typeof(ITickable), typeof(IRestartable) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(DebrisSystem), new[] { typeof(DebrisSystem), typeof(ITickable), typeof(ILateTickable), typeof(IRestartable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(FlightPresenter), new[] { typeof(ILateTickable) }, Lifetime.Singleton, Resolution.Lazy);
+
+            // Physics order: obstacles move first, then the vortex eats from where they are.
+            containerBuilder.RegisterType(typeof(ObstacleField), new[] { typeof(ObstacleField), typeof(IFixedTickable), typeof(IRestartable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(VortexAttractor), new[] { typeof(VortexAttractor), typeof(IFixedTickable) }, Lifetime.Singleton, Resolution.Lazy);
-            containerBuilder.RegisterType(typeof(RunScore), Lifetime.Singleton, Resolution.Eager);
-            containerBuilder.RegisterType(typeof(GameSession), Lifetime.Singleton, Resolution.Eager);
+            containerBuilder.RegisterType(typeof(RunScore), new[] { typeof(RunScore), typeof(IRestartable) }, Lifetime.Singleton, Resolution.Eager);
+            containerBuilder.RegisterType(typeof(GameSession), new[] { typeof(GameSession), typeof(ITickable) }, Lifetime.Singleton, Resolution.Eager);
         }
     }
 }

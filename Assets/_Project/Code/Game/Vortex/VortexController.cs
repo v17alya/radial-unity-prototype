@@ -1,6 +1,7 @@
 using RadialPrototype.Game.Balloon;
 using RadialPrototype.Game.Controls;
 using RadialPrototype.Game.Playfield;
+using RadialPrototype.Game.Session;
 using RadialPrototype.Shared.Ticking;
 using UnityEngine;
 
@@ -10,7 +11,7 @@ namespace RadialPrototype.Game.Vortex
     /// Turns the drag into the vortex's motion. The vortex lives in the balloon's frame, so it stays on screen
     /// while the world scrolls; its area comes from the camera every frame and follows any screen shape.
     /// </summary>
-    public sealed class VortexController : ITickable
+    public sealed class VortexController : ITickable, IRestartable
     {
         private static readonly Rect s_screen = new Rect(0f, 0f, 1f, 1f);
 
@@ -49,6 +50,14 @@ namespace RadialPrototype.Game.Vortex
         /// The vortex's strength this frame, from the config's minimum to 1; it falls while the vortex moves fast.
         /// </summary>
         public float Power => _power.Value;
+
+        public void Restart()
+        {
+            _isPlaced = false;
+            _isMoving = false;
+            Velocity = Vector3.zero;
+            _power.Refill();
+        }
 
         public void Tick(float deltaTime)
         {

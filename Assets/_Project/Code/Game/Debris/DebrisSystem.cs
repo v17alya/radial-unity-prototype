@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RadialPrototype.Game.Session;
 using RadialPrototype.Game.Vortex;
 using RadialPrototype.Shared.Ticking;
 using UnityEngine;
@@ -12,7 +13,7 @@ namespace RadialPrototype.Game.Debris
     /// one instanced draw per mesh and material. The piece and matrix arrays are sized once from the config, so a
     /// mass swallow allocates nothing; a batch is added the first time a mesh is seen.
     /// </summary>
-    public sealed class DebrisSystem : ITickable, ILateTickable
+    public sealed class DebrisSystem : ITickable, ILateTickable, IRestartable
     {
         private const int MaxPerDraw = 1023;
 
@@ -56,7 +57,7 @@ namespace RadialPrototype.Game.Debris
             return true;
         }
 
-        public void Clear()
+        public void Restart()
         {
             _count = 0;
         }

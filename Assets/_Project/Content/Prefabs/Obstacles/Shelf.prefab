@@ -1487,6 +1487,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2704473342017665869}
   - component: {fileID: 1965678268099786554}
+  - component: {fileID: 4889395299057665487}
   m_Layer: 0
   m_Name: Shelf
   m_TagString: Untagged
@@ -1565,3 +1566,19 @@ MonoBehaviour:
   - {fileID: 2916131125890965179}
   - {fileID: 7980885928033812401}
   - {fileID: 8578854088300239657}
+--- !u!114 &4889395299057665487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8827840390696064981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3344eb47fbc944a95a9a9f9497e1db0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RadialPrototype.Game::RadialPrototype.Game.Obstacles.Obstacle
+  _behaviours: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,4 +1,5 @@
 using System;
+using RadialPrototype.Game.Session;
 using RadialPrototype.Game.Vortex;
 using UnityEngine;
 
@@ -7,7 +8,7 @@ namespace RadialPrototype.Game.Scoring
     /// <summary>
     /// The run's points: one per swallowed piece.
     /// </summary>
-    public sealed class RunScore : IDisposable
+    public sealed class RunScore : IDisposable, IRestartable
     {
         private readonly VortexAttractor _attractor;
 
@@ -24,7 +25,7 @@ namespace RadialPrototype.Game.Scoring
 
         public int Points { get; private set; }
 
-        public void Clear()
+        public void Restart()
         {
             Points = 0;
         }

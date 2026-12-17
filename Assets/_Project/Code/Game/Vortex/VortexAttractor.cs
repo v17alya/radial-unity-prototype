@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RadialPrototype.Game.Balloon;
 using RadialPrototype.Game.Debris;
 using RadialPrototype.Game.Fracture;
 using RadialPrototype.Game.Playfield;
@@ -25,8 +26,11 @@ namespace RadialPrototype.Game.Vortex
         private readonly List<Material> _materials = new List<Material>(4);
 
 
-        public VortexAttractor(VortexConfig config, VortexController vortex, DebrisSystem debris)
+        private readonly BalloonFlight _flight;
+
+        public VortexAttractor(VortexConfig config, VortexController vortex, DebrisSystem debris, BalloonFlight flight)
         {
+            _flight = flight;
             _config = config;
             _vortex = vortex;
             _debris = debris;
@@ -37,11 +41,10 @@ namespace RadialPrototype.Game.Vortex
         /// </summary>
         public event Action<Vector3>? FragmentSwallowed;
 
-        public bool IsActive { get; set; } = true;
-
         public void FixedTick(float deltaTime)
         {
-            if (!IsActive)
+            // A popped balloon ends the run: nothing more is eaten or scored until the retry.
+            if (_flight.IsPopped)
             {
                 return;
             }

@@ -22,6 +22,7 @@ namespace RadialPrototype.Game.Playfield
         public void LateTick(float deltaTime)
         {
             _balloon.SetHeight(_flight.Height);
+            _balloon.SetVisible(!_flight.IsPopped);
             _rig.Follow(_flight.Height);
         }
     }
