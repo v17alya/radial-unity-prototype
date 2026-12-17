@@ -2,6 +2,7 @@ using RadialPrototype.Game.Balloon;
 using RadialPrototype.Game.Controls;
 using RadialPrototype.Game.Debris;
 using RadialPrototype.Game.Effects;
+using RadialPrototype.Game.Haptics;
 using RadialPrototype.Game.Levels;
 using RadialPrototype.Game.Obstacles;
 using RadialPrototype.Game.Progress;
@@ -98,6 +99,12 @@ namespace RadialPrototype.App.Boot
             containerBuilder.RegisterType(typeof(BestProgress), new[] { typeof(BestProgress) }, Lifetime.Singleton, Resolution.Eager);
             containerBuilder.RegisterType(typeof(SceneryPresenter), new[] { typeof(ILateTickable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(EffectsPresenter), new[] { typeof(EffectsPresenter) }, Lifetime.Singleton, Resolution.Eager);
+#if UNITY_ANDROID && !UNITY_EDITOR
+            containerBuilder.RegisterType(typeof(AndroidHaptics), new[] { typeof(IHaptics) }, Lifetime.Singleton, Resolution.Lazy);
+#else
+            containerBuilder.RegisterType(typeof(SilentHaptics), new[] { typeof(IHaptics) }, Lifetime.Singleton, Resolution.Lazy);
+#endif
+            containerBuilder.RegisterType(typeof(HapticsPresenter), new[] { typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
 
             // Screens read the game after it has ticked.
             containerBuilder.RegisterType(typeof(ScreenRouter), new[] { typeof(ILateTickable) }, Lifetime.Singleton, Resolution.Lazy);
