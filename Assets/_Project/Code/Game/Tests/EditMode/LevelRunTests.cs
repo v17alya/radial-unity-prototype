@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using RadialPrototype.Game.Levels;
 using RadialPrototype.Game.Obstacles;
@@ -12,6 +13,7 @@ namespace RadialPrototype.Game.Tests
         private ObstacleConfig _kind = null!;
         private LevelRoot _root = null!;
         private ObstacleField _field = null!;
+        private FakeLevelProgress _progress = null!;
 
         [SetUp]
         public void SetUp()
@@ -24,6 +26,7 @@ namespace RadialPrototype.Game.Tests
             _created.Add(root);
             _root = root.AddComponent<LevelRoot>();
             _field = new ObstacleField();
+            _progress = new FakeLevelProgress(1);
         }
 
         [TearDown]
@@ -63,13 +66,41 @@ namespace RadialPrototype.Game.Tests
             Assert.That(_root.GetComponentsInChildren<Obstacle>(true), Has.Length.EqualTo(2));
             Assert.That(_root.GetComponentsInChildren<Obstacle>(false), Has.Length.EqualTo(2));
             Assert.That(run.Number, Is.EqualTo(2));
+            Assert.That(_progress.Level, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void ARunStartsAtTheSavedLevel()
+        {
+            _progress.Level = 2;
+
+            LevelRun run = Run(Block(10f, new Vector2(0f, 1f)));
+
+            Assert.That(run.Number, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void AMirroredBlockIsBuiltFlipped()
+        {
+            BlockConfig block = Block(10f, new Vector2(1.5f, 2f));
+            LevelCatalog catalog = Create<LevelCatalog>();
+            catalog.Set(new LevelConfig[0], new[] { block }, new[] { new LevelTemplate("One", new[] { BlockDifficulty.Easy }) }, 10f, 5f);
+            var planner = new LevelPlanner(catalog);
+            int mirroredLevel = Enumerable.Range(1, 50).First(n => planner.PlanFor(n).Blocks[0].Mirrored);
+            _progress.Level = mirroredLevel;
+
+            new LevelRun(planner, _progress, new ObstaclePool(_root), _field, _root);
+
+            Assert.That(_root.GetComponentInChildren<Obstacle>().transform.position.x, Is.EqualTo(-1.5f));
         }
 
         private LevelRun Run(params BlockConfig[] blocks)
         {
             LevelConfig level = Create<LevelConfig>();
             level.Set(10f, blocks);
-            return new LevelRun(level, new ObstaclePool(_root), _field, _root);
+            LevelCatalog catalog = Create<LevelCatalog>();
+            catalog.Set(new[] { level, level }, new BlockConfig[0], new LevelTemplate[0], 10f, 1f);
+            return new LevelRun(new LevelPlanner(catalog), _progress, new ObstaclePool(_root), _field, _root);
         }
 
         private BlockConfig Block(float length, params Vector2[] positions)

@@ -37,7 +37,7 @@ namespace RadialPrototype.App.Boot
         private CameraRig _cameraRig = null!;
 
         [SerializeField]
-        private LevelConfig _levelConfig = null!;
+        private LevelCatalog _levelCatalog = null!;
 
         [SerializeField]
         private LevelRoot _levelRoot = null!;
@@ -49,7 +49,7 @@ namespace RadialPrototype.App.Boot
             containerBuilder.RegisterValue(_balloonView, new[] { typeof(BalloonView), typeof(IBalloonContact) });
             containerBuilder.RegisterValue(_vortexView);
             containerBuilder.RegisterValue(_cameraRig);
-            containerBuilder.RegisterValue(_levelConfig);
+            containerBuilder.RegisterValue(_levelCatalog);
             containerBuilder.RegisterValue(_levelRoot);
 
             // The ticker runs in registration order: input, then the climb, then what reads both.
@@ -65,6 +65,8 @@ namespace RadialPrototype.App.Boot
             containerBuilder.RegisterType(typeof(VortexAttractor), new[] { typeof(VortexAttractor), typeof(IFixedTickable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(RunScore), new[] { typeof(RunScore), typeof(IRestartable) }, Lifetime.Singleton, Resolution.Eager);
             containerBuilder.RegisterType(typeof(ObstaclePool), new[] { typeof(ObstaclePool) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(PlayerPrefsLevelProgress), new[] { typeof(ILevelProgress) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(LevelPlanner), new[] { typeof(LevelPlanner) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(LevelRun), new[] { typeof(LevelRun) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(GameSession), new[] { typeof(GameSession), typeof(ITickable) }, Lifetime.Singleton, Resolution.Eager);
         }
