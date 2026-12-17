@@ -1,0 +1,18 @@
+/* The UI tokens: colours, spacing and type sizes, the one place their values live. A view's USS uses the variables
+   (USS does no maths on them: one variable per step). The Panel Settings' design frame is 1080 px on the short side. */
+:root {
+    --color-surface: #1C1F26;
+    --color-panel: #2E3140;
+    --color-primary: #338CFF;
+    --color-text: #FFFFFF;
+    --color-text-disabled: #8A8F99;
+    --color-dim: rgba(0, 0, 0, 0.6);
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 32px;
+    --radius-m: 24px;
+    --hit-min: 144px;
+    --text-title: 78px;
+    --text-body: 47px;
+    --text-caption: 33px;
+}

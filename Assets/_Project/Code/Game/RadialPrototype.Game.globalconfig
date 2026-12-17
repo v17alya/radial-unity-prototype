@@ -1,0 +1,207 @@
+# Analyzer severities, naming rules and code-style preferences for every assembly of the project.
+# Unity's compiler reads this file (Assets/Default.globalconfig), so each rule shows at every compile;
+# the generated projects don't name it, so `scripts/format.sh` copies it to the project root for `dotnet format style`.
+# The analyzers sit in Assets/_Project/Code/Shared/Analyzers and reach the assemblies that reference Shared.
+is_global = true
+
+# Unity correctness (Microsoft.Unity.Analyzers): a bug at run time, so an error
+dotnet_diagnostic.UNT0006.severity = error
+dotnet_diagnostic.UNT0007.severity = error
+dotnet_diagnostic.UNT0008.severity = error
+dotnet_diagnostic.UNT0010.severity = error
+dotnet_diagnostic.UNT0011.severity = error
+dotnet_diagnostic.UNT0012.severity = error
+dotnet_diagnostic.UNT0015.severity = error
+dotnet_diagnostic.UNT0020.severity = error
+dotnet_diagnostic.UNT0023.severity = error
+dotnet_diagnostic.UNT0029.severity = error
+dotnet_diagnostic.UNT0030.severity = error
+dotnet_diagnostic.UNT0033.severity = error
+dotnet_diagnostic.UNT0009.severity = error
+dotnet_diagnostic.UNT0031.severity = error
+dotnet_diagnostic.UNT0040.severity = error
+# Unity performance and safety: a warning
+# UNT0043 (a likely typo in a scripting symbol) is a heuristic with false positives: a warning, not an error.
+dotnet_diagnostic.UNT0043.severity = warning
+dotnet_diagnostic.UNT0017.severity = warning
+dotnet_diagnostic.UNT0018.severity = warning
+dotnet_diagnostic.UNT0019.severity = warning
+dotnet_diagnostic.UNT0024.severity = warning
+dotnet_diagnostic.UNT0032.severity = warning
+dotnet_diagnostic.UNT0036.severity = warning
+dotnet_diagnostic.UNT0037.severity = warning
+dotnet_diagnostic.UNT0039.severity = warning
+dotnet_diagnostic.UNT0041.severity = warning
+dotnet_diagnostic.UNT0042.severity = warning
+dotnet_diagnostic.UNT0044.severity = warning
+dotnet_diagnostic.UNT0045.severity = warning
+dotnet_diagnostic.UNT0046.severity = warning
+dotnet_diagnostic.UNT0001.severity = warning
+dotnet_diagnostic.UNT0002.severity = warning
+dotnet_diagnostic.UNT0003.severity = warning
+dotnet_diagnostic.UNT0004.severity = warning
+dotnet_diagnostic.UNT0013.severity = warning
+dotnet_diagnostic.UNT0014.severity = warning
+dotnet_diagnostic.UNT0016.severity = warning
+dotnet_diagnostic.UNT0022.severity = warning
+dotnet_diagnostic.UNT0026.severity = warning
+dotnet_diagnostic.UNT0028.severity = warning
+dotnet_diagnostic.UNT0038.severity = warning
+
+# StyleCop.Analyzers: member order, one type per file named after it, no regions; every other rule off
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.DocumentationRules.severity = none
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.LayoutRules.severity = none
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.MaintainabilityRules.severity = none
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.NamingRules.severity = none
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.OrderingRules.severity = none
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.ReadabilityRules.severity = none
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.SpacingRules.severity = none
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.SpecialRules.severity = none
+dotnet_diagnostic.SA0001.severity = none
+dotnet_diagnostic.SA1201.severity = warning
+dotnet_diagnostic.SA1202.severity = warning
+dotnet_diagnostic.SA1204.severity = warning
+dotnet_diagnostic.SA1402.severity = warning
+dotnet_diagnostic.SA1649.severity = warning
+dotnet_diagnostic.SA1124.severity = warning
+
+# Machine text compared and formatted without the player's culture (Microsoft.CodeAnalysis.NetAnalyzers 8.0,
+# which loads in Unity 6.6's compiler; every other CA rule keeps its default, mostly off)
+dotnet_diagnostic.CA1304.severity = warning
+dotnet_diagnostic.CA1305.severity = warning
+dotnet_diagnostic.CA1307.severity = warning
+dotnet_diagnostic.CA1309.severity = warning
+dotnet_diagnostic.CA1310.severity = warning
+dotnet_diagnostic.CA1311.severity = warning
+
+# A CancellationToken parameter left at its default (UniTask's analyzer, with the unitask library)
+dotnet_diagnostic.UNITASK001.severity = error
+
+# Code style (Microsoft.CodeAnalysis.CSharp.CodeStyle)
+# A rule driven by an option reports in Unity's compile only when the option's value carries the
+# severity too (`:warning`), as the modifier order below does.
+dotnet_diagnostic.IDE1006.severity = error
+dotnet_diagnostic.IDE0036.severity = warning
+dotnet_diagnostic.IDE0040.severity = warning
+dotnet_diagnostic.IDE0044.severity = warning
+dotnet_diagnostic.IDE0051.severity = warning
+dotnet_diagnostic.IDE0052.severity = warning
+dotnet_diagnostic.IDE0059.severity = warning
+dotnet_diagnostic.IDE0060.severity = warning
+# Braces always; var only where the type is on the right; expression bodies for properties and accessors
+# only; never this.; keywords for built-in types; no unreachable code; static lambdas where nothing is captured.
+# IDE0003, IDE0049 and IDE0320 don't report in Unity's compile (CodeStyle 4.10): the IDE and
+# `scripts/format.sh` apply them. Unreachable code shows in Unity as the compiler's CS0162 instead of IDE0035.
+dotnet_diagnostic.IDE0011.severity = warning
+dotnet_diagnostic.IDE0007.severity = warning
+dotnet_diagnostic.IDE0008.severity = warning
+dotnet_diagnostic.IDE0021.severity = warning
+dotnet_diagnostic.IDE0022.severity = warning
+dotnet_diagnostic.IDE0025.severity = warning
+dotnet_diagnostic.IDE0027.severity = warning
+dotnet_diagnostic.IDE0003.severity = warning
+dotnet_diagnostic.IDE0049.severity = warning
+dotnet_diagnostic.IDE0035.severity = warning
+dotnet_diagnostic.IDE0320.severity = warning
+csharp_prefer_braces = true:warning
+csharp_style_var_for_built_in_types = false:warning
+csharp_style_var_when_type_is_apparent = true:warning
+csharp_style_var_elsewhere = false:warning
+csharp_style_expression_bodied_properties = true:warning
+csharp_style_expression_bodied_accessors = true:warning
+csharp_style_expression_bodied_methods = false:warning
+csharp_style_expression_bodied_constructors = false:warning
+dotnet_style_qualification_for_field = false:warning
+dotnet_style_qualification_for_property = false:warning
+dotnet_style_qualification_for_method = false:warning
+dotnet_style_qualification_for_event = false:warning
+dotnet_style_predefined_type_for_locals_parameters_members = true:warning
+dotnet_style_predefined_type_for_member_access = true:warning
+csharp_prefer_static_anonymous_function = true:warning
+
+csharp_preferred_modifier_order = public, private, protected, internal, static, extern, new, virtual, abstract, sealed, override, readonly, unsafe, volatile, async:warning
+dotnet_style_require_accessibility_modifiers = for_non_interface_members
+dotnet_style_readonly_field = true
+dotnet_code_quality_unused_parameters = non_public
+csharp_style_unused_value_assignment_preference = discard_variable
+dotnet_sort_system_directives_first = true
+
+# Naming: types, members and constants PascalCase; interfaces I-prefixed; private fields _camelCase,
+# private static fields s_camelCase; parameters and locals camelCase
+dotnet_naming_style.pascal.capitalization = pascal_case
+dotnet_naming_style.camel.capitalization = camel_case
+dotnet_naming_style.interface.capitalization = pascal_case
+dotnet_naming_style.interface.required_prefix = I
+dotnet_naming_style.underscore_camel.capitalization = camel_case
+dotnet_naming_style.underscore_camel.required_prefix = _
+dotnet_naming_style.static_camel.capitalization = camel_case
+dotnet_naming_style.static_camel.required_prefix = s_
+
+dotnet_naming_style.type_parameter.capitalization = pascal_case
+dotnet_naming_style.type_parameter.required_prefix = T
+
+dotnet_naming_symbols.type_parameters.applicable_kinds = type_parameter
+dotnet_naming_rule.type_parameters.symbols = type_parameters
+dotnet_naming_rule.type_parameters.style = type_parameter
+dotnet_naming_rule.type_parameters.severity = error
+
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_rule.interfaces.symbols = interfaces
+dotnet_naming_rule.interfaces.style = interface
+dotnet_naming_rule.interfaces.severity = error
+
+dotnet_naming_symbols.types.applicable_kinds = class, struct, enum, delegate, namespace
+dotnet_naming_rule.types.symbols = types
+dotnet_naming_rule.types.style = pascal
+dotnet_naming_rule.types.severity = error
+
+dotnet_naming_symbols.constants.applicable_kinds = field, local
+dotnet_naming_symbols.constants.required_modifiers = const
+dotnet_naming_rule.constants.symbols = constants
+dotnet_naming_rule.constants.style = pascal
+dotnet_naming_rule.constants.severity = error
+
+dotnet_naming_symbols.private_static_fields.applicable_kinds = field
+dotnet_naming_symbols.private_static_fields.applicable_accessibilities = private
+dotnet_naming_symbols.private_static_fields.required_modifiers = static
+dotnet_naming_rule.private_static_fields.symbols = private_static_fields
+dotnet_naming_rule.private_static_fields.style = static_camel
+dotnet_naming_rule.private_static_fields.severity = error
+
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_rule.private_fields.symbols = private_fields
+dotnet_naming_rule.private_fields.style = underscore_camel
+dotnet_naming_rule.private_fields.severity = error
+
+dotnet_naming_symbols.members.applicable_kinds = property, method, event, field
+dotnet_naming_symbols.members.applicable_accessibilities = public, internal, protected, protected_internal, private_protected
+dotnet_naming_rule.members.symbols = members
+dotnet_naming_rule.members.style = pascal
+dotnet_naming_rule.members.severity = error
+
+dotnet_naming_symbols.private_members.applicable_kinds = property, method, event, local_function
+dotnet_naming_rule.private_members.symbols = private_members
+dotnet_naming_rule.private_members.style = pascal
+dotnet_naming_rule.private_members.severity = error
+
+dotnet_naming_symbols.locals.applicable_kinds = parameter, local
+dotnet_naming_rule.locals.symbols = locals
+dotnet_naming_rule.locals.style = camel
+dotnet_naming_rule.locals.severity = error
+
+# ==== Above: a copy of Assets/Default.globalconfig (scripts/analyzer-config.py). Below: this assembly only. ====
+# Serialization that silently loses data (Unity's serialization analyzer)
+dotnet_diagnostic.UAC1001.severity = error
+dotnet_diagnostic.UAC1002.severity = error
+dotnet_diagnostic.UAC1005.severity = error
+dotnet_diagnostic.UAC1006.severity = error
+dotnet_diagnostic.UAC1007.severity = error
+dotnet_diagnostic.UAC1008.severity = error
+dotnet_diagnostic.UAC1009.severity = error
+dotnet_diagnostic.UAC1010.severity = error
+dotnet_diagnostic.UAC1011.severity = error
+dotnet_diagnostic.UAC1018.severity = error
+# DEVELOPMENT_BUILD in code (no longer defined from Unity 7.0: UNITY_ENABLE_CHECKS or the dev define) and BinaryFormatter
+dotnet_diagnostic.UAC0009.severity = error
+dotnet_diagnostic.UAC0023.severity = error

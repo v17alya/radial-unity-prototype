@@ -1,0 +1,11 @@
+{
+  "name": "RadialPrototype.UI",
+  "rootNamespace": "RadialPrototype.UI",
+  "references": [
+    "RadialPrototype.Shared",
+    "Unity.InputSystem",
+    "PrimeTween.Runtime"
+  ],
+  "includePlatforms": [],
+  "autoReferenced": false
+}
