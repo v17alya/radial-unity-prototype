@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb14eb973499c4cc1898dee9cf9b0f61, type: 3}
+  m_Name: AudioConfig
+  m_EditorClassIdentifier: RadialPrototype.Game::RadialPrototype.Game.Audio.AudioConfig
+  _tap: {fileID: 8300000, guid: b958feecb285a413fb1e6ff7a6826cd9, type: 3}
+  _swallow: {fileID: 8300000, guid: 2c818e8e9d1574c9192165ccc3359f28, type: 3}
+  _hit: {fileID: 8300000, guid: 7f382dd3e45814c109a2310462c94e25, type: 3}
+  _win: {fileID: 8300000, guid: 7c5731efd57984a3ea8b1933313d176c, type: 3}
+  _vortexLoop: {fileID: 8300000, guid: c77c8b4c304824fa393aa679b4a67630, type: 3}
+  _music: {fileID: 8300000, guid: aa4452a9228164f51a04a51ff43779bc, type: 3}
+  _musicVolume: 0.45
+  _musicDuck: 0.6
+  _loopVolume: 0.25
+  _sfxVolume: 0.8
+  _swallowInterval: 0.06
+  _pitchStep: 0.02
+  _maxPitch: 1.8
+  _comboWindow: 0.4
+  _fadeTime: 0.3
