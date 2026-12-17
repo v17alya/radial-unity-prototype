@@ -56,6 +56,7 @@ namespace RadialPrototype.App.Boot
 
             // Physics order: obstacles move first, then the vortex eats from where they are.
             containerBuilder.RegisterType(typeof(ObstacleField), new[] { typeof(ObstacleField), typeof(IFixedTickable), typeof(IRestartable) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(LoosePieces), new[] { typeof(LoosePieces), typeof(IRestartable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(VortexAttractor), new[] { typeof(VortexAttractor), typeof(IFixedTickable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(RunScore), new[] { typeof(RunScore), typeof(IRestartable) }, Lifetime.Singleton, Resolution.Eager);
             containerBuilder.RegisterType(typeof(GameSession), new[] { typeof(GameSession), typeof(ITickable) }, Lifetime.Singleton, Resolution.Eager);

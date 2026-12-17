@@ -10,8 +10,9 @@ using UnityEngine;
 namespace RadialPrototype.Game.Vortex
 {
     /// <summary>
-    /// What the vortex does to obstacles on each physics step: every piece that touches the core is swallowed,
-    /// and loose obstacles within the pull radius are drawn in and spun, so they tilt before they touch.
+    /// What the vortex does to obstacles on each physics step: pieces at its edge break off and slide into it,
+    /// and every piece that reaches the core is swallowed. It never pulls a whole obstacle, so falling ones
+    /// keep falling while they lose pieces.
     /// </summary>
     public sealed class VortexAttractor : IFixedTickable
     {
@@ -20,20 +21,19 @@ namespace RadialPrototype.Game.Vortex
         private readonly VortexConfig _config;
         private readonly VortexController _vortex;
         private readonly DebrisSystem _debris;
+        private readonly LoosePieces _loose;
+        private readonly BalloonFlight _flight;
         private readonly Collider[] _hits = new Collider[MaxHits];
         private readonly Dictionary<Collider, Fracturable?> _owners = new Dictionary<Collider, Fracturable?>();
-        private readonly HashSet<Rigidbody> _pulled = new HashSet<Rigidbody>();
         private readonly List<Material> _materials = new List<Material>(4);
 
-
-        private readonly BalloonFlight _flight;
-
-        public VortexAttractor(VortexConfig config, VortexController vortex, DebrisSystem debris, BalloonFlight flight)
+        public VortexAttractor(VortexConfig config, VortexController vortex, DebrisSystem debris, LoosePieces loose, BalloonFlight flight)
         {
-            _flight = flight;
             _config = config;
             _vortex = vortex;
             _debris = debris;
+            _loose = loose;
+            _flight = flight;
         }
 
         /// <summary>
@@ -43,20 +43,36 @@ namespace RadialPrototype.Game.Vortex
 
         public void FixedTick(float deltaTime)
         {
-            // A popped balloon ends the run: nothing more is eaten or scored until the retry.
-            if (_flight.IsPopped)
+            Vector3 center = _vortex.WorldPosition;
+
+            // A popped balloon ends the run: nothing more breaks off or is eaten until the retry, and what
+            // already broke off comes to rest.
+            float power = _flight.IsPopped ? 0f : _vortex.Power;
+            if (power > 0f)
             {
-                return;
+                Detach(center, power);
+                Swallow(center, power);
             }
 
-            Vector3 center = _vortex.WorldPosition;
-            Swallow(center);
-            Pull(center);
+            _loose.Advance(center, power, deltaTime);
         }
 
-        private void Swallow(Vector3 center)
+        private void Detach(Vector3 center, float power)
         {
-            int count = Physics.OverlapSphereNonAlloc(center, _config.CoreRadius * _vortex.Power, _hits, GameLayers.ObstacleMask, QueryTriggerInteraction.Ignore);
+            int count = Physics.OverlapSphereNonAlloc(center, _config.DetachRadius * power, _hits, GameLayers.ObstacleMask, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+            {
+                Collider hit = _hits[i];
+                if (TryGetOwner(hit, out Fracturable? owner) && owner!.TryGetPiece(hit, out int piece) && !owner.IsDetached(piece))
+                {
+                    _loose.Add(owner.Detach(piece), hit);
+                }
+            }
+        }
+
+        private void Swallow(Vector3 center, float power)
+        {
+            int count = Physics.OverlapSphereNonAlloc(center, _config.CoreRadius * power, _hits, GameLayers.PieceMask, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
             {
                 Collider hit = _hits[i];
@@ -77,50 +93,8 @@ namespace RadialPrototype.Game.Vortex
             }
         }
 
-        private void Pull(Vector3 center)
-        {
-            float radius = _config.PullRadius;
-            int count = Physics.OverlapSphereNonAlloc(center, radius, _hits, GameLayers.ObstacleMask, QueryTriggerInteraction.Ignore);
-            _pulled.Clear();
-            for (int i = 0; i < count; i++)
-            {
-                Rigidbody? body = _hits[i].attachedRigidbody;
-                if (body == null || body.isKinematic || !_pulled.Add(body))
-                {
-                    continue;
-                }
-
-                Vector3 offset = center - body.worldCenterOfMass;
-                offset.z = 0f;
-                float distance = offset.magnitude;
-                if (distance < 0.001f || distance > radius)
-                {
-                    continue;
-                }
-
-                float strength = 1f - Mathf.InverseLerp(_config.CoreRadius, radius, distance);
-                Vector3 inward = offset / distance;
-                var around = new Vector3(-inward.y, inward.x, 0f);
-
-                // The pull holds on from the rim; the swirl only takes over close to the core.
-                float power = _vortex.Power;
-                Vector3 acceleration = (inward * (_config.PullAcceleration * power * Mathf.Sqrt(strength))) + (around * (_config.SwirlAcceleration * power * strength));
-
-                // Inside the pull the vortex is all the body feels: gravity fades out, and any speed away from the
-                // centre, relative to the moving vortex, is taken back, so the swirl never flings it clear.
-                Vector3 relative = body.linearVelocity - _vortex.Velocity;
-                float outward = -Vector3.Dot(relative, inward);
-                if (outward > 0f)
-                {
-                    acceleration += inward * (outward * _config.OutwardDamping * strength);
-                }
-
-                body.AddForce(acceleration - (Physics.gravity * strength), ForceMode.Acceleration);
-                body.AddTorque(Vector3.forward * (_config.SpinAcceleration * strength), ForceMode.Acceleration);
-            }
-        }
-
-        // A collider's owner is looked up once and cached: pooled obstacles keep their colliders for good.
+        // A collider's owner is looked up once and cached, while the piece still sits in its obstacle: a broken-off
+        // piece has left the obstacle's hierarchy, and pooled obstacles keep their colliders for good.
         private bool TryGetOwner(Collider collider, out Fracturable? owner)
         {
             if (!_owners.TryGetValue(collider, out owner))
