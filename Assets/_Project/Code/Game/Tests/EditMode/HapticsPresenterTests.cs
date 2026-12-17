@@ -20,6 +20,7 @@ namespace RadialPrototype.Game.Tests
         private RunScore _run = null!;
         private GameSession _session = null!;
         private HapticsPresenter _presenter = null!;
+        private HapticsConfig _config = null!;
 
         [SetUp]
         public void SetUp()
@@ -38,8 +39,10 @@ namespace RadialPrototype.Game.Tests
             var flight = new BalloonFlight(config);
             _run = new RunScore();
             _haptics = new RecordingHaptics();
+            _config = ScriptableObject.CreateInstance<HapticsConfig>();
+            _created.Add(_config);
             _session = new GameSession(_input, flight, _contact, level, new List<IRestartable> { flight, _run });
-            _presenter = new HapticsPresenter(_session, _run, _haptics);
+            _presenter = new HapticsPresenter(_session, _run, _haptics, _config);
         }
 
         [TearDown]
@@ -76,7 +79,7 @@ namespace RadialPrototype.Game.Tests
             _presenter.Tick(0.02f);
             _run.Add(Vector3.zero);
             _presenter.Tick(0.02f);
-            _presenter.Tick(HapticsPresenter.SwallowInterval);
+            _presenter.Tick(_config.SwallowInterval);
 
             Assert.That(_haptics.Played, Is.EqualTo(new[] { HapticPattern.Tick, HapticPattern.Tick }));
         }

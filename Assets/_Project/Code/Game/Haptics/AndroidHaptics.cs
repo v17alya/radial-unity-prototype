@@ -21,14 +21,17 @@ namespace RadialPrototype.Game.Haptics
         private readonly AutoResetEvent _wake = new AutoResetEvent(false);
         private readonly Thread _thread;
 
+        private readonly HapticsConfig _config;
+
         private IntPtr _activity;
         private IntPtr _vibrator;
         private IntPtr _vibrate;
         private int _pending = NoPattern;
         private volatile bool _isDisposed;
 
-        public AndroidHaptics()
+        public AndroidHaptics(HapticsConfig config)
         {
+            _config = config;
             // The activity can only be read on the main thread; the worker takes it from here.
             try
             {
@@ -69,18 +72,6 @@ namespace RadialPrototype.Game.Haptics
             {
                 _wake.Dispose();
             }
-        }
-
-        private static (long[] Timings, int[] Amplitudes) Waveform(HapticPattern pattern)
-        {
-            // Timings alternate a pause and a pulse in milliseconds; every pause has amplitude 0.
-            return pattern switch
-            {
-                HapticPattern.Tick => (new long[] { 0, 12 }, new[] { 0, 60 }),
-                HapticPattern.Tap => (new long[] { 0, 25 }, new[] { 0, 120 }),
-                HapticPattern.Success => (new long[] { 0, 80, 60, 120 }, new[] { 0, 140, 0, 200 }),
-                _ => (new long[] { 0, 60, 50, 90 }, new[] { 0, 255, 0, 255 }),
-            };
         }
 
         private static bool ClearJavaException()
@@ -192,7 +183,13 @@ namespace RadialPrototype.Game.Haptics
             _vibrator = AndroidJNI.NewGlobalRef(vibrator);
             foreach (HapticPattern pattern in Enum.GetValues(typeof(HapticPattern)))
             {
-                (long[] timings, int[] amplitudes) = Waveform(pattern);
+                HapticWaveform waveform = _config.For(pattern);
+                if (!waveform.IsOn)
+                {
+                    continue;
+                }
+
+                (long[] timings, int[] amplitudes) = waveform.ToTimings();
                 jvalue[] args = new[]
                 {
                     new jvalue { l = AndroidJNI.ToLongArray(timings) },

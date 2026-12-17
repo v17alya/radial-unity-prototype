@@ -68,6 +68,9 @@ namespace RadialPrototype.App.Boot
         private AudioView _audioView = null!;
 
         [SerializeField]
+        private HapticsConfig _hapticsConfig = null!;
+
+        [SerializeField]
         [Tooltip("The GPU pipelines traced on Android (Vulkan); warmed up at launch. Empty: no warm-up.")]
         private GraphicsStateCollection _pipelines = null!;
 
@@ -94,6 +97,7 @@ namespace RadialPrototype.App.Boot
             containerBuilder.RegisterValue(_skyView);
             containerBuilder.RegisterValue(_effectsView);
             containerBuilder.RegisterValue(_audioConfig);
+            containerBuilder.RegisterValue(_hapticsConfig);
             containerBuilder.RegisterValue(_audioView, new[] { typeof(IAudioOutput) });
             containerBuilder.RegisterValue(_screens);
             containerBuilder.RegisterValue(_scorePopupConfig);

@@ -12,16 +12,16 @@ namespace RadialPrototype.Game.Haptics
     /// </summary>
     public sealed class HapticsPresenter : ITickable, IDisposable
     {
-        public const float SwallowInterval = 0.08f;
-
         private readonly GameSession _session;
         private readonly RunScore _run;
         private readonly IHaptics _haptics;
+        private readonly HapticsConfig _config;
         private bool _hasSwallowed;
-        private float _sinceTick = SwallowInterval;
+        private float _sinceTick = float.MaxValue;
 
-        public HapticsPresenter(GameSession session, RunScore run, IHaptics haptics)
+        public HapticsPresenter(GameSession session, RunScore run, IHaptics haptics, HapticsConfig config)
         {
+            _config = config;
             _session = session;
             _run = run;
             _haptics = haptics;
@@ -32,11 +32,11 @@ namespace RadialPrototype.Game.Haptics
         public void Tick(float deltaTime)
         {
             _sinceTick += deltaTime;
-            if (_hasSwallowed && _sinceTick >= SwallowInterval)
+            if (_hasSwallowed && _sinceTick >= _config.SwallowInterval)
             {
                 _hasSwallowed = false;
                 _sinceTick = 0f;
-                _haptics.Play(HapticPattern.Tick);
+                Play(HapticPattern.Tick);
             }
         }
 
@@ -58,14 +58,22 @@ namespace RadialPrototype.Game.Haptics
             {
                 case SessionState.Playing:
                 case SessionState.Switching:
-                    _haptics.Play(HapticPattern.Tap);
+                    Play(HapticPattern.Tap);
                     break;
                 case SessionState.Won:
-                    _haptics.Play(HapticPattern.Success);
+                    Play(HapticPattern.Success);
                     break;
                 case SessionState.Failed:
-                    _haptics.Play(HapticPattern.Failure);
+                    Play(HapticPattern.Failure);
                     break;
+            }
+        }
+
+        private void Play(HapticPattern pattern)
+        {
+            if (_config.For(pattern).IsOn)
+            {
+                _haptics.Play(pattern);
             }
         }
     }

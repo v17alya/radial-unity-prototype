@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 457696d182d274556b7790fd4decb86c, type: 3}
+  m_Name: HapticsConfig
+  m_EditorClassIdentifier: RadialPrototype.Game::RadialPrototype.Game.Haptics.HapticsConfig
+  _swallowInterval: 0.08
+  _tick:
+    _isOn: 1
+    _pulses:
+    - _pauseMs: 0
+      _durationMs: 12
+      _amplitude: 60
+  _tap:
+    _isOn: 1
+    _pulses:
+    - _pauseMs: 0
+      _durationMs: 25
+      _amplitude: 120
+  _success:
+    _isOn: 1
+    _pulses:
+    - _pauseMs: 0
+      _durationMs: 80
+      _amplitude: 140
+    - _pauseMs: 60
+      _durationMs: 120
+      _amplitude: 200
+  _failure:
+    _isOn: 1
+    _pulses:
+    - _pauseMs: 0
+      _durationMs: 60
+      _amplitude: 255
+    - _pauseMs: 50
+      _durationMs: 90
+      _amplitude: 255
