@@ -54,7 +54,7 @@ namespace RadialPrototype.Game.Tests
 
         private sealed class FakeDragInput : IDragInput
         {
-            public event Action? Pressed;
+            public event Action Pressed;
 
             public bool IsHeld => false;
 

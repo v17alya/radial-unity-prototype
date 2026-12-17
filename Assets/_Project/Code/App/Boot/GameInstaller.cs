@@ -1,6 +1,8 @@
 using RadialPrototype.Game.Balloon;
 using RadialPrototype.Game.Controls;
+using RadialPrototype.Game.Debris;
 using RadialPrototype.Game.Playfield;
+using RadialPrototype.Game.Scoring;
 using RadialPrototype.Game.Session;
 using RadialPrototype.Game.Vortex;
 using RadialPrototype.Shared.Ticking;
@@ -43,8 +45,11 @@ namespace RadialPrototype.App.Boot
             // The ticker runs in registration order: input, then the climb, then what reads both.
             containerBuilder.RegisterType(typeof(PointerDrag), new[] { typeof(IDragInput), typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(BalloonFlight), new[] { typeof(BalloonFlight), typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
-            containerBuilder.RegisterType(typeof(VortexController), new[] { typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(VortexController), new[] { typeof(VortexController), typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(DebrisSystem), new[] { typeof(DebrisSystem), typeof(ITickable), typeof(ILateTickable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(FlightPresenter), new[] { typeof(ILateTickable) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(VortexAttractor), new[] { typeof(VortexAttractor), typeof(IFixedTickable) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(RunScore), Lifetime.Singleton, Resolution.Eager);
             containerBuilder.RegisterType(typeof(GameSession), Lifetime.Singleton, Resolution.Eager);
         }
     }

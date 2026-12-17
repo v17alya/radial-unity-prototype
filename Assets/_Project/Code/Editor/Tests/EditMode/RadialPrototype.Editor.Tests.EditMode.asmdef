@@ -3,6 +3,7 @@
   "rootNamespace": "RadialPrototype.Editor.Tests",
   "references": [
     "RadialPrototype.Editor",
+    "RadialPrototype.Game",
     "RadialPrototype.Shared",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
