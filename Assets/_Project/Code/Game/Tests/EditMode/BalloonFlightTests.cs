@@ -1,0 +1,57 @@
+using NUnit.Framework;
+using RadialPrototype.Game.Balloon;
+using UnityEngine;
+
+namespace RadialPrototype.Game.Tests
+{
+    public sealed class BalloonFlightTests
+    {
+        private BalloonConfig _config = null!;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _config = ScriptableObject.CreateInstance<BalloonConfig>();
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            Object.DestroyImmediate(_config);
+        }
+
+        [Test]
+        public void TheBalloonWaitsUntilLaunched()
+        {
+            var flight = new BalloonFlight(_config);
+
+            flight.Tick(1f);
+
+            Assert.That(flight.Height, Is.Zero);
+        }
+
+        [Test]
+        public void TheBalloonClimbsAtItsRiseSpeed()
+        {
+            var flight = new BalloonFlight(_config);
+            flight.Launch();
+
+            flight.Tick(0.5f);
+
+            Assert.That(flight.Height, Is.EqualTo(_config.RiseSpeed * 0.5f).Within(1e-5f));
+        }
+
+        [Test]
+        public void RestartReturnsToTheGround()
+        {
+            var flight = new BalloonFlight(_config);
+            flight.Launch();
+            flight.Tick(1f);
+
+            flight.Restart();
+
+            Assert.That(flight.Height, Is.Zero);
+            Assert.That(flight.IsFlying, Is.False);
+        }
+    }
+}

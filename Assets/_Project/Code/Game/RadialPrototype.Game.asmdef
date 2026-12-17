@@ -3,7 +3,8 @@
   "rootNamespace": "RadialPrototype.Game",
   "references": [
     "RadialPrototype.Shared",
-    "PrimeTween.Runtime"
+    "PrimeTween.Runtime",
+    "Unity.InputSystem"
   ],
   "includePlatforms": [],
   "autoReferenced": false

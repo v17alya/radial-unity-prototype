@@ -1,0 +1,21 @@
+{
+  "name": "RadialPrototype.Game.Tests.EditMode",
+  "rootNamespace": "RadialPrototype.Game.Tests",
+  "references": [
+    "RadialPrototype.Game",
+    "RadialPrototype.Shared",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}
