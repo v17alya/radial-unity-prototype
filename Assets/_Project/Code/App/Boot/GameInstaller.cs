@@ -17,6 +17,7 @@ using RadialPrototype.UI.Screens;
 using Reflex.Core;
 using Reflex.Enums;
 using UnityEngine;
+using UnityEngine.Experimental.Rendering;
 using UnityEngine.UIElements;
 using Resolution = Reflex.Enums.Resolution;
 
@@ -67,6 +68,10 @@ namespace RadialPrototype.App.Boot
         private AudioView _audioView = null!;
 
         [SerializeField]
+        [Tooltip("The GPU pipelines traced on Android (Vulkan); warmed up at launch. Empty: no warm-up.")]
+        private GraphicsStateCollection _pipelines = null!;
+
+        [SerializeField]
         private UIDocument _screens = null!;
 
         [SerializeField]
@@ -76,6 +81,7 @@ namespace RadialPrototype.App.Boot
         {
             // Phones cap a game at 30 fps unless it asks for more.
             Application.targetFrameRate = TargetFrameRate;
+            PipelineWarmUp.Run(_pipelines, this);
 
             containerBuilder.RegisterValue(_balloonConfig);
             containerBuilder.RegisterValue(_vortexConfig);

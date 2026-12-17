@@ -11715,6 +11715,7 @@ MonoBehaviour:
   _effectsView: {fileID: 2125617038}
   _audioConfig: {fileID: 11400000, guid: 6bcbbc5604ad246a9a110217dce46452, type: 2}
   _audioView: {fileID: 16798169}
+  _pipelines: {fileID: -6766982352335285333, guid: 5f1e74482e61942f1bb1c50293de164e, type: 3}
   _screens: {fileID: 121528400}
   _scorePopupConfig: {fileID: 11400000, guid: 3542c67ace3d8478cbd66b127c9fea50, type: 2}
 --- !u!114 &786306971
