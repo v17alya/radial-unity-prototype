@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The system scales this up about 2.7 times and masks it to a circle. The inset is tuned so the system draws the icon at
+     radial_launch_icon_size (measured on Android 13, checked on the Android 12, 14 and 16 emulators). -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+       android:drawable="@drawable/radial_launch_splash_art"
+       android:inset="44dp" />

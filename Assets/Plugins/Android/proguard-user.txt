@@ -1,0 +1,4 @@
+# The launch splash hold is released from C# by name (LaunchSplash).
+-keep class com.vitaliinovosad.radialprototype.launchsplash.LaunchSplashHold {
+    public static void release();
+}
