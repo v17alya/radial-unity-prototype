@@ -10,6 +10,7 @@ namespace RadialPrototype.Game.Progress
         public const string LevelKey = "level";
         public const string ScoreKey = "score";
         public const string BestKey = "best";
+        public const string LevelBestKey = "levelBest";
 
         public int Level
         {
@@ -27,6 +28,16 @@ namespace RadialPrototype.Game.Progress
         {
             get => PlayerPrefs.GetInt(BestKey, 0);
             set => Save(BestKey, value);
+        }
+
+        public float LevelBest
+        {
+            get => PlayerPrefs.GetFloat(LevelBestKey, 0f);
+            set
+            {
+                PlayerPrefs.SetFloat(LevelBestKey, value);
+                PlayerPrefs.Save();
+            }
         }
 
         private static void Save(string key, int value)

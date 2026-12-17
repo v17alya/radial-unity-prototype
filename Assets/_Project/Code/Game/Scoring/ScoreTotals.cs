@@ -6,8 +6,8 @@ using UnityEngine;
 namespace RadialPrototype.Game.Scoring
 {
     /// <summary>
-    /// The score across levels: points banked by won levels plus the attempt in play. A win banks the attempt
-    /// and may raise the best; a loss drops it, and the retry starts again from the banked points.
+    /// The score of a streak: points banked by the levels won in a row plus the attempt in play. A win banks the
+    /// attempt, a loss ends the streak and the retry starts from zero; either may raise the best.
     /// </summary>
     public sealed class ScoreTotals : IDisposable
     {
@@ -29,6 +29,11 @@ namespace RadialPrototype.Game.Scoring
 
         public int Best => Mathf.Max(_progress.Best, Total);
 
+        /// <summary>
+        /// True from a finished run that beat the best until the next launch.
+        /// </summary>
+        public bool IsNewBest { get; private set; }
+
         public void Dispose()
         {
             _session.StateChanged -= OnSessionStateChanged;
@@ -40,10 +45,16 @@ namespace RadialPrototype.Game.Scoring
             {
                 _banked = _progress.Score;
             }
-            else if (state == SessionState.Won)
+
+            if (state == SessionState.Playing)
             {
-                _progress.Score = Total;
+                IsNewBest = false;
+            }
+            else if (state is SessionState.Won or SessionState.Failed)
+            {
+                IsNewBest = Total > _progress.Best;
                 _progress.Best = Best;
+                _progress.Score = state == SessionState.Won ? Total : 0;
             }
         }
     }

@@ -82,23 +82,46 @@ namespace RadialPrototype.Game.Tests
             _session.Tick(GameSession.NextRunDelay);
 
             _input.Press();
+            _session.Tick(GameSession.SwitchTime);
 
             Assert.That(_session.State, Is.EqualTo(SessionState.Ready));
             Assert.That(_totals.Total, Is.EqualTo(130));
         }
 
         [Test]
-        public void ALossDropsTheAttempt()
+        public void AWinAboveTheBestIsANewBestUntilTheNextLaunch()
+        {
+            _input.Press();
+            Swallow(30);
+            _flight.Tick(Finish);
+            _session.Tick(0.02f);
+            _session.Tick(GameSession.NextRunDelay);
+            _input.Press();
+            _session.Tick(GameSession.SwitchTime);
+
+            Assert.That(_totals.IsNewBest, Is.True);
+
+            _input.Press();
+
+            Assert.That(_totals.IsNewBest, Is.False);
+        }
+
+        [Test]
+        public void ALossKeepsTheBestAndTheRetryStartsFromZero()
         {
             _input.Press();
             Swallow(30);
             _contact.Touch();
             _session.Tick(GameSession.NextRunDelay);
 
-            _input.Press();
+            Assert.That(_totals.Total, Is.EqualTo(130));
+            Assert.That(_progress.Best, Is.EqualTo(130));
 
-            Assert.That(_progress.Score, Is.EqualTo(100));
-            Assert.That(_totals.Total, Is.EqualTo(100));
+            _input.Press();
+            _session.Tick(GameSession.SwitchTime);
+
+            Assert.That(_progress.Score, Is.EqualTo(0));
+            Assert.That(_totals.Total, Is.EqualTo(0));
         }
 
         private void Swallow(int pieces)
