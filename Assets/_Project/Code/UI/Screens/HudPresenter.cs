@@ -72,7 +72,7 @@ namespace RadialPrototype.UI.Screens
             }
 
             // The menu and the end screens show the score themselves.
-            _scoreLabel.visible = _flight.IsFlying;
+            _scoreLabel.EnableInClassList("balloon-score--hidden", !_flight.IsFlying);
             Vector2 point = RuntimePanelUtils.CameraTransformWorldToPanel(_scoreLabel.panel, _balloon.transform.position + s_scoreOffset, _camera);
             _scoreLabel.style.translate = new Translate(point.x, point.y);
         }

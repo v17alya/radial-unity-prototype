@@ -1,10 +1,12 @@
 using RadialPrototype.Game.Balloon;
 using RadialPrototype.Game.Controls;
 using RadialPrototype.Game.Debris;
+using RadialPrototype.Game.Effects;
 using RadialPrototype.Game.Levels;
 using RadialPrototype.Game.Obstacles;
 using RadialPrototype.Game.Progress;
 using RadialPrototype.Game.Playfield;
+using RadialPrototype.Game.Scenery;
 using RadialPrototype.Game.Scoring;
 using RadialPrototype.Game.Session;
 using RadialPrototype.Game.Vortex;
@@ -46,6 +48,15 @@ namespace RadialPrototype.App.Boot
         private LevelRoot _levelRoot = null!;
 
         [SerializeField]
+        private SceneryConfig _sceneryConfig = null!;
+
+        [SerializeField]
+        private SkyView _skyView = null!;
+
+        [SerializeField]
+        private EffectsView _effectsView = null!;
+
+        [SerializeField]
         private UIDocument _screens = null!;
 
         [SerializeField]
@@ -60,6 +71,9 @@ namespace RadialPrototype.App.Boot
             containerBuilder.RegisterValue(_cameraRig);
             containerBuilder.RegisterValue(_levelCatalog);
             containerBuilder.RegisterValue(_levelRoot);
+            containerBuilder.RegisterValue(_sceneryConfig);
+            containerBuilder.RegisterValue(_skyView);
+            containerBuilder.RegisterValue(_effectsView);
             containerBuilder.RegisterValue(_screens);
             containerBuilder.RegisterValue(_scorePopupConfig);
 
@@ -81,6 +95,8 @@ namespace RadialPrototype.App.Boot
             containerBuilder.RegisterType(typeof(LevelRun), new[] { typeof(LevelRun) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(GameSession), new[] { typeof(GameSession), typeof(ITickable) }, Lifetime.Singleton, Resolution.Eager);
             containerBuilder.RegisterType(typeof(ScoreTotals), new[] { typeof(ScoreTotals) }, Lifetime.Singleton, Resolution.Eager);
+            containerBuilder.RegisterType(typeof(SceneryPresenter), new[] { typeof(ILateTickable) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(EffectsPresenter), new[] { typeof(EffectsPresenter) }, Lifetime.Singleton, Resolution.Eager);
 
             // Screens read the game after it has ticked.
             containerBuilder.RegisterType(typeof(ScreenRouter), new[] { typeof(ILateTickable) }, Lifetime.Singleton, Resolution.Lazy);

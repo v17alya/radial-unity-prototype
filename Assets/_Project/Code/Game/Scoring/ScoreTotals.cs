@@ -36,7 +36,7 @@ namespace RadialPrototype.Game.Scoring
 
         private void OnSessionStateChanged(SessionState state)
         {
-            if (state == SessionState.Playing)
+            if (state is SessionState.Playing or SessionState.Ready)
             {
                 _banked = _progress.Score;
             }

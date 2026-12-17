@@ -9,9 +9,9 @@ using RadialPrototype.Shared.Ticking;
 namespace RadialPrototype.Game.Session
 {
     /// <summary>
-    /// The run's flow: the first touch launches the balloon; an obstacle touching it ends the run, reaching the
-    /// finish wins it; the next touch replays the level after a loss or builds the next one after a win, and
-    /// launches again at once.
+    /// The run's flow: a touch on the menu launches the balloon; an obstacle touching it ends the run, reaching the
+    /// finish wins it. After a loss the next touch replays the level and launches at once; after a win it builds
+    /// the next level and shows its menu, and the touch after that launches.
     /// </summary>
     public sealed class GameSession : ITickable, IDisposable
     {
@@ -74,7 +74,8 @@ namespace RadialPrototype.Game.Session
                 return;
             }
 
-            if (State == SessionState.Won)
+            bool won = State == SessionState.Won;
+            if (won)
             {
                 _level.Next();
             }
@@ -84,7 +85,14 @@ namespace RadialPrototype.Game.Session
                 _restartables[i].Restart();
             }
 
-            Launch();
+            if (won)
+            {
+                SetState(SessionState.Ready);
+            }
+            else
+            {
+                Launch();
+            }
         }
 
         private void OnContactHit()
