@@ -31,14 +31,28 @@ namespace RadialPrototype.Game.Tests
         }
 
         [Test]
-        public void TheBalloonClimbsAtItsRiseSpeed()
+        public void TheBalloonStartsSlowerThanItsRiseSpeed()
         {
             var flight = new BalloonFlight(_config);
             flight.Launch();
 
+            flight.Tick(0.1f);
+
+            Assert.That(flight.Height, Is.GreaterThan(0f));
+            Assert.That(flight.Height, Is.LessThan(_config.RiseSpeed * 0.1f * 0.5f));
+        }
+
+        [Test]
+        public void AfterTheRampTheBalloonClimbsAtItsRiseSpeed()
+        {
+            var flight = new BalloonFlight(_config);
+            flight.Launch();
+            flight.Tick(_config.LaunchRamp);
+            float before = flight.Height;
+
             flight.Tick(0.5f);
 
-            Assert.That(flight.Height, Is.EqualTo(_config.RiseSpeed * 0.5f).Within(1e-5f));
+            Assert.That(flight.Height - before, Is.EqualTo(_config.RiseSpeed * 0.5f).Within(1e-5f));
         }
 
         [Test]

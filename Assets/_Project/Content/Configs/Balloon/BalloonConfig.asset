@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: BalloonConfig
   m_EditorClassIdentifier: RadialPrototype.Game::RadialPrototype.Game.Balloon.BalloonConfig
   _riseSpeed: 4
+  _launchRamp: 0.6

@@ -18,8 +18,23 @@
     padding-bottom: var(--space-3);
 }
 
+.screen {
+    transition-property: opacity;
+    transition-duration: 0.4s;
+    transition-timing-function: ease-in-out;
+}
+
+.screen--hidden {
+    opacity: 0;
+}
+
 .screen--dim {
     background-color: rgba(20, 24, 40, 0.55);
+}
+
+/* The win screen dims less: the stars fall behind it. */
+.screen--dim-light {
+    background-color: rgba(20, 24, 40, 0.3);
 }
 
 .spacer {
@@ -148,6 +163,13 @@ Label {
     margin-left: -200px;
     margin-top: -40px;
     font-size: var(--text-title);
+    transition-property: opacity;
+    transition-duration: 0.4s;
+    transition-timing-function: ease-in-out;
+}
+
+.balloon-score--hidden {
+    opacity: 0;
 }
 
 .popup {

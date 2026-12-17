@@ -73,6 +73,21 @@ namespace RadialPrototype.Game.Tests
         }
 
         [Test]
+        public void TheMenuAfterAWinShowsTheBankedTotal()
+        {
+            _input.Press();
+            Swallow(30);
+            _flight.Tick(Finish);
+            _session.Tick(0.02f);
+            _session.Tick(GameSession.NextRunDelay);
+
+            _input.Press();
+
+            Assert.That(_session.State, Is.EqualTo(SessionState.Ready));
+            Assert.That(_totals.Total, Is.EqualTo(130));
+        }
+
+        [Test]
         public void ALossDropsTheAttempt()
         {
             _input.Press();

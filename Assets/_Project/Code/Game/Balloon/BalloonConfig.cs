@@ -13,6 +13,13 @@ namespace RadialPrototype.Game.Balloon
         [Tooltip("Climb speed, world units per second.")]
         private float _riseSpeed = 4f;
 
+        [SerializeField]
+        [Min(0f)]
+        [Tooltip("How long the balloon takes to reach its climb speed after a launch, seconds. 0 starts at full speed.")]
+        private float _launchRamp = 0.6f;
+
         public float RiseSpeed => _riseSpeed;
+
+        public float LaunchRamp => _launchRamp;
     }
 }

@@ -39,7 +39,7 @@
             <ui:Label text="TAP TO RETRY" class="call" picking-mode="Ignore" />
             <ui:VisualElement class="spacer" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:VisualElement name="win" class="screen screen--dim" picking-mode="Ignore">
+        <ui:VisualElement name="win" class="screen screen--dim screen--dim-light" picking-mode="Ignore">
             <ui:VisualElement class="spacer" picking-mode="Ignore" />
             <ui:Label name="win-title" class="title" picking-mode="Ignore" />
             <ui:Label name="win-score" class="number number--big" picking-mode="Ignore" />

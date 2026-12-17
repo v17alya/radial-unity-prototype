@@ -1,14 +1,17 @@
 using RadialPrototype.Game.Session;
 using RadialPrototype.Shared.Ticking;
+using UnityEngine;
 
 namespace RadialPrototype.Game.Balloon
 {
     /// <summary>
-    /// The balloon's climb. The camera, the vortex and the level all measure from its height.
+    /// The balloon's climb. It eases up to its speed after a launch. The camera, the vortex and the level all
+    /// measure from its height.
     /// </summary>
     public sealed class BalloonFlight : ITickable, IRestartable
     {
         private readonly BalloonConfig _config;
+        private float _flyingFor;
 
         public BalloonFlight(BalloonConfig config)
         {
@@ -27,6 +30,7 @@ namespace RadialPrototype.Game.Balloon
         public void Launch()
         {
             IsFlying = true;
+            _flyingFor = 0f;
         }
 
         public void Stop()
@@ -49,10 +53,14 @@ namespace RadialPrototype.Game.Balloon
 
         public void Tick(float deltaTime)
         {
-            if (IsFlying)
+            if (!IsFlying)
             {
-                Height += _config.RiseSpeed * deltaTime;
+                return;
             }
+
+            _flyingFor += deltaTime;
+            float ramp = _config.LaunchRamp > 0f ? Mathf.Clamp01(_flyingFor / _config.LaunchRamp) : 1f;
+            Height += _config.RiseSpeed * Mathf.SmoothStep(0f, 1f, ramp) * deltaTime;
         }
     }
 }

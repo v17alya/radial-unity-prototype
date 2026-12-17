@@ -3,7 +3,7 @@ using UnityEngine;
 namespace RadialPrototype.Game.Vortex
 {
     /// <summary>
-    /// The vortex in the scene: a funnel that spins. The controller places it.
+    /// The vortex in the scene: a funnel that spins inside a coloured rim. The controller places it.
     /// </summary>
     [AddComponentMenu(GameMenus.Root + "Vortex View")]
     public sealed class VortexView : MonoBehaviour
@@ -15,6 +15,10 @@ namespace RadialPrototype.Game.Vortex
 
         [SerializeField]
         private Renderer _funnelRenderer = null!;
+
+        [SerializeField]
+        [Tooltip("The ring around the funnel; it takes the level's colour and fades with the funnel.")]
+        private Renderer _rim = null!;
 
         [SerializeField]
         [Tooltip("How fast the funnel's spiral turns at full power, degrees per second. Negative turns clockwise.")]
@@ -31,10 +35,16 @@ namespace RadialPrototype.Game.Vortex
         private float _weakAlpha = 0.35f;
 
         private MaterialPropertyBlock? _block;
+        private Color _rimColor = Color.white;
 
         public void SetPosition(Vector3 position)
         {
             transform.position = position;
+        }
+
+        public void SetRimColor(Color color)
+        {
+            _rimColor = color;
         }
 
         /// <summary>
@@ -47,8 +57,18 @@ namespace RadialPrototype.Game.Vortex
             _funnel.localScale = Vector3.one * Mathf.Lerp(_weakScale, 1f, strength);
             _block ??= new MaterialPropertyBlock();
             _funnelRenderer.GetPropertyBlock(_block);
-            _block.SetColor(s_baseColor, new Color(1f, 1f, 1f, Mathf.Lerp(_weakAlpha, 1f, strength)));
+            float alpha = Mathf.Lerp(_weakAlpha, 1f, strength);
+            _block.SetColor(s_baseColor, new Color(1f, 1f, 1f, alpha));
             _funnelRenderer.SetPropertyBlock(_block);
+            Paint(_rim, new Color(_rimColor.r, _rimColor.g, _rimColor.b, alpha));
+        }
+
+        private void Paint(Renderer target, Color color)
+        {
+            _block ??= new MaterialPropertyBlock();
+            target.GetPropertyBlock(_block);
+            _block.SetColor(s_baseColor, color);
+            target.SetPropertyBlock(_block);
         }
     }
 }

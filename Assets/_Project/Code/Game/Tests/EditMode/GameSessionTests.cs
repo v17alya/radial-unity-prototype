@@ -137,7 +137,7 @@ namespace RadialPrototype.Game.Tests
         }
 
         [Test]
-        public void ATouchAfterAWinStartsTheNextLevel()
+        public void ATouchAfterAWinShowsTheNextLevelsMenu()
         {
             _input.Press();
             _flight.Tick(Finish);
@@ -148,8 +148,24 @@ namespace RadialPrototype.Game.Tests
 
             Assert.That(_level.Number, Is.EqualTo(2));
             Assert.That(_restartable.Count, Is.EqualTo(1));
-            Assert.That(_session.State, Is.EqualTo(SessionState.Playing));
+            Assert.That(_session.State, Is.EqualTo(SessionState.Ready));
             Assert.That(_flight.Height, Is.Zero);
+            Assert.That(_flight.IsFlying, Is.False);
+        }
+
+        [Test]
+        public void ATouchOnTheNextLevelsMenuLaunches()
+        {
+            _input.Press();
+            _flight.Tick(Finish);
+            _session.Tick(0.02f);
+            _session.Tick(GameSession.NextRunDelay);
+            _input.Press();
+
+            _input.Press();
+
+            Assert.That(_session.State, Is.EqualTo(SessionState.Playing));
+            Assert.That(_flight.IsFlying, Is.True);
         }
 
         [Test]

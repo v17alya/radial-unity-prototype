@@ -11,11 +11,13 @@ namespace RadialPrototype.UI.Screens
 {
     /// <summary>
     /// Shows the screen that matches the session: the menu before the first launch, the HUD while playing, and
-    /// the fail or win screen at the end of a run. Every screen lets touches through: a tap anywhere is read by
-    /// the game's input, not by the UI.
+    /// the fail or win screen at the end of a run. Screens fade in and out (the timing is in the style sheet).
+    /// Every screen lets touches through: a tap anywhere is read by the game's input, not by the UI.
     /// </summary>
     public sealed class ScreenRouter : ILateTickable, IDisposable
     {
+        private const string HiddenClass = "screen--hidden";
+
         private readonly GameSession _session;
         private readonly LevelRun _level;
         private readonly ScoreTotals _score;
@@ -59,6 +61,14 @@ namespace RadialPrototype.UI.Screens
             _winTitle = root.Q<Label>("win-title");
             _winScore = root.Q<Label>("win-score");
             _winBest = root.Q<Label>("win-best");
+            // Every screen starts out of the layout; the session's screen then fades in.
+            foreach (VisualElement screen in new[] { _menu, _hud, _fail, _win })
+            {
+                screen.style.display = DisplayStyle.None;
+                screen.AddToClassList(HiddenClass);
+                screen.RegisterCallback<TransitionEndEvent>(OnScreenFaded);
+            }
+
             VisualElement safeArea = root.Q("safe-area");
             root.RegisterCallback<GeometryChangedEvent>(_ => FitSafeArea(safeArea));
             Show(_session.State);
@@ -76,7 +86,27 @@ namespace RadialPrototype.UI.Screens
 
         private static void SetShown(VisualElement screen, bool isShown)
         {
-            screen.style.display = isShown ? DisplayStyle.Flex : DisplayStyle.None;
+            bool isHidden = screen.ClassListContains(HiddenClass);
+            if (isShown && (isHidden || screen.resolvedStyle.display == DisplayStyle.None))
+            {
+                // The screen enters the layout transparent, and the fade starts on the next frame.
+                screen.style.display = DisplayStyle.Flex;
+                screen.AddToClassList(HiddenClass);
+                screen.schedule.Execute(() => screen.RemoveFromClassList(HiddenClass));
+            }
+            else if (!isShown && !isHidden && screen.resolvedStyle.display != DisplayStyle.None)
+            {
+                screen.AddToClassList(HiddenClass);
+            }
+        }
+
+        // A faded-out screen leaves the layout.
+        private static void OnScreenFaded(TransitionEndEvent faded)
+        {
+            if (faded.target is VisualElement screen && screen.ClassListContains(HiddenClass))
+            {
+                screen.style.display = DisplayStyle.None;
+            }
         }
 
         // Notches and home indicators cut into the screen edges: the screens keep clear of them.
