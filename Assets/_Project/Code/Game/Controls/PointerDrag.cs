@@ -1,0 +1,65 @@
+using System;
+using RadialPrototype.Shared.Ticking;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.EnhancedTouch;
+using TouchPhase = UnityEngine.InputSystem.TouchPhase;
+
+namespace RadialPrototype.Game.Controls
+{
+    /// <summary>
+    /// The one place that reads touch and mouse devices. Touches come through EnhancedTouch, which keeps finger ids
+    /// stable; the mouse stands in for a finger in the Editor and on desktop.
+    /// </summary>
+    public sealed class PointerDrag : IDragInput, ITickable, IDisposable
+    {
+        private const int MouseFingerId = int.MaxValue;
+
+        private readonly DragTracker _tracker = new DragTracker();
+
+        public PointerDrag()
+        {
+            EnhancedTouchSupport.Enable();
+        }
+
+        public event Action? Pressed;
+
+        public bool IsHeld => _tracker.IsHeld;
+
+        public Vector2 Delta => _tracker.Delta / Mathf.Max(1, Screen.height);
+
+        public void Tick(float deltaTime)
+        {
+            _tracker.BeginFrame();
+            bool isPressed = false;
+            bool isTouched = false;
+            foreach (UnityEngine.InputSystem.EnhancedTouch.Touch touch in UnityEngine.InputSystem.EnhancedTouch.Touch.activeTouches)
+            {
+                if (touch.phase is TouchPhase.Ended or TouchPhase.Canceled)
+                {
+                    continue;
+                }
+
+                isTouched = true;
+                isPressed |= _tracker.Sample(touch.finger.index, touch.screenPosition);
+            }
+
+            Mouse? mouse = Mouse.current;
+            if (!isTouched && mouse != null && mouse.leftButton.isPressed)
+            {
+                isPressed |= _tracker.Sample(MouseFingerId, mouse.position.ReadValue());
+            }
+
+            _tracker.EndFrame();
+            if (isPressed)
+            {
+                Pressed?.Invoke();
+            }
+        }
+
+        public void Dispose()
+        {
+            EnhancedTouchSupport.Disable();
+        }
+    }
+}
