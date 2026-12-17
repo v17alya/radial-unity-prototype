@@ -27,4 +27,4 @@ MonoBehaviour:
   - _name: Tough
     _slots: 010000000200000001000000
   _runUp: 10
-  _generatedLength: 80
+  _generatedLength: 48

@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab95a83b6024645a69eb67b50c8252fb, type: 3}
   m_Name: BalloonConfig
   m_EditorClassIdentifier: RadialPrototype.Game::RadialPrototype.Game.Balloon.BalloonConfig
-  _riseSpeed: 4
+  _riseSpeed: 2.4
   _launchRamp: 0.6
+  _brakeDistance: 1.2

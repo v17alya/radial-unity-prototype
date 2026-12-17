@@ -13,38 +13,39 @@ MonoBehaviour:
   m_Name: Mechanisms
   m_EditorClassIdentifier: RadialPrototype.Game::RadialPrototype.Game.Levels.BlockConfig
   _difficulty: 1
-  _length: 32
+  _length: 19
+  _mirrorable: 1
   _placements:
   - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
-    _position: {x: 0, y: 3}
+    _position: {x: 0, y: 1.8}
     _angle: 0
     _behaviours:
     - rid: 1517075755693768967
   - _obstacle: {fileID: 11400000, guid: 1623fb4a9d0f64dcbbb66fcae369f833, type: 2}
-    _position: {x: -3, y: 8.5}
+    _position: {x: -3, y: 5.1}
     _angle: 0
     _behaviours:
     - rid: 1517075755693768968
   - _obstacle: {fileID: 11400000, guid: 777188b819a9e4129901fc2565f06f73, type: 2}
-    _position: {x: -2.4, y: 14}
+    _position: {x: -2.4, y: 8.4}
     _angle: 0
     _behaviours: []
   - _obstacle: {fileID: 11400000, guid: 777188b819a9e4129901fc2565f06f73, type: 2}
-    _position: {x: 2.4, y: 14}
+    _position: {x: 2.4, y: 8.4}
     _angle: 0
     _behaviours: []
   - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
-    _position: {x: 0, y: 14}
+    _position: {x: 0, y: 8.4}
     _angle: 0
     _behaviours:
     - rid: 1517075755693768969
   - _obstacle: {fileID: 11400000, guid: 34813a01c13ca4b2394ee24dac25f884, type: 2}
-    _position: {x: -1.6, y: 21}
+    _position: {x: -1.6, y: 12.6}
     _angle: 0
     _behaviours:
     - rid: 1517075755693768970
   - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
-    _position: {x: 0, y: 27}
+    _position: {x: 0, y: 16.2}
     _angle: 0
     _behaviours:
     - rid: 1517075755693768971
