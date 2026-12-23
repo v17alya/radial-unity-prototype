@@ -6,6 +6,13 @@
     right: 0;
     top: 0;
     bottom: 0;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+}
+
+/* Under the settings only the world shows through. */
+.layer--covered {
+    opacity: 0;
 }
 
 .screen {

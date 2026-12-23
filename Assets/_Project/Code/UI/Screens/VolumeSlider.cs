@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 namespace RadialPrototype.UI.Screens
 {
     /// <summary>
-    /// A slider from 0 to 1: a thin track with a fill and a round knob. The whole element takes the press, so its height
+    /// A slider from 0 to 1: a thin line with a glowing dot, like the progress line. The whole element takes the press, so its height
     /// is the touch area however thin the track.
     /// </summary>
     [UxmlElement]
@@ -26,6 +26,9 @@ namespace RadialPrototype.UI.Screens
             track.AddToClassList("volume__track");
             _fill.AddToClassList("volume__fill");
             knob.AddToClassList("volume__knob");
+            var glow = new VisualElement { pickingMode = PickingMode.Ignore };
+            glow.AddToClassList("volume__glow");
+            _fill.Add(glow);
             _fill.Add(knob);
             track.Add(_fill);
             Add(track);

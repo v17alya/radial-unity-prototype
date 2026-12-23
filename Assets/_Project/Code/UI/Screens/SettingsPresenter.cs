@@ -22,6 +22,7 @@ namespace RadialPrototype.UI.Screens
         private const string FiverrUrl = "https://www.fiverr.com/v17al11";
         private const string SwitchOnClass = "switch--on";
         private const string InRunClass = "settings--in-run";
+        private const string CoveredClass = "layer--covered";
 
         private readonly UIDocument _document;
         private readonly GameSession _session;
@@ -31,6 +32,7 @@ namespace RadialPrototype.UI.Screens
         private readonly AudioPresenter _audio;
         private readonly HapticsPresenter _haptics;
         private VisualElement _window;
+        private VisualElement[] _layers;
         private VisualElement _vibration;
 
         public SettingsPresenter(UIDocument document, GameSession session, GamePause pause, PressFilters filters, IPlayerSettings settings, AudioPresenter audio, HapticsPresenter haptics)
@@ -53,12 +55,13 @@ namespace RadialPrototype.UI.Screens
             }
 
             _window = root.Q("settings");
+            _layers = new[] { root.Q("popups"), root.Q("menu"), root.Q("safe-area") };
             _window.style.display = DisplayStyle.None;
             _window.RegisterCallback<TransitionEndEvent>(ScreenRouter.OnScreenFaded);
             _window.RegisterCallback<ClickEvent>(OnWindowClicked);
 
             // The line icons only draw by default; these are buttons.
-            foreach (string name in new[] { "menu-gear", "hud-gear", "settings-close" })
+            foreach (string name in new[] { "menu-gear", "hud-gear", "settings-close", "settings-restart", "settings-home" })
             {
                 root.Q(name).pickingMode = PickingMode.Position;
             }
@@ -117,6 +120,7 @@ namespace RadialPrototype.UI.Screens
 
             _audio.PlayTap();
             ScreenRouter.SetShown(_window, true, false);
+            SetCovered(true);
         }
 
         private void Close()
@@ -156,12 +160,22 @@ namespace RadialPrototype.UI.Screens
             _settings.Save();
             _pause.Resume();
             ScreenRouter.SetShown(_window, false, false);
+            SetCovered(false);
             return true;
+        }
+
+        // The window is see-through, so the texts under it fade out.
+        private void SetCovered(bool isCovered)
+        {
+            foreach (VisualElement layer in _layers)
+            {
+                layer.EnableInClassList(CoveredClass, isCovered);
+            }
         }
 
         private void OnWindowClicked(ClickEvent clicked)
         {
-            // The veil itself, not the panel on it.
+            // The veil itself, not the controls on it.
             if (clicked.target == _window)
             {
                 Close();

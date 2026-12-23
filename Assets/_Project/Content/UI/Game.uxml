@@ -67,47 +67,37 @@
     </ui:VisualElement>
     <ui:VisualElement name="settings" class="screen screen--hidden settings">
         <ui:VisualElement class="settings__panel">
-            <ui:Label text="SETTINGS" class="settings__text settings__title" picking-mode="Ignore" />
-            <rp:LineIcon name="settings-close" kind="Cross" line-width="6" class="settings__close" />
-            <ui:VisualElement class="settings__row" picking-mode="Ignore">
-                <ui:Label text="Music" class="settings__text settings__label" picking-mode="Ignore" />
-                <ui:Label name="settings-music-value" class="settings__text settings__value" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <rp:VolumeSlider name="settings-music" />
-            <ui:VisualElement class="settings__row" picking-mode="Ignore">
-                <ui:Label text="Sounds" class="settings__text settings__label" picking-mode="Ignore" />
-                <ui:Label name="settings-sfx-value" class="settings__text settings__value" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <rp:VolumeSlider name="settings-sfx" />
-            <ui:VisualElement name="settings-vibration" class="settings__row switch">
-                <ui:Label text="Vibration" class="settings__text settings__label" picking-mode="Ignore" />
-                <ui:VisualElement class="switch__track" picking-mode="Ignore">
-                    <ui:VisualElement class="switch__thumb" picking-mode="Ignore" />
+            <ui:Label text="SETTINGS" class="settings__title" picking-mode="Ignore" />
+            <ui:VisualElement class="settings__plate" picking-mode="Ignore">
+                <ui:VisualElement class="settings__row" picking-mode="Ignore">
+                    <ui:Label text="MUSIC" class="settings__label" picking-mode="Ignore" />
+                    <ui:Label name="settings-music-value" class="settings__value" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <rp:VolumeSlider name="settings-music" />
+                <ui:VisualElement class="settings__row" picking-mode="Ignore">
+                    <ui:Label text="SOUNDS" class="settings__label" picking-mode="Ignore" />
+                    <ui:Label name="settings-sfx-value" class="settings__value" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <rp:VolumeSlider name="settings-sfx" />
+                <ui:VisualElement name="settings-vibration" class="settings__row switch">
+                    <ui:Label text="VIBRATION" class="settings__label" picking-mode="Ignore" />
+                    <ui:VisualElement class="switch__track" picking-mode="Ignore">
+                        <ui:VisualElement class="switch__thumb" picking-mode="Ignore" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement class="settings__links settings__run" picking-mode="Ignore">
-                <ui:VisualElement name="settings-restart" class="settings__link settings__link--run">
-                    <rp:LineIcon kind="Retry" has-ring="false" line-width="7" class="settings__run-icon" />
-                    <ui:Label text="Restart" class="settings__link-text" picking-mode="Ignore" />
-                </ui:VisualElement>
-                <ui:VisualElement name="settings-home" class="settings__link settings__link--run">
-                    <rp:LineIcon kind="Home" has-ring="false" line-width="7" class="settings__run-icon" />
-                    <ui:Label text="Home" class="settings__link-text" picking-mode="Ignore" />
-                </ui:VisualElement>
+            <ui:VisualElement class="settings__run" picking-mode="Ignore">
+                <rp:LineIcon name="settings-restart" kind="Retry" class="settings__button" />
+                <rp:LineIcon name="settings-home" kind="Home" class="settings__button" />
             </ui:VisualElement>
-            <ui:VisualElement class="settings__line" picking-mode="Ignore" />
-            <ui:Label text="CREDITS" class="settings__text settings__caption" picking-mode="Ignore" />
-            <ui:Label text="Made by Vitalii Novosad" class="settings__text settings__author" picking-mode="Ignore" />
+            <ui:Label text="MADE BY VITALII NOVOSAD" class="settings__author" picking-mode="Ignore" />
             <ui:VisualElement class="settings__links" picking-mode="Ignore">
-                <ui:VisualElement name="settings-upwork" class="settings__link settings__link--upwork">
-                    <ui:Label text="Upwork" class="settings__link-text" picking-mode="Ignore" />
-                </ui:VisualElement>
-                <ui:VisualElement name="settings-fiverr" class="settings__link settings__link--fiverr">
-                    <ui:Label text="Fiverr" class="settings__link-text" picking-mode="Ignore" />
-                </ui:VisualElement>
+                <ui:Label name="settings-upwork" text="UPWORK" class="settings__link" />
+                <ui:Label name="settings-fiverr" text="FIVERR" class="settings__link" />
             </ui:VisualElement>
-            <ui:Label text="Music: cynicmusic. Sounds: Kenney." class="settings__text settings__caption settings__caption--last" picking-mode="Ignore" />
+            <ui:Label text="Music: cynicmusic. Sounds: Kenney." class="settings__caption" picking-mode="Ignore" />
         </ui:VisualElement>
+        <rp:LineIcon name="settings-close" kind="Cross" class="settings__close" />
     </ui:VisualElement>
     <ui:VisualElement name="curtain" class="curtain" picking-mode="Ignore" />
 </ui:UXML>
