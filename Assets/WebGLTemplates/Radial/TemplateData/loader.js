@@ -5,6 +5,8 @@
   var PHONE_W = 390, PHONE_H = 844;     // the design frame's phone, CSS px
   var DESK_MARGIN = 40;                 // canvas gap above and below on desktop
   var DEFAULT_DPR_CAP = 2;
+  var DOWNLOAD_SHARE = 85;              // the bar's share of the download, %
+  var READY_TIMEOUT = 20000;            // the loader leaves by itself if the game never says it is ready, ms
 
   var build = window.RADIAL_BUILD;
   var body = document.body;
@@ -18,6 +20,7 @@
   var rotate = document.getElementById("rotate");
   var unity = null;
   var paused = false;
+  var gameReady = false;                // the game has drawn its first frames
 
   var params = new URLSearchParams(location.search);
   var ua = navigator.userAgent;
@@ -79,7 +82,8 @@
     audioContexts.forEach(function (ctx) {
       try { (value ? ctx.suspend() : ctx.resume()).catch(function () {}); } catch (e) { /* closed context */ }
     });
-    if (!unity || !unity.Module) return;
+    // Until the first frames are drawn the main loop runs on, or the game would never get ready.
+    if (!unity || !unity.Module || !gameReady) return;
     var m = unity.Module;
     try {
       if (value && typeof m.pauseMainLoop === "function") m.pauseMainLoop();
@@ -107,9 +111,16 @@
   }
 
   function setProgress(p) {
-    var pct = Math.round(Math.max(0, Math.min(1, p)) * 100);
-    loaderFill.style.width = pct + "%";
+    if (loaderFill.classList.contains("starting")) return;
+    // The engine reports 0.9 when everything is downloaded; the rest of the bar is the start itself, which
+    // reports nothing.
+    var pct = Math.round(Math.max(0, Math.min(1, p / 0.9)) * DOWNLOAD_SHARE);
+    loaderFill.style.transform = "translateX(" + (pct - 100) + "%)";
     loaderText.textContent = "LOADING " + pct + "%";
+    if (p >= 0.9) {
+      loaderFill.classList.add("starting");
+      loaderText.textContent = "STARTING";
+    }
   }
 
   function showError(message) {
@@ -135,6 +146,15 @@
     loader.classList.add("done");
   }
 
+  // The engine is up well before the game's first frame: the scene and the level are still being built, and the
+  // canvas is blank until then. The loader covers it until the game has drawn.
+  function onGameReady() {
+    if (gameReady) return;
+    gameReady = true;
+    hideLoader();
+    if (paused) setPaused(true);
+  }
+
   function openFullscreen() {
     if (document.fullscreenElement) return document.exitFullscreen();
     if (stage.requestFullscreen) stage.requestFullscreen().catch(function () {});
@@ -152,8 +172,8 @@
         unity = instance;
         window.unityInstance = instance;
         setProgress(1);
-        hideLoader();
-        if (paused) setPaused(true);
+        if (gameReady && paused) setPaused(true);
+        setTimeout(onGameReady, READY_TIMEOUT);
         if (build.diagnostics && window.unityDiagnostics) {
           var b = document.createElement("button");
           b.id = "diag-button";
@@ -167,6 +187,7 @@
     body.appendChild(script);
   }
 
+  window.addEventListener("radial-game-ready", onGameReady);
   window.addEventListener("resize", layout);
   window.addEventListener("orientationchange", function () { setTimeout(layout, 100); });
   document.addEventListener("fullscreenchange", layout);
