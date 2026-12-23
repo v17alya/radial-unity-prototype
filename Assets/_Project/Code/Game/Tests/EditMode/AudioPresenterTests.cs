@@ -72,6 +72,32 @@ namespace RadialPrototype.Game.Tests
         }
 
         [Test]
+        public void ARestartTapsOnce()
+        {
+            _input.Press();
+            _output.Clips.Clear();
+
+            _session.RestartRun();
+            _session.Tick(GameSession.SwitchTime);
+
+            Assert.That(_session.State, Is.EqualTo(SessionState.Playing));
+            Assert.That(_output.Clips, Is.EqualTo(new[] { _tap }));
+        }
+
+        [Test]
+        public void ALaunchFromTheMenuAfterARunTaps()
+        {
+            _input.Press();
+            _session.ToMenu();
+            _session.Tick(GameSession.SwitchTime);
+            _output.Clips.Clear();
+
+            _input.Press();
+
+            Assert.That(_output.Clips, Is.EqualTo(new[] { _tap }));
+        }
+
+        [Test]
         public void ABurstSoundsOncePerIntervalAndRisesInPitch()
         {
             _input.Press();

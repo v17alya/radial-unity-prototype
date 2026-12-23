@@ -8,7 +8,7 @@ using UnityEngine;
 namespace RadialPrototype.Game.Haptics
 {
     /// <summary>
-    /// Vibrates on a launch, on a tap that closes an end screen, on a win and a loss, and while pieces are
+    /// Vibrates on a launch from the menu, on a tap that closes a run, on a win and a loss, and while pieces are
     /// swallowed: a tick at most every <see cref="HapticsConfig.SwallowInterval"/>, since a burst swallows dozens at
     /// once. Silent when the player turned the vibration off.
     /// </summary>
@@ -21,12 +21,14 @@ namespace RadialPrototype.Game.Haptics
         private readonly IPlayerSettings _settings;
         private bool _hasSwallowed;
         private float _sinceTick = float.MaxValue;
+        private SessionState _last;
 
         public HapticsPresenter(GameSession session, RunScore run, IHaptics haptics, HapticsConfig config, IPlayerSettings settings)
         {
             _config = config;
             _settings = settings;
             _session = session;
+            _last = session.State;
             _run = run;
             _haptics = haptics;
             _session.StateChanged += OnSessionStateChanged;
@@ -66,8 +68,13 @@ namespace RadialPrototype.Game.Haptics
         private void OnSessionStateChanged(SessionState state)
         {
             _hasSwallowed = false;
+            SessionState last = _last;
+            _last = state;
             switch (state)
             {
+                // The tap that closed the last run already vibrated.
+                case SessionState.Playing when last == SessionState.Switching:
+                    break;
                 case SessionState.Playing:
                 case SessionState.Switching:
                     Play(HapticPattern.Tap);

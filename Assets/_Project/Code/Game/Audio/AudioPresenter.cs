@@ -30,12 +30,14 @@ namespace RadialPrototype.Game.Audio
         private float _sinceSound = float.MaxValue;
         private bool _hasPending;
         private bool _isStarted;
+        private SessionState _last;
 
         public AudioPresenter(AudioConfig config, IAudioOutput output, GameSession session, RunScore run, IDragInput input, IPlayerSettings settings, GamePause pause)
         {
             _config = config;
             _output = output;
             _session = session;
+            _last = session.State;
             _run = run;
             _input = input;
             _settings = settings;
@@ -102,8 +104,13 @@ namespace RadialPrototype.Game.Audio
         private void OnSessionStateChanged(SessionState state)
         {
             _hasPending = false;
+            SessionState last = _last;
+            _last = state;
             switch (state)
             {
+                // The tap that closed the last run already sounded.
+                case SessionState.Playing when last == SessionState.Switching:
+                    break;
                 case SessionState.Playing:
                 case SessionState.Switching:
                     PlayOnce(_config.Tap, 1f);

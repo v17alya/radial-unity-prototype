@@ -69,6 +69,21 @@ namespace RadialPrototype.Game.Tests
         }
 
         [Test]
+        public void ARetryAfterALossVibratesOnce()
+        {
+            _input.Press();
+            _contact.Touch();
+            _session.Tick(GameSession.NextRunDelay);
+            _haptics.Played.Clear();
+
+            _input.Press();
+            _session.Tick(GameSession.SwitchTime);
+
+            Assert.That(_session.State, Is.EqualTo(SessionState.Playing));
+            Assert.That(_haptics.Played, Is.EqualTo(new[] { HapticPattern.Tap }));
+        }
+
+        [Test]
         public void NothingVibratesWhenThePlayerTurnedItOff()
         {
             _settings.IsVibrationOn = false;
