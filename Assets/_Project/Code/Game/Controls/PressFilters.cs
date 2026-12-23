@@ -11,6 +11,11 @@ namespace RadialPrototype.Game.Controls
     {
         private readonly List<IPressFilter> _filters = new List<IPressFilter>();
 
+        /// <summary>
+        /// A window covers the game: neither presses nor drags reach it.
+        /// </summary>
+        public bool IsModal { get; set; }
+
         public void Add(IPressFilter filter)
         {
             _filters.Add(filter);

@@ -23,6 +23,7 @@ namespace RadialPrototype.UI.Screens
             Chart = 2,
             Home = 3,
             Gear = 4,
+            Cross = 5,
         }
 
         [UxmlAttribute]
@@ -150,6 +151,10 @@ namespace RadialPrototype.UI.Screens
                     break;
                 case Shape.Gear:
                     DrawGear(painter, centre, unit * 0.5f);
+                    break;
+                case Shape.Cross:
+                    Polyline(painter, centre, unit, false, new Vector2(-0.3f, -0.3f), new Vector2(0.3f, 0.3f));
+                    Polyline(painter, centre, unit, false, new Vector2(0.3f, -0.3f), new Vector2(-0.3f, 0.3f));
                     break;
             }
         }

@@ -24,7 +24,8 @@ namespace RadialPrototype.App.Boot
                 return;
             }
 
-            if (collection != null)
+            // A collection holds one graphics API's pipelines: the Vulkan one means nothing to WebGL.
+            if (collection != null && collection.graphicsDeviceType == SystemInfo.graphicsDeviceType)
             {
                 collection.WarmUp();
             }

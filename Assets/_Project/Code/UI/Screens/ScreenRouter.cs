@@ -23,7 +23,6 @@ namespace RadialPrototype.UI.Screens
         private const string HiddenClass = "screen--hidden";
         private const string DimmedClass = "screen--dimmed";
         private const string CurtainShownClass = "curtain--shown";
-        private const string GrowingClass = "track__fill--growing";
         private const string SlidingClass = "carousel__row--sliding";
         private const string CurrentItemClass = "carousel__item--current";
         private const string FarItemClass = "carousel__item--far";
@@ -38,8 +37,9 @@ namespace RadialPrototype.UI.Screens
         // A small carousel item with its side margins, in UI units: the row's step from one level to the next.
         private const float CarouselStep = 96f;
 
-        // The menu's progress grows once the menu has begun to fade in, milliseconds.
-        private const long GrowDelay = 250;
+        // The menu's progress grows once the menu has begun to fade in, seconds.
+        private const float GrowDelay = 0.25f;
+        private const float GrowTime = 0.6f;
 
         // After a win the menu first shows the won level, then slides to the next one, milliseconds.
         private const long SlideDelay = 700;
@@ -70,7 +70,8 @@ namespace RadialPrototype.UI.Screens
         private Label _failBest;
         private SessionState _shownState;
         private bool _isAfterWin;
-        private float _menuProgress;
+        private bool _hasShownMenu;
+        private Tween _menuGrowth;
 
         public ScreenRouter(UIDocument document, GameSession session, LevelRun level, ScoreTotals score, BestProgress best, PressFilters pressFilters)
         {
@@ -128,7 +129,8 @@ namespace RadialPrototype.UI.Screens
             Show(_session.State);
         }
 
-        // A tap on a screen's own button is not a tap on the game: the gear and the chart are stubs, home opens the menu.
+        // A tap on a screen's own button is not a tap on the game: the gear opens the settings (SettingsPresenter), home
+        // opens the menu, the chart is a stub.
         public bool Ignores(Vector2 screenPosition)
         {
             if (_shownState == SessionState.Ready)
@@ -154,26 +156,10 @@ namespace RadialPrototype.UI.Screens
         public void Dispose()
         {
             _session.StateChanged -= Show;
+            _menuGrowth.Stop();
         }
 
-        private static bool Hits(VisualElement element, Vector2 screenPosition)
-        {
-            if (element == null || element.panel == null)
-            {
-                return false;
-            }
-
-            Vector2 point = RuntimePanelUtils.ScreenToPanel(element.panel, new Vector2(screenPosition.x, Screen.height - screenPosition.y));
-            Rect area = element.worldBound;
-            return Rect.MinMaxRect(area.xMin - ButtonMargin, area.yMin - ButtonMargin, area.xMax + ButtonMargin, area.yMax + ButtonMargin).Contains(point);
-        }
-
-        private static string Text(int value)
-        {
-            return value.ToString(CultureInfo.InvariantCulture);
-        }
-
-        private static void SetShown(VisualElement screen, bool isShown, bool isBehindCurtain)
+        internal static void SetShown(VisualElement screen, bool isShown, bool isBehindCurtain)
         {
             bool isHidden = screen.ClassListContains(HiddenClass);
             if (!isShown && isBehindCurtain)
@@ -197,12 +183,29 @@ namespace RadialPrototype.UI.Screens
         }
 
         // A faded-out screen leaves the layout.
-        private static void OnScreenFaded(TransitionEndEvent faded)
+        internal static void OnScreenFaded(TransitionEndEvent faded)
         {
             if (faded.target is VisualElement screen && screen.ClassListContains(HiddenClass))
             {
                 screen.style.display = DisplayStyle.None;
             }
+        }
+
+        private static bool Hits(VisualElement element, Vector2 screenPosition)
+        {
+            if (element == null || element.panel == null)
+            {
+                return false;
+            }
+
+            Vector2 point = RuntimePanelUtils.ScreenToPanel(element.panel, new Vector2(screenPosition.x, Screen.height - screenPosition.y));
+            Rect area = element.worldBound;
+            return Rect.MinMaxRect(area.xMin - ButtonMargin, area.yMin - ButtonMargin, area.xMax + ButtonMargin, area.yMax + ButtonMargin).Contains(point);
+        }
+
+        private static string Text(int value)
+        {
+            return value.ToString(CultureInfo.InvariantCulture);
         }
 
         // Notches and home indicators cut into the screen edges: the screens keep clear of them.
@@ -330,17 +333,22 @@ namespace RadialPrototype.UI.Screens
             int percent = Mathf.RoundToInt(_best.Value * 100f);
             _menuPercent.text = Text(percent) + "%";
 
-            // The bar grows from empty once the menu is on screen.
-            _menuProgress = percent;
-            _menuFill.RemoveFromClassList(GrowingClass);
-            _menuFill.style.width = 0f;
-            _menuFill.schedule.Execute(GrowMenuProgress).ExecuteLater(GrowDelay);
+            // At launch the bar stands at its value from the first frame; after a run it grows from empty.
+            _menuGrowth.Stop();
+            if (!_hasShownMenu)
+            {
+                _hasShownMenu = true;
+                SetMenuProgress(percent);
+                return;
+            }
+
+            SetMenuProgress(0f);
+            _menuGrowth = Tween.Custom(this, 0f, percent, GrowTime, (router, x) => router.SetMenuProgress(x), Ease.OutQuad, startDelay: GrowDelay);
         }
 
-        private void GrowMenuProgress()
+        private void SetMenuProgress(float percent)
         {
-            _menuFill.AddToClassList(GrowingClass);
-            _menuFill.style.width = Length.Percent(_menuProgress);
+            _menuFill.style.width = Length.Percent(percent);
         }
     }
 }

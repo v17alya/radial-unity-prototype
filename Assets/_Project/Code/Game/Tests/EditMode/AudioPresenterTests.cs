@@ -21,6 +21,7 @@ namespace RadialPrototype.Game.Tests
         private GameSession _session = null!;
         private AudioConfig _config = null!;
         private AudioPresenter _presenter = null!;
+        private FakeSettings _settings = null!;
         private AudioClip _swallow = null!;
         private AudioClip _win = null!;
         private AudioClip _tap = null!;
@@ -47,7 +48,8 @@ namespace RadialPrototype.Game.Tests
             Assign("_tap", _tap);
             Assign("_music", Clip("music"));
             _output = new RecordingOutput();
-            _presenter = new AudioPresenter(_config, _output, _session, _run, _input);
+            _settings = new FakeSettings();
+            _presenter = new AudioPresenter(_config, _output, _session, _run, _input, _settings, new GamePause());
         }
 
         [TearDown]
@@ -103,6 +105,19 @@ namespace RadialPrototype.Game.Tests
             Assert.That(_output.Volumes[AudioChannel.Music], Is.EqualTo(0f));
         }
 
+        [Test]
+        public void ThePlayersVolumesScaleTheMusicAndTheSoundsApart()
+        {
+            _settings.Music = 0.5f;
+            _settings.Sfx = 0f;
+
+            _presenter.Tick(1f);
+            _input.Press();
+
+            Assert.That(_output.Volumes[AudioChannel.Music], Is.EqualTo(_config.MusicVolume * 0.5f).Within(1e-4f));
+            Assert.That(_output.OneShotVolumes, Is.EqualTo(new[] { 0f }));
+        }
+
         private AudioClip Clip(string name)
         {
             var clip = AudioClip.Create(name, 64, 1, 44100, false);
@@ -129,12 +144,15 @@ namespace RadialPrototype.Game.Tests
 
             public List<float> Pitches { get; } = new List<float>();
 
+            public List<float> OneShotVolumes { get; } = new List<float>();
+
             public Dictionary<AudioChannel, float> Volumes { get; } = new Dictionary<AudioChannel, float>();
 
             public void PlayOnce(AudioClip clip, float volume, float pitch)
             {
                 Clips.Add(clip);
                 Pitches.Add(pitch);
+                OneShotVolumes.Add(volume);
             }
 
             public void Loop(AudioChannel channel, AudioClip clip)

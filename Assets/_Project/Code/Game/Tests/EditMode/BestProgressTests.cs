@@ -73,6 +73,35 @@ namespace RadialPrototype.Game.Tests
         }
 
         [Test]
+        public void HomeAfterALossKeepsTheBest()
+        {
+            _input.Press();
+            _flight.Tick(2f);
+            _contact.Touch();
+            float reached = _best.Value;
+            _session.Tick(GameSession.NextRunDelay);
+
+            _session.ToMenu();
+            _session.Tick(GameSession.SwitchTime);
+
+            Assert.That(reached, Is.Positive);
+            Assert.That(_best.Value, Is.EqualTo(reached));
+        }
+
+        [Test]
+        public void ARunGivenUpRaisesTheBest()
+        {
+            _input.Press();
+            _flight.Tick(2f);
+            float reached = _flight.Height / _level.FinishHeight;
+
+            _session.ToMenu();
+            _session.Tick(GameSession.SwitchTime);
+
+            Assert.That(_best.Value, Is.EqualTo(reached).Within(1e-4f));
+        }
+
+        [Test]
         public void TheNextLevelStartsFromNothing()
         {
             _progress.LevelBest = 0.6f;

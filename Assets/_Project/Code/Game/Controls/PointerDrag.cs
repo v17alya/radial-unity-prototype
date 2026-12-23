@@ -33,6 +33,12 @@ namespace RadialPrototype.Game.Controls
         public void Tick(float deltaTime)
         {
             _tracker.BeginFrame();
+            if (_filters.IsModal)
+            {
+                _tracker.EndFrame();
+                return;
+            }
+
             bool isPressed = false;
             bool isTouched = false;
             foreach (UnityEngine.InputSystem.EnhancedTouch.Touch touch in UnityEngine.InputSystem.EnhancedTouch.Touch.activeTouches)
@@ -47,7 +53,9 @@ namespace RadialPrototype.Game.Controls
             }
 
             Mouse? mouse = Mouse.current;
-            if (!isTouched && mouse != null && mouse.leftButton.isPressed)
+
+            // A quick click can go down and up within one frame.
+            if (!isTouched && mouse != null && (mouse.leftButton.isPressed || mouse.leftButton.wasPressedThisFrame))
             {
                 Vector2 position = mouse.position.ReadValue();
                 isPressed |= _tracker.Sample(MouseFingerId, position) && !_filters.Ignores(position);

@@ -1,0 +1,178 @@
+/* The settings: white lines and text on a veil, as on the end screens, over a plate like the level carousel's. */
+.settings {
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.8);
+    transition-duration: 0.2s;
+}
+
+.settings__panel {
+    width: 82%;
+    max-width: 900px;
+}
+
+.settings__title {
+    font-size: 93px;
+    margin-bottom: 64px;
+}
+
+/* Where the gear was. */
+.settings__close {
+    position: absolute;
+    top: 12.9%;
+    left: 90.6%;
+    width: 116px;
+    height: 116px;
+    margin-top: -58px;
+    margin-left: -78px;
+    color: var(--color-text);
+    transition: scale 0.1s;
+}
+
+.settings__plate {
+    padding: 28px 52px 24px 52px;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.settings__row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.settings__label {
+    font-size: 44px;
+}
+
+.settings__value {
+    font-size: 40px;
+    opacity: 0.7;
+}
+
+.volume {
+    height: 104px;
+    justify-content: center;
+}
+
+.volume__track {
+    height: 8px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.volume__fill {
+    height: 100%;
+    border-radius: 4px;
+    background-color: var(--color-text);
+}
+
+.volume__knob {
+    position: absolute;
+    right: -17px;
+    top: -13px;
+    width: 34px;
+    height: 34px;
+    border-radius: 17px;
+    background-color: var(--color-text);
+}
+
+.volume__glow {
+    position: absolute;
+    right: -36px;
+    top: -32px;
+    width: 72px;
+    height: 72px;
+    border-radius: 36px;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.switch {
+    height: 112px;
+    margin-top: 0;
+}
+
+.switch__track {
+    width: 132px;
+    height: 72px;
+    border-radius: 36px;
+    border-width: 5px;
+    border-color: var(--color-text);
+    opacity: 0.45;
+    transition: opacity 0.15s, background-color 0.15s;
+}
+
+.switch__thumb {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    width: 42px;
+    height: 42px;
+    border-radius: 21px;
+    background-color: var(--color-text);
+    transition: translate 0.15s ease-out;
+}
+
+.switch--on > .switch__track {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.switch--on > .switch__track > .switch__thumb {
+    translate: 60px 0;
+}
+
+/* A run's own buttons, only while there is a run to leave. */
+.settings__run {
+    display: none;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 64px;
+}
+
+.settings--in-run .settings__run {
+    display: flex;
+}
+
+.settings__button {
+    width: 190px;
+    height: 190px;
+    margin-left: 48px;
+    margin-right: 48px;
+    color: var(--color-text);
+    transition: scale 0.1s;
+}
+
+.settings__author {
+    font-size: 34px;
+    margin-top: 72px;
+    margin-bottom: 32px;
+}
+
+.settings__links {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.settings__link {
+    width: 48%;
+    height: 116px;
+    border-radius: 58px;
+    border-width: 5px;
+    border-color: var(--color-text);
+    font-size: 40px;
+    transition: scale 0.1s;
+}
+
+.settings__caption {
+    font-size: 30px;
+    margin-top: 36px;
+    opacity: 0.6;
+}
+
+.settings__link:active,
+.settings__button:active,
+.settings__close:active {
+    scale: 0.95 0.95;
+}

@@ -7,7 +7,8 @@ namespace RadialPrototype.Game.Scoring
 {
     /// <summary>
     /// The score of a streak: points banked by the levels won in a row plus the attempt in play. A win banks the
-    /// attempt, a loss ends the streak and the retry starts from zero; either may raise the best.
+    /// attempt, a loss or a run given up ends the streak and the retry starts from zero; any of them may raise
+    /// the best.
     /// </summary>
     public sealed class ScoreTotals : IDisposable
     {
@@ -15,6 +16,7 @@ namespace RadialPrototype.Game.Scoring
         private readonly RunScore _run;
         private readonly IPlayerProgress _progress;
         private int _banked;
+        private SessionState _last;
 
         public ScoreTotals(GameSession session, RunScore run, IPlayerProgress progress)
         {
@@ -41,6 +43,8 @@ namespace RadialPrototype.Game.Scoring
 
         private void OnSessionStateChanged(SessionState state)
         {
+            bool isGivenUp = state == SessionState.Switching && _last == SessionState.Playing;
+            _last = state;
             if (state is SessionState.Playing or SessionState.Ready)
             {
                 _banked = _progress.Score;
@@ -50,7 +54,7 @@ namespace RadialPrototype.Game.Scoring
             {
                 IsNewBest = false;
             }
-            else if (state is SessionState.Won or SessionState.Failed)
+            else if (state is SessionState.Won or SessionState.Failed || isGivenUp)
             {
                 IsNewBest = Total > _progress.Best;
                 _progress.Best = Best;

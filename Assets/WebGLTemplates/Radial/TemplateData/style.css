@@ -1,0 +1,145 @@
+/* Montserrat SemiBold, the game's font, cut to the page's characters (SIL OFL 1.1, fonts/Montserrat-OFL.txt). */
+@font-face {
+  font-family: "Montserrat";
+  src: url("fonts/Montserrat-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: block;
+}
+
+:root {
+  --sky: linear-gradient(to bottom, #4a8583 0%, #7fab86 60%, #a9c48a 100%);
+  --ink: #1f3f42;
+  --text: #fff;
+  --text-2: rgba(255, 255, 255, .82);
+  --track: rgba(31, 63, 66, .35);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #4a8583;
+  color: var(--text);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.frame > div, .frame > img { position: absolute; line-height: 1; white-space: nowrap; }
+
+.spin { animation: spin 3s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#unity-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #4a8583;
+  touch-action: none;
+  outline: none;
+}
+
+#screen { position: relative; width: 100%; height: 100%; overflow: hidden; }
+
+/* Loader and rotate screen: a 390 × 844 frame (a phone), scaled by --s and centred. */
+.backdrop { position: absolute; inset: 0; background: var(--sky); overflow: hidden; }
+.backdrop > .frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 390px;
+  height: 844px;
+  margin: -422px 0 0 -195px;
+  transform: scale(var(--s, 1));
+  transform-origin: 195px 422px;
+}
+.backdrop > .frame > div { left: 0; width: 390px; text-align: center; }
+
+#loader { transition: opacity .25s ease-out; }
+#loader.done { opacity: 0; pointer-events: none; }
+.l-vortex { left: 123px; top: 222px; width: 144px; height: 144px; border-radius: 50%; box-shadow: 0 0 24px rgba(31, 63, 66, .25); }
+.l-title  { top: 402px; font-size: 40px; letter-spacing: 8px; text-indent: 8px; }
+.backdrop > .frame > .l-bar { left: 85px; top: 476px; width: 220px; height: 6px; border-radius: 3px; background: var(--track); }
+#loader-fill { width: 0; height: 100%; border-radius: 3px; background: #fff; }
+.l-text   { top: 500px; font-size: 13px; letter-spacing: 2px; text-indent: 2px; }
+.l-text.error { color: #8c1d1d; white-space: normal; padding: 0 24px; line-height: 1.5; }
+
+#rotate { position: fixed; z-index: 10; display: none; }
+#rotate > .frame { margin-top: -405.5px; } /* centres the icon and the two lines, not the whole frame */
+.r-icon { position: absolute; left: 0; top: 0; overflow: visible; }
+.r-title { top: 486px; font-size: 17px; letter-spacing: 2px; }
+.r-sub   { top: 517px; font-size: 11px; letter-spacing: 1.5px; }
+
+/* Phone: the canvas fills the screen. */
+body.phone #stage { position: fixed; inset: 0; }
+body.phone .desk-only { display: none; }
+body.phone.landscape #rotate { display: block; }
+
+/* Desktop: the canvas keeps the phone's ratio at full height, the texts sit in the left column. */
+body.desktop { background: linear-gradient(to bottom, #1f3f42 0%, #35605c 60%, #55805f 100%); }
+body.desktop #stage { position: absolute; top: 40px; }
+body.desktop #screen { border-radius: var(--radius, 19px); box-shadow: 0 0 0 3px rgba(255, 255, 255, .85), 0 16px 48px rgba(0, 0, 0, .35); }
+
+#info { position: absolute; left: 0; top: 50%; width: 640px; height: 800px; margin-top: -400px; pointer-events: none; }
+#info.hidden { display: none; }
+#info .frame { position: absolute; inset: 0; }
+.i-vortex { left: 92px; top: 108px; width: 88px; height: 88px; border-radius: 50%; }
+.i-title  { left: 90px; top: 222px; font-size: 48px; letter-spacing: 9px; }
+.i-kind   { left: 92px; top: 284px; font-size: 12px; letter-spacing: 3px; color: var(--text-2); }
+.i-how    { left: 92px; top: 338px; font-size: 15px; letter-spacing: 1.5px; }
+.i-goal1  { left: 92px; top: 366px; font-size: 12px; letter-spacing: 1.5px; color: var(--text-2); }
+.i-goal2  { left: 92px; top: 386px; font-size: 12px; letter-spacing: 1.5px; color: var(--text-2); }
+.i-best   { left: 92px; top: 446px; font-size: 12px; letter-spacing: 2px; color: #d9bbff; }
+#info .frame > .i-qr { left: 92px; top: 472px; width: 132px; height: 132px; padding: 8px; border-radius: 10px; background: #fff; pointer-events: auto; }
+.i-qr svg { display: block; width: 116px; height: 116px; }
+
+#fullscreen {
+  position: absolute;
+  left: calc(100% + 20px);
+  bottom: 0;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, .6);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+#fullscreen svg { position: absolute; left: -1.5px; top: -1.5px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; }
+#fullscreen:hover { border-color: #fff; background: rgba(255, 255, 255, .12); }
+
+#stage:fullscreen { display: flex; align-items: center; justify-content: center; width: 100vw; height: 100vh; background: #1f3f42; top: 0; left: 0; }
+#stage:fullscreen #fullscreen { display: none; }
+#stage:fullscreen #screen { width: auto; height: 100%; aspect-ratio: 390 / 844; border-radius: 0; box-shadow: none; }
+
+#credits {
+  position: absolute;
+  right: 40px;
+  bottom: 29px;
+  line-height: 1;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, .6);
+  white-space: nowrap;
+}
+
+#diag-button {
+  position: fixed;
+  right: 8px;
+  bottom: 8px;
+  z-index: 5;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--text);
+  font: 600 10px "Montserrat", sans-serif;
+  letter-spacing: 1px;
+}

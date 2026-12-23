@@ -2,6 +2,7 @@ using System;
 using RadialPrototype.Game.Controls;
 using RadialPrototype.Game.Scoring;
 using RadialPrototype.Game.Session;
+using RadialPrototype.Game.Settings;
 using RadialPrototype.Shared.Ticking;
 using UnityEngine;
 
@@ -11,7 +12,7 @@ namespace RadialPrototype.Game.Audio
     /// Plays the game's sounds from its events. The music loops all the time, dips while pieces are being
     /// swallowed and fades out under the win jingle until the next menu. Each swallowed piece of a combo raises
     /// the swallow pitch; sounds come at most every <see cref="AudioConfig.SwallowInterval"/>. The vortex hums
-    /// while it is dragged during a run.
+    /// while it is dragged during a run. The player's volumes scale everything.
     /// </summary>
     public sealed class AudioPresenter : ITickable, IDisposable
     {
@@ -20,6 +21,8 @@ namespace RadialPrototype.Game.Audio
         private readonly GameSession _session;
         private readonly RunScore _run;
         private readonly IDragInput _input;
+        private readonly IPlayerSettings _settings;
+        private readonly GamePause _pause;
         private float _music;
         private float _loop;
         private float _pitch = 1f;
@@ -28,13 +31,15 @@ namespace RadialPrototype.Game.Audio
         private bool _hasPending;
         private bool _isStarted;
 
-        public AudioPresenter(AudioConfig config, IAudioOutput output, GameSession session, RunScore run, IDragInput input)
+        public AudioPresenter(AudioConfig config, IAudioOutput output, GameSession session, RunScore run, IDragInput input, IPlayerSettings settings, GamePause pause)
         {
             _config = config;
             _output = output;
             _session = session;
             _run = run;
             _input = input;
+            _settings = settings;
+            _pause = pause;
             _session.StateChanged += OnSessionStateChanged;
             _run.Gained += OnGained;
         }
@@ -65,11 +70,20 @@ namespace RadialPrototype.Game.Audio
             bool isCombo = _sinceSwallow <= _config.ComboWindow;
             float music = _session.State is SessionState.Won ? 0f : _config.MusicVolume * (isCombo ? _config.MusicDuck : 1f);
             float loop = _session.State == SessionState.Playing && _input.IsHeld ? _config.LoopVolume : 0f;
-            float step = deltaTime / _config.FadeTime;
+            // The vortex's hum fades out in a pause too, when game time stands still.
+            float step = (_pause.IsPaused ? Time.unscaledDeltaTime : deltaTime) / _config.FadeTime;
             _music = Mathf.MoveTowards(_music, music, step * _config.MusicVolume);
             _loop = Mathf.MoveTowards(_loop, loop, step * _config.LoopVolume);
-            _output.SetVolume(AudioChannel.Music, _music);
-            _output.SetVolume(AudioChannel.Vortex, _loop);
+            _output.SetVolume(AudioChannel.Music, _music * _settings.Music);
+            _output.SetVolume(AudioChannel.Vortex, _loop * _settings.Sfx);
+        }
+
+        /// <summary>
+        /// The tap sound, for the settings window's controls.
+        /// </summary>
+        public void PlayTap()
+        {
+            PlayOnce(_config.Tap, 1f);
         }
 
         public void Dispose()
@@ -99,6 +113,7 @@ namespace RadialPrototype.Game.Audio
                     break;
                 case SessionState.Failed:
                     PlayOnce(_config.Hit, 1f);
+                    PlayOnce(_config.Lose, 1f);
                     break;
             }
         }
@@ -107,7 +122,7 @@ namespace RadialPrototype.Game.Audio
         {
             if (clip != null)
             {
-                _output.PlayOnce(clip, _config.SfxVolume, pitch);
+                _output.PlayOnce(clip, _config.SfxVolume * _settings.Sfx, pitch);
             }
         }
 

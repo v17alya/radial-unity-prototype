@@ -15,6 +15,7 @@ MonoBehaviour:
   _tap: {fileID: 8300000, guid: b958feecb285a413fb1e6ff7a6826cd9, type: 3}
   _swallow: {fileID: 8300000, guid: 2c818e8e9d1574c9192165ccc3359f28, type: 3}
   _hit: {fileID: 8300000, guid: 7f382dd3e45814c109a2310462c94e25, type: 3}
+  _lose: {fileID: 8300000, guid: ba6c0b06c8914b2481f26cd2257f428c, type: 3}
   _win: {fileID: 8300000, guid: 7c5731efd57984a3ea8b1933313d176c, type: 3}
   _vortexLoop: {fileID: 8300000, guid: c77c8b4c304824fa393aa679b4a67630, type: 3}
   _music: {fileID: 8300000, guid: aa4452a9228164f51a04a51ff43779bc, type: 3}
