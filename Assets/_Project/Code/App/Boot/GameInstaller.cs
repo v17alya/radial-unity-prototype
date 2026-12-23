@@ -11,6 +11,7 @@ using RadialPrototype.Game.Playfield;
 using RadialPrototype.Game.Scenery;
 using RadialPrototype.Game.Scoring;
 using RadialPrototype.Game.Session;
+using RadialPrototype.Game.Settings;
 using RadialPrototype.Game.Vortex;
 using RadialPrototype.Shared.Ticking;
 using RadialPrototype.UI.Screens;
@@ -117,24 +118,29 @@ namespace RadialPrototype.App.Boot
             containerBuilder.RegisterType(typeof(VortexAttractor), new[] { typeof(VortexAttractor), typeof(IFixedTickable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(ObstaclePool), new[] { typeof(ObstaclePool) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(PlayerPrefsProgress), new[] { typeof(IPlayerProgress) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(PlayerPrefsSettings), new[] { typeof(IPlayerSettings) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(LevelPlanner), new[] { typeof(LevelPlanner) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(LevelRun), new[] { typeof(LevelRun) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(GameSession), new[] { typeof(GameSession), typeof(ITickable) }, Lifetime.Singleton, Resolution.Eager);
+            containerBuilder.RegisterType(typeof(GamePause), new[] { typeof(GamePause) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(ScoreTotals), new[] { typeof(ScoreTotals) }, Lifetime.Singleton, Resolution.Eager);
             containerBuilder.RegisterType(typeof(BestProgress), new[] { typeof(BestProgress) }, Lifetime.Singleton, Resolution.Eager);
             containerBuilder.RegisterType(typeof(SceneryPresenter), new[] { typeof(ILateTickable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(EffectsPresenter), new[] { typeof(EffectsPresenter) }, Lifetime.Singleton, Resolution.Eager);
 #if UNITY_ANDROID && !UNITY_EDITOR
             containerBuilder.RegisterType(typeof(AndroidHaptics), new[] { typeof(IHaptics) }, Lifetime.Singleton, Resolution.Lazy);
+#elif UNITY_WEBGL && !UNITY_EDITOR
+            containerBuilder.RegisterType(typeof(WebHaptics), new[] { typeof(IHaptics) }, Lifetime.Singleton, Resolution.Lazy);
 #else
             containerBuilder.RegisterType(typeof(SilentHaptics), new[] { typeof(IHaptics) }, Lifetime.Singleton, Resolution.Lazy);
 #endif
-            containerBuilder.RegisterType(typeof(HapticsPresenter), new[] { typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
-            containerBuilder.RegisterType(typeof(AudioPresenter), new[] { typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(HapticsPresenter), new[] { typeof(HapticsPresenter), typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(AudioPresenter), new[] { typeof(AudioPresenter), typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(LaunchSplashRelease), new[] { typeof(ITickable) }, Lifetime.Singleton, Resolution.Lazy);
 
             // Screens read the game after it has ticked.
             containerBuilder.RegisterType(typeof(ScreenRouter), new[] { typeof(ILateTickable) }, Lifetime.Singleton, Resolution.Lazy);
+            containerBuilder.RegisterType(typeof(SettingsPresenter), new[] { typeof(ILateTickable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(HudPresenter), new[] { typeof(ILateTickable) }, Lifetime.Singleton, Resolution.Lazy);
             containerBuilder.RegisterType(typeof(ScorePopups), new[] { typeof(ILateTickable) }, Lifetime.Singleton, Resolution.Lazy);
         }

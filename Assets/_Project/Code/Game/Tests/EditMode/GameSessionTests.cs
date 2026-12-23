@@ -165,6 +165,36 @@ namespace RadialPrototype.Game.Tests
         }
 
         [Test]
+        public void ARestartInTheRunLaunchesTheSameLevelAgain()
+        {
+            _input.Press();
+            _flight.Tick(2f);
+
+            _session.RestartRun();
+            Assert.That(_session.State, Is.EqualTo(SessionState.Switching));
+            _session.Tick(GameSession.SwitchTime);
+
+            Assert.That(_session.State, Is.EqualTo(SessionState.Playing));
+            Assert.That(_restartable.Count, Is.EqualTo(1));
+            Assert.That(_flight.Height, Is.Zero);
+            Assert.That(_level.Number, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void HomeInTheRunOpensTheMenuWithoutALaunch()
+        {
+            _input.Press();
+            _flight.Tick(2f);
+
+            _session.ToMenu();
+            _session.Tick(GameSession.SwitchTime);
+
+            Assert.That(_session.State, Is.EqualTo(SessionState.Ready));
+            Assert.That(_flight.IsFlying, Is.False);
+            Assert.That(_flight.Height, Is.Zero);
+        }
+
+        [Test]
         public void TheBalloonStopsOnTheFinish()
         {
             _input.Press();

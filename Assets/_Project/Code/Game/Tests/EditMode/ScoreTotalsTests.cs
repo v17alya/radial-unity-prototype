@@ -124,6 +124,19 @@ namespace RadialPrototype.Game.Tests
             Assert.That(_totals.Total, Is.EqualTo(0));
         }
 
+        [Test]
+        public void ARunGivenUpKeepsTheBestAndEndsTheStreak()
+        {
+            _input.Press();
+            Swallow(30);
+
+            _session.RestartRun();
+            _session.Tick(GameSession.SwitchTime);
+
+            Assert.That(_progress.Best, Is.EqualTo(130));
+            Assert.That(_totals.Total, Is.Zero);
+        }
+
         private void Swallow(int pieces)
         {
             for (int i = 0; i < pieces; i++)

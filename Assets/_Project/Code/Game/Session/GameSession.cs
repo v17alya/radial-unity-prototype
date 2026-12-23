@@ -68,11 +68,29 @@ namespace RadialPrototype.Game.Session
         }
 
         /// <summary>
-        /// Closes the end screen into the menu instead of the next run; a won level still moves on to the next one.
+        /// Closes the end screen into the menu instead of the next run; a won level still moves on to the next one. A
+        /// run still going is given up.
         /// </summary>
         public void ToMenu()
         {
+            if (State == SessionState.Playing)
+            {
+                GiveUp(true);
+                return;
+            }
+
             CloseEndScreen(true);
+        }
+
+        /// <summary>
+        /// Gives up the run and starts the level again at once.
+        /// </summary>
+        public void RestartRun()
+        {
+            if (State == SessionState.Playing)
+            {
+                GiveUp(false);
+            }
         }
 
         public void Dispose()
@@ -90,6 +108,15 @@ namespace RadialPrototype.Game.Session
             }
 
             CloseEndScreen(false);
+        }
+
+        // Straight to the closed screen, with no end screen in between.
+        private void GiveUp(bool toMenu)
+        {
+            _flight.Stop();
+            _toNextLevel = false;
+            _toMenu = toMenu;
+            End(SessionState.Switching);
         }
 
         private void CloseEndScreen(bool toMenu)

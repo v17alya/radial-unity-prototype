@@ -21,6 +21,7 @@ namespace RadialPrototype.Game.Tests
         private GameSession _session = null!;
         private HapticsPresenter _presenter = null!;
         private HapticsConfig _config = null!;
+        private FakeSettings _settings = null!;
 
         [SetUp]
         public void SetUp()
@@ -42,7 +43,8 @@ namespace RadialPrototype.Game.Tests
             _config = ScriptableObject.CreateInstance<HapticsConfig>();
             _created.Add(_config);
             _session = new GameSession(_input, flight, _contact, level, new List<IRestartable> { flight, _run });
-            _presenter = new HapticsPresenter(_session, _run, _haptics, _config);
+            _settings = new FakeSettings();
+            _presenter = new HapticsPresenter(_session, _run, _haptics, _config, _settings);
         }
 
         [TearDown]
@@ -64,6 +66,17 @@ namespace RadialPrototype.Game.Tests
             _session.Tick(0.02f);
 
             Assert.That(_haptics.Played, Is.EqualTo(new[] { HapticPattern.Tap, HapticPattern.Failure }));
+        }
+
+        [Test]
+        public void NothingVibratesWhenThePlayerTurnedItOff()
+        {
+            _settings.IsVibrationOn = false;
+
+            _input.Press();
+            _contact.Touch();
+
+            Assert.That(_haptics.Played, Is.Empty);
         }
 
         [Test]

@@ -21,6 +21,10 @@ namespace RadialPrototype.Game.Audio
         private AudioClip? _hit;
 
         [SerializeField]
+        [Tooltip("The jingle of a lost run, played with the hit.")]
+        private AudioClip? _lose;
+
+        [SerializeField]
         [Tooltip("Plays when the balloon reaches the finish.")]
         private AudioClip? _win;
 
@@ -82,6 +86,8 @@ namespace RadialPrototype.Game.Audio
         public AudioClip? Swallow => _swallow;
 
         public AudioClip? Hit => _hit;
+
+        public AudioClip? Lose => _lose;
 
         public AudioClip? Win => _win;
 
