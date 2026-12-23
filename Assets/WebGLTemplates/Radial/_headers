@@ -1,0 +1,18 @@
+# Cloudflare Pages headers for the Brotli-compressed Unity build (file names are content hashes).
+/Build/*.wasm.br
+  Content-Encoding: br
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=31536000, immutable
+
+/Build/*.framework.js.br
+  Content-Encoding: br
+  Content-Type: application/javascript
+  Cache-Control: public, max-age=31536000, immutable
+
+/Build/*.data.br
+  Content-Encoding: br
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=31536000, immutable
+
+/Build/*.loader.js
+  Cache-Control: public, max-age=31536000, immutable

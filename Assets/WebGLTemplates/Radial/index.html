@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#4a8583">
+  <meta name="description" content="Radial: a mobile arcade prototype made with Unity.">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <link rel="icon" type="image/png" href="TemplateData/icon.png">
+  <link rel="apple-touch-icon" href="TemplateData/icon.png">
+  <link rel="preload" href="TemplateData/fonts/Montserrat-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="TemplateData/vortex.png" as="image">
+  <link rel="stylesheet" href="TemplateData/style.css">
+#if SHOW_DIAGNOSTICS
+  <link rel="stylesheet" href="<<<TemplateData/diagnostics.css>>>">
+  <script src="<<<TemplateData/diagnostics.js>>>"></script>
+#endif
+</head>
+<body>
+  <aside id="info" class="desk-only">
+    <div class="frame">
+      <img class="i-vortex spin" src="TemplateData/vortex.png" alt="">
+      <div class="i-title">RADIAL</div>
+      <div class="i-kind">MOBILE ARCADE PROTOTYPE</div>
+      <div class="i-how">DRAG TO STEER THE VORTEX</div>
+      <div class="i-goal1">SWALLOW THE OBSTACLES</div>
+      <div class="i-goal2">AND KEEP THE BALLOON SAFE</div>
+      <div class="i-best">BEST ON A PHONE</div>
+      <div id="qr" class="i-qr"></div>
+    </div>
+  </aside>
+
+  <div id="stage">
+    <div id="screen">
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+      <div id="loader" class="backdrop">
+        <div class="frame">
+          <img class="l-vortex spin" src="TemplateData/vortex.png" alt="">
+          <div class="l-title">RADIAL</div>
+          <div class="l-bar"><div id="loader-fill"></div></div>
+          <div id="loader-text" class="l-text">LOADING 0%</div>
+        </div>
+      </div>
+    </div>
+    <button id="fullscreen" class="desk-only" type="button" aria-label="Full screen">
+      <svg width="48" height="48" viewBox="-24 -24 48 48" aria-hidden="true"><path d="M-10 -4 V-10 H-4 M4 -10 H10 V-4 M10 4 V10 H4 M-4 10 H-10 V4"/></svg>
+    </button>
+  </div>
+
+  <div id="credits" class="desk-only">MADE WITH UNITY</div>
+
+  <div id="rotate" class="backdrop" aria-live="polite">
+    <div class="frame">
+      <svg class="r-icon" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+        <g transform="translate(195 380)">
+          <g transform="rotate(-90)"><rect x="-30" y="-56" width="60" height="112" rx="12" fill="none" stroke="#fff" stroke-width="3"/></g>
+          <path d="M-60 -70 A 80 80 0 0 1 60 -70" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+          <path d="M60 -70 l-12 -2 l7 10 z" fill="#fff" fill-opacity=".7"/>
+        </g>
+      </svg>
+      <div class="r-title">ROTATE YOUR PHONE</div>
+      <div class="r-sub">THE GAME PLAYS IN PORTRAIT</div>
+    </div>
+  </div>
+
+  <script>
+    window.RADIAL_BUILD = {
+      loaderUrl: "Build/{{{ LOADER_FILENAME }}}",
+      diagnostics: false,
+      config: {
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_THREADS
+        workerUrl: "Build/{{{ WORKER_FILENAME }}}",
+#endif
+#if USE_WASM
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+        symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}}
+      }
+    };
+#if SHOW_DIAGNOSTICS
+    window.RADIAL_BUILD.diagnostics = true;
+#endif
+  </script>
+  <script src="TemplateData/qrcode.js"></script>
+  <script src="TemplateData/loader.js"></script>
+</body>
+</html>
