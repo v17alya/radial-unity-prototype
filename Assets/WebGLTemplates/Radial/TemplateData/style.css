@@ -68,9 +68,10 @@ html, body {
 .l-title  { top: 402px; font-size: 40px; letter-spacing: 8px; text-indent: 8px; }
 .backdrop > .frame > .l-bar { left: 85px; top: 476px; width: 220px; height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; }
 #loader-fill { height: 100%; border-radius: 3px; background: #fff; transform: translateX(-100%); }
-/* The last stretch is a transform, so it moves on while the engine keeps the main thread busy. */
-#loader-fill.starting { transition: transform 6s cubic-bezier(.1, .6, .3, 1); transform: translateX(-2%) !important; }
-.l-text   { top: 500px; font-size: 13px; letter-spacing: 2px; text-indent: 2px; }
+.l-text   { top: 500px; font-size: 13px; letter-spacing: 2px; text-indent: 2px; line-height: 16px; }
+.l-window { height: 16px; overflow: hidden; }
+/* Lines twice as tall as the window: the next number never peeks in. */
+.l-strip  { margin-top: -8px; line-height: 32px; will-change: transform; }
 .l-text.error { color: #8c1d1d; white-space: normal; padding: 0 24px; line-height: 1.5; }
 
 #rotate { position: fixed; z-index: 10; display: none; }
