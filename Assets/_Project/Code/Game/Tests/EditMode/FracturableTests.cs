@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using NUnit.Framework;
 using RadialPrototype.Game.Fracture;
 using RadialPrototype.Game.Playfield;
@@ -36,7 +37,7 @@ namespace RadialPrototype.Game.Tests
                 _colliders[i] = piece.AddComponent<BoxCollider>();
             }
 
-            _fracturable.SetBakedPieces(new Renderer[] { _whole }, filters, _renderers, _colliders);
+            _fracturable.SetBakedPieces(new Renderer[] { _whole }, filters, _renderers, _colliders, 0.5f);
             _fracturable.Restore();
         }
 
@@ -135,6 +136,92 @@ namespace RadialPrototype.Game.Tests
             Assert.That(piece.localRotation, Is.EqualTo(Quaternion.identity));
             Assert.That(piece.gameObject.layer, Is.EqualTo(GameLayers.Obstacle));
             Assert.That(_fracturable.IsDetached(2), Is.False);
+        }
+
+        [Test]
+        public void ACutThroughObstacleGivesUpItsLonePieces()
+        {
+            var alone = new List<int>();
+            _fracturable.Capture(1);
+
+            _fracturable.SplitChunks(alone);
+
+            Assert.That(alone, Has.Count.EqualTo(1));
+        }
+
+        [Test]
+        public void AnObstacleInOnePieceDoesNotSplit()
+        {
+            var alone = new List<int>();
+            _fracturable.Capture(0);
+
+            _fracturable.SplitChunks(alone);
+
+            Assert.That(alone, Is.Empty);
+            Assert.That(_colliders[1].transform.parent, Is.EqualTo(_root.transform));
+        }
+
+        [Test]
+        public void AChunkMovesOnItsOwnAndARestoreBringsItHome()
+        {
+            var alone = new List<int>();
+            var level = new GameObject("Level");
+            _root.transform.SetParent(level.transform, false);
+            var extra = new List<BoxCollider>(_colliders);
+            var filters = new List<MeshFilter>();
+            var renderers = new List<MeshRenderer>(_renderers);
+            for (int i = 3; i < 5; i++)
+            {
+                GameObject piece = Object.Instantiate(_colliders[0].gameObject, _root.transform);
+                piece.transform.localPosition = new Vector3(i * 0.5f, 0f, 0f);
+                extra.Add(piece.GetComponent<BoxCollider>());
+                renderers.Add(piece.GetComponent<MeshRenderer>());
+            }
+
+            foreach (BoxCollider collider in extra)
+            {
+                filters.Add(collider.GetComponent<MeshFilter>());
+            }
+
+            _fracturable.SetBakedPieces(new Renderer[] { _whole }, filters.ToArray(), renderers.ToArray(), extra.ToArray(), 0.5f);
+            _fracturable.Restore();
+            _fracturable.Capture(2);
+
+            _fracturable.SplitChunks(alone);
+            Transform chunk = extra[4].transform.parent;
+
+            Assert.That(alone, Is.Empty);
+            Assert.That(chunk, Is.Not.EqualTo(_root.transform));
+            Assert.That(extra[3].transform.parent, Is.EqualTo(chunk));
+            Assert.That(chunk.GetComponent<Rigidbody>().useGravity, Is.False);
+            Assert.That(extra[0].transform.parent, Is.EqualTo(_root.transform));
+
+            chunk.position += Vector3.up;
+            _fracturable.Restore();
+
+            Assert.That(chunk.gameObject.activeSelf, Is.False);
+            Assert.That(extra[4].transform.parent, Is.EqualTo(_root.transform));
+            Assert.That(extra[4].transform.localPosition, Is.EqualTo(new Vector3(2f, 0f, 0f)));
+
+            _root.transform.SetParent(null, false);
+            Object.DestroyImmediate(level);
+        }
+
+        [Test]
+        public void APieceThatLeftWithAChunkStillHasItsOwner()
+        {
+            var owners = new PieceOwners();
+            owners.TryGet(_colliders[0], out _);
+            var chunk = new GameObject("Chunk");
+            _colliders[2].transform.SetParent(chunk.transform, true);
+
+            bool isFound = owners.TryGet(_colliders[2], out Fracturable? owner);
+
+            Assert.That(isFound, Is.True);
+            Assert.That(owner, Is.EqualTo(_fracturable));
+
+            _colliders[2].transform.SetParent(null, true);
+            Object.DestroyImmediate(chunk);
         }
     }
 }

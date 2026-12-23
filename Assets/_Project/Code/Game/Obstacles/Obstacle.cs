@@ -7,9 +7,9 @@ using UnityEngine;
 namespace RadialPrototype.Game.Obstacles
 {
     /// <summary>
-    /// Anything the balloon must not touch. It remembers where it was placed so a retry puts it back, and moves
-    /// by its behaviours through a kinematic body, so it pushes falling obstacles instead of passing through
-    /// them. A falling obstacle (a dynamic body) ignores behaviours: physics moves it.
+    /// Anything the balloon must not touch. It remembers where it was placed so a retry puts it back. With
+    /// behaviours it moves by them through a kinematic body, so it pushes free obstacles instead of passing
+    /// through them. One the vortex can eat and nothing moves floats free: the vortex and other obstacles push it.
     /// </summary>
     [AddComponentMenu(GameMenus.Root + "Obstacle")]
     public sealed class Obstacle : MonoBehaviour
@@ -27,9 +27,9 @@ namespace RadialPrototype.Game.Obstacles
         private bool _mirrored;
 
         /// <summary>
-        /// True when the obstacle has behaviours and nothing else moves it.
+        /// True when behaviours move the obstacle.
         /// </summary>
-        public bool IsMoving => _behaviours.Count > 0 && (_body == null || _body.isKinematic);
+        public bool IsMoving => _behaviours.Count > 0;
 
         internal IReadOnlyList<ObstacleBehaviour> Behaviours => _behaviours;
 
@@ -43,6 +43,7 @@ namespace RadialPrototype.Game.Obstacles
             _behaviours.AddRange(behaviours);
             _mirrored = mirrored;
             Prepare();
+            SetUpBody();
             _placedPosition = position;
             _placedRotation = rotation;
             Restart(0f);
@@ -141,11 +142,25 @@ namespace RadialPrototype.Game.Obstacles
                 _placedRotation = transform.rotation;
                 TryGetComponent(out _fracturable);
                 TryGetComponent(out _body);
+                SetUpBody();
             }
+        }
 
-            if (_behaviours.Count > 0 && _body == null)
+        // A pooled obstacle comes back with other behaviours, so its body is set up on every placement.
+        private void SetUpBody()
+        {
+            bool isFree = !IsMoving && _fracturable != null;
+            if (_body == null && (IsMoving || isFree))
             {
                 _body = gameObject.AddComponent<Rigidbody>();
+            }
+
+            if (isFree)
+            {
+                _fracturable!.SetUpFreeBody(_body!);
+            }
+            else if (_body != null)
+            {
                 _body.isKinematic = true;
                 _body.interpolation = RigidbodyInterpolation.Interpolate;
             }

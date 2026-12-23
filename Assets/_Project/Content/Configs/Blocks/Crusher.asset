@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Crusher
   m_EditorClassIdentifier: RadialPrototype.Game::RadialPrototype.Game.Levels.BlockConfig
   _difficulty: 2
-  _length: 20.5
+  _length: 22.9
   _mirrorable: 1
   _placements:
   - _obstacle: {fileID: 11400000, guid: 777188b819a9e4129901fc2565f06f73, type: 2}
@@ -49,29 +49,113 @@ MonoBehaviour:
     _behaviours:
     - rid: 1517075755693768995
   - _obstacle: {fileID: 11400000, guid: 066e58009c9944c1fa0a678a700e6e3e, type: 2}
-    _position: {x: 0, y: 13.39}
+    _position: {x: 0, y: 14.3}
     _angle: 0
     _behaviours:
     - rid: 1517075755693768996
   - _obstacle: {fileID: 11400000, guid: 777188b819a9e4129901fc2565f06f73, type: 2}
-    _position: {x: -2.4, y: 16.59}
+    _position: {x: -2.4, y: 18.99}
     _angle: 0
     _behaviours: []
   - _obstacle: {fileID: 11400000, guid: 777188b819a9e4129901fc2565f06f73, type: 2}
-    _position: {x: 2.4, y: 16.59}
+    _position: {x: 2.4, y: 18.99}
     _angle: 0
     _behaviours: []
   - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
-    _position: {x: 0, y: 16.09}
+    _position: {x: 0, y: 18.49}
     _angle: 0
     _behaviours:
     - rid: 1517075755693768997
   - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
-    _position: {x: 0, y: 18.69}
+    _position: {x: 0, y: 21.09}
     _angle: 0
     _behaviours: []
   - _obstacle: {fileID: 11400000, guid: b89b7017cea87401c864ca3c06550f6f, type: 2}
-    _position: {x: 0.6, y: 19.01}
+    _position: {x: 0.6, y: 21.41}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -3, y: 4.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -2, y: 4.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -1, y: 4.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 0, y: 4.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 1, y: 4.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 2, y: 4.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 3, y: 4.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: bd214ece9f71a43e09f382e370b4cab2, type: 2}
+    _position: {x: -2.6, y: 7}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: bd214ece9f71a43e09f382e370b4cab2, type: 2}
+    _position: {x: 2.6, y: 7}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -3.5, y: 12.5}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -3.5, y: 13.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -3.5, y: 14.3}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -2.8, y: 12.5}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -2.8, y: 13.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -2.8, y: 14.3}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 2.8, y: 12.5}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 2.8, y: 13.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 2.8, y: 14.3}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 3.5, y: 12.5}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 3.5, y: 13.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 3.5, y: 14.3}
     _angle: 0
     _behaviours: []
   references:

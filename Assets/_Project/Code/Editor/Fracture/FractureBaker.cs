@@ -160,7 +160,7 @@ namespace RadialPrototype.Editor.Fracture
 
             SaveMeshes(meshes, meshAssetPath);
             Undo.RecordObject(fracturable, "Bake Fracture");
-            fracturable.SetBakedPieces(wholeRenderers.ToArray(), filters.ToArray(), renderers.ToArray(), colliders.ToArray());
+            fracturable.SetBakedPieces(wholeRenderers.ToArray(), filters.ToArray(), renderers.ToArray(), colliders.ToArray(), cell);
             EditorUtility.SetDirty(fracturable);
             return filters.Count;
         }

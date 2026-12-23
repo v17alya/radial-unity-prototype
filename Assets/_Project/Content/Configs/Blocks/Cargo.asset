@@ -58,12 +58,56 @@ MonoBehaviour:
     _position: {x: 0, y: 14.72}
     _angle: 0
     _behaviours: []
-  - _obstacle: {fileID: 11400000, guid: 34813a01c13ca4b2394ee24dac25f884, type: 2}
-    _position: {x: -1.2, y: 16.4}
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -3, y: 4.8}
     _angle: 0
     _behaviours: []
-  - _obstacle: {fileID: 11400000, guid: 34813a01c13ca4b2394ee24dac25f884, type: 2}
-    _position: {x: 1.2, y: 16.4}
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -2, y: 4.8}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -1, y: 4.8}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 0, y: 4.8}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 1, y: 4.8}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 2, y: 4.8}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 3, y: 4.8}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: 0, y: 9.9}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: 0, y: 11.1}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: b6bfcc9facd874a1f8da80b6ffe8766a, type: 2}
+    _position: {x: -3.5, y: 10.5}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: b6bfcc9facd874a1f8da80b6ffe8766a, type: 2}
+    _position: {x: 3.5, y: 10.5}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: b6bfcc9facd874a1f8da80b6ffe8766a, type: 2}
+    _position: {x: -1.9, y: 16.9}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: b6bfcc9facd874a1f8da80b6ffe8766a, type: 2}
+    _position: {x: 1.9, y: 16.9}
     _angle: 0
     _behaviours: []
   references:

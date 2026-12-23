@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using RadialPrototype.Game.Fracture;
 using RadialPrototype.Game.Obstacles;
 using UnityEngine;
 
@@ -47,14 +48,30 @@ namespace RadialPrototype.Game.Tests
         }
 
         [Test]
-        public void ALooseObstacleIgnoresBehaviours()
+        public void AnEdibleObstacleFloatsFreeUntilSomethingMovesIt()
         {
-            _root.AddComponent<Rigidbody>();
+            _root.AddComponent<Fracturable>();
             Obstacle obstacle = _root.AddComponent<Obstacle>();
+
+            obstacle.Place(s_placed, s_placedRotation, new ObstacleBehaviour[0], false);
+            Rigidbody body = _root.GetComponent<Rigidbody>();
+
+            Assert.That(body.isKinematic, Is.False);
+            Assert.That(body.useGravity, Is.False);
 
             obstacle.Place(s_placed, s_placedRotation, new ObstacleBehaviour[] { new Rotate() }, false);
 
-            Assert.That(obstacle.IsMoving, Is.False);
+            Assert.That(body.isKinematic, Is.True);
+        }
+
+        [Test]
+        public void ADarkObstacleStandsStill()
+        {
+            Obstacle obstacle = _root.AddComponent<Obstacle>();
+
+            obstacle.Place(s_placed, s_placedRotation, new ObstacleBehaviour[0], false);
+
+            Assert.That(_root.TryGetComponent(out Rigidbody _), Is.False);
         }
 
         [Test]

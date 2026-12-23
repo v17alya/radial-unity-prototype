@@ -41,6 +41,11 @@ namespace RadialPrototype.Game.Vortex
         }
 
         /// <summary>
+        /// False from a restart until the next tick, while <see cref="WorldPosition"/> is still the last run's.
+        /// </summary>
+        public bool IsPlaced => _isPlaced;
+
+        /// <summary>
         /// The vortex's centre in the world, as of this frame's tick.
         /// </summary>
         public Vector3 WorldPosition { get; private set; }
@@ -51,7 +56,7 @@ namespace RadialPrototype.Game.Vortex
         public Vector3 Velocity { get; private set; }
 
         /// <summary>
-        /// The vortex's strength this frame, from the config's minimum to 1; it falls while the vortex moves fast.
+        /// The vortex's strength this frame, up to 1; it scales everything the vortex reaches.
         /// </summary>
         public float Power => _power.Value;
 

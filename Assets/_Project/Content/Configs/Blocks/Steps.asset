@@ -36,6 +36,98 @@ MonoBehaviour:
     _position: {x: 0.6, y: 13.5}
     _angle: 0
     _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -3, y: 0.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -2, y: 0.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -1, y: 0.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 0, y: 0.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 1, y: 0.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 2, y: 0.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 3, y: 0.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -3, y: 6.1}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -2, y: 6.1}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -1, y: 6.1}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 0, y: 6.1}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 1, y: 6.1}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 2, y: 6.1}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 3, y: 6.1}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: bd214ece9f71a43e09f382e370b4cab2, type: 2}
+    _position: {x: -2.2, y: 7.9}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: bd214ece9f71a43e09f382e370b4cab2, type: 2}
+    _position: {x: 2.2, y: 7.9}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: -3, y: 12.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: -2, y: 12.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: -1, y: 12.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: 0, y: 12.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: 1, y: 12.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: 2, y: 12.4}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: 3, y: 12.4}
+    _angle: 0
+    _behaviours: []
   references:
     version: 2
     RefIds: []

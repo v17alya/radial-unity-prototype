@@ -44,19 +44,48 @@ namespace RadialPrototype.Game.Vortex
 
         [SerializeField]
         [Min(0f)]
-        [Tooltip("How fast a broken-off piece slides in at the core's edge, world units per second. It fades to zero at the pull radius.")]
-        private float _suckSpeed = 5f;
+        [Tooltip("How hard broken-off pieces are pulled in at the core's edge, units/s². It weakens towards the pull radius.")]
+        private float _pullAcceleration = 90f;
 
         [SerializeField]
         [Min(0f)]
-        [Tooltip("How fast a broken-off piece reaches its slide speed, or loses it once the vortex has left, m/s².")]
-        private float _suckResponse = 40f;
+        [Tooltip("The fastest a broken-off piece flies, world units per second.")]
+        private float _maxPieceSpeed = 14f;
+
+        [SerializeField]
+        [Min(0f)]
+        [Tooltip("How fast a pulled piece loses its sideways speed, 1/s. Higher flies straighter in; lower circles the vortex.")]
+        private float _swirlDamping = 10f;
+
+        [SerializeField]
+        [Min(0f)]
+        [Tooltip("The speed a piece the vortex left behind quickly slows to and drifts on at, world units per second.")]
+        private float _driftSpeed = 1.5f;
+
+        [SerializeField]
+        [Min(0f)]
+        [Tooltip("How fast a drifting piece slows down, 1/s. Lower drifts farther.")]
+        private float _driftDamping = 1.2f;
+
+        [SerializeField]
+        [Min(0f)]
+        [Tooltip("Free obstacles inside this circle are drawn to the vortex as a whole, world units.")]
+        private float _bodyPullRadius = 2f;
+
+        [SerializeField]
+        [Min(0f)]
+        [Tooltip("How hard a free obstacle is drawn in where it is closest, units/s². 0 leaves whole obstacles alone.")]
+        private float _bodyPullAcceleration = 7f;
 
         [SerializeField]
         [Tooltip("Spin given to broken-off pieces near the core, degrees per second. Positive turns counter-clockwise.")]
         private float _spinSpeed = 360f;
 
         [Header("Power")]
+        [SerializeField]
+        [Tooltip("Makes a vortex swept fast weaker and smaller until it slows down. Off: always at full power, and the rest of this section does nothing.")]
+        private bool _weakensWhenFast;
+
         [SerializeField]
         [Min(0f)]
         [Tooltip("At or below this speed against the balloon the vortex works at full power, world units per second.")]
@@ -86,7 +115,7 @@ namespace RadialPrototype.Game.Vortex
         [SerializeField]
         [Min(0.05f)]
         [Tooltip("How long a swallowed piece takes to spiral down the funnel, seconds.")]
-        private float _swallowDuration = 0.45f;
+        private float _swallowDuration = 0.22f;
 
         [SerializeField]
         [Min(0.1f)]
@@ -100,7 +129,7 @@ namespace RadialPrototype.Game.Vortex
 
         [SerializeField]
         [Tooltip("Turns a swallowed piece makes around the centre on its way down.")]
-        private float _swallowTurns = 1.25f;
+        private float _swallowTurns = 0.35f;
 
         [SerializeField]
         [Min(16)]
@@ -121,13 +150,25 @@ namespace RadialPrototype.Game.Vortex
 
         public float PullRadius => _pullRadius;
 
-        public float SuckSpeed => _suckSpeed;
+        public float PullAcceleration => _pullAcceleration;
 
-        public float SuckResponse => _suckResponse;
+        public float MaxPieceSpeed => _maxPieceSpeed;
+
+        public float SwirlDamping => _swirlDamping;
+
+        public float DriftSpeed => _driftSpeed;
+
+        public float DriftDamping => _driftDamping;
+
+        public float BodyPullRadius => _bodyPullRadius;
+
+        public float BodyPullAcceleration => _bodyPullAcceleration;
 
         public float SpinSpeed => _spinSpeed;
 
         public float SwallowDuration => _swallowDuration;
+
+        public bool WeakensWhenFast => _weakensWhenFast;
 
         public float FullPowerSpeed => _fullPowerSpeed;
 
@@ -146,5 +187,10 @@ namespace RadialPrototype.Game.Vortex
         public float SwallowTurns => _swallowTurns;
 
         public int MaxSwallowed => _maxSwallowed;
+
+        internal void SetWeakensWhenFast(bool weakens)
+        {
+            _weakensWhenFast = weakens;
+        }
     }
 }

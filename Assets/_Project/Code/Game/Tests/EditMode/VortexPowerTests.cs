@@ -13,6 +13,7 @@ namespace RadialPrototype.Game.Tests
         public void SetUp()
         {
             _config = ScriptableObject.CreateInstance<VortexConfig>();
+            _config.SetWeakensWhenFast(true);
             _power = new VortexPower(_config);
         }
 
@@ -20,6 +21,16 @@ namespace RadialPrototype.Game.Tests
         public void TearDown()
         {
             Object.DestroyImmediate(_config);
+        }
+
+        [Test]
+        public void ByDefaultAFastVortexKeepsFullPower()
+        {
+            _config.SetWeakensWhenFast(false);
+
+            Run(_config.NoPowerSpeed * 2f, 5f);
+
+            Assert.That(_power.Value, Is.EqualTo(1f));
         }
 
         [Test]

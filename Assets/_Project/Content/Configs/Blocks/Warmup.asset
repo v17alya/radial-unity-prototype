@@ -16,25 +16,113 @@ MonoBehaviour:
   _length: 17
   _mirrorable: 1
   _placements:
-  - _obstacle: {fileID: 11400000, guid: 066e58009c9944c1fa0a678a700e6e3e, type: 2}
-    _position: {x: -1.2, y: 1.8}
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -3, y: 1.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -2, y: 1.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -1, y: 1.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 0, y: 1.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 1, y: 1.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 2, y: 1.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 3, y: 1.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: bd214ece9f71a43e09f382e370b4cab2, type: 2}
+    _position: {x: -1.3, y: 3.6}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: bd214ece9f71a43e09f382e370b4cab2, type: 2}
+    _position: {x: 1.3, y: 3.6}
     _angle: 0
     _behaviours: []
   - _obstacle: {fileID: 11400000, guid: 34813a01c13ca4b2394ee24dac25f884, type: 2}
-    _position: {x: 1.4, y: 4.8}
+    _position: {x: -1.6, y: 6.6}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: 34813a01c13ca4b2394ee24dac25f884, type: 2}
+    _position: {x: 1.6, y: 6.6}
     _angle: 0
     _behaviours: []
   - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
-    _position: {x: 0, y: 7.8}
-    _angle: 15
+    _position: {x: 0, y: 8.6}
+    _angle: 0
     _behaviours: []
   - _obstacle: {fileID: 11400000, guid: 066e58009c9944c1fa0a678a700e6e3e, type: 2}
-    _position: {x: 1, y: 10.8}
+    _position: {x: 0, y: 10.8}
     _angle: 180
     _behaviours: []
-  - _obstacle: {fileID: 11400000, guid: 53f324cddaf2247d7ac37ca6ad56f34e, type: 2}
-    _position: {x: -0.8, y: 13.8}
-    _angle: -20
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: -3, y: 13.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: -2, y: 13.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: -1, y: 13.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: 0, y: 13.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: 1, y: 13.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: 2, y: 13.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: eb67df2b7f27d46bba04e904de311eeb, type: 2}
+    _position: {x: 3, y: 13.2}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -3, y: 14.6}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -2, y: 14.6}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: -1, y: 14.6}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 0, y: 14.6}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 1, y: 14.6}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 2, y: 14.6}
+    _angle: 0
+    _behaviours: []
+  - _obstacle: {fileID: 11400000, guid: ba79dab2d0c384c0c9df23a7a64aa9db, type: 2}
+    _position: {x: 3, y: 14.6}
+    _angle: 0
     _behaviours: []
   references:
     version: 2

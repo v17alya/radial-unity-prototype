@@ -33,7 +33,7 @@ namespace RadialPrototype.Game.Tests
         public void APieceInThePullDriftsTowardsTheVortex()
         {
             _piece.transform.position = new Vector3(_config.DetachRadius, 0f, 0f);
-            _loose.Add(_piece.transform, _collider);
+            _loose.Add(_piece.transform, _collider, Vector3.zero);
 
             Run(Vector3.zero, 1f, 10);
 
@@ -44,7 +44,7 @@ namespace RadialPrototype.Game.Tests
         public void APieceOutsideThePullStaysPut()
         {
             _piece.transform.position = new Vector3(_config.PullRadius + 1f, 0f, 0f);
-            _loose.Add(_piece.transform, _collider);
+            _loose.Add(_piece.transform, _collider, Vector3.zero);
 
             Run(Vector3.zero, 1f, 10);
 
@@ -52,25 +52,39 @@ namespace RadialPrototype.Game.Tests
         }
 
         [Test]
-        public void APieceLeftBehindStopsWithinAShortWay()
+        public void ThePullSpeedsAPieceUp()
         {
             _piece.transform.position = new Vector3(_config.DetachRadius, 0f, 0f);
-            _loose.Add(_piece.transform, _collider);
-            Run(Vector3.zero, 1f, 5);
+            _loose.Add(_piece.transform, _collider, Vector3.zero);
+
+            Run(Vector3.zero, 1f, 1);
+            float first = _config.DetachRadius - _piece.transform.position.x;
+            float before = _piece.transform.position.x;
+            Run(Vector3.zero, 1f, 1);
+
+            Assert.That(before - _piece.transform.position.x, Is.GreaterThan(first));
+        }
+
+        [Test]
+        public void APieceLeftBehindDriftsOnAndSettles()
+        {
+            _piece.transform.position = new Vector3(_config.DetachRadius, 0f, 0f);
+            _loose.Add(_piece.transform, _collider, Vector3.zero);
+            Run(Vector3.zero, 1f, 3);
             Vector3 left = _piece.transform.position;
 
-            Run(Vector3.zero, 0f, 50);
+            Run(Vector3.zero, 0f, 500);
             Vector3 rest = _piece.transform.position;
             Run(Vector3.zero, 0f, 10);
 
-            Assert.That(Vector3.Distance(rest, left), Is.LessThan(0.3f));
-            Assert.That(_piece.transform.position, Is.EqualTo(rest));
+            Assert.That(Vector3.Distance(rest, left), Is.InRange(0.1f, 2.5f));
+            Assert.That(Vector3.Distance(_piece.transform.position, rest), Is.LessThan(1e-3f));
         }
 
         [Test]
         public void ASwallowedPieceLeavesTheList()
         {
-            _loose.Add(_piece.transform, _collider);
+            _loose.Add(_piece.transform, _collider, Vector3.zero);
             _collider.enabled = false;
 
             Run(Vector3.zero, 1f, 1);

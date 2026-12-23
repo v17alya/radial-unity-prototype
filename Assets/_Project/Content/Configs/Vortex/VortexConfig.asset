@@ -21,19 +21,25 @@ MonoBehaviour:
     width: 0.88
     height: 0.62
   _viewportStart: {x: 0.5, y: 0.62}
-  _coreRadius: 0.62246186
-  _detachRadius: 0.8421543
-  _pullRadius: 1.3181546
-  _suckSpeed: 5
-  _suckResponse: 40
+  _coreRadius: 0.74
+  _detachRadius: 0.9
+  _pullRadius: 1.5
+  _pullAcceleration: 90
+  _maxPieceSpeed: 14
+  _swirlDamping: 10
+  _driftSpeed: 1.5
+  _driftDamping: 1.2
+  _bodyPullRadius: 2
+  _bodyPullAcceleration: 7
   _spinSpeed: 360
+  _weakensWhenFast: 0
   _fullPowerSpeed: 6
   _noPowerSpeed: 20
   _minPower: 0.25
   _powerDropRate: 6
   _powerRecoverRate: 0.8
-  _swallowDuration: 0.45
+  _swallowDuration: 0.22
   _funnelRadius: 0.8787698
   _funnelDepth: 1.8307701
-  _swallowTurns: 1.25
+  _swallowTurns: 0.35
   _maxSwallowed: 1024
