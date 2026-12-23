@@ -25,6 +25,7 @@
   var unity = null;
   var paused = false;
   var starting = null;                  // the start's running animations
+  var failed = false;                   // an error is on the loader and stays there
   var gameReady = false;                // the game has drawn its first frames
 
   var params = new URLSearchParams(location.search);
@@ -125,7 +126,7 @@
   }
 
   function setProgress(p) {
-    if (starting) return;
+    if (starting || failed) return;
     // The engine reports 0.9 when everything is downloaded.
     var pct = Math.round(Math.max(0, Math.min(1, p / 0.9)) * DOWNLOAD_SHARE);
     loaderFill.style.transform = "translateX(" + (pct - 100) + "%)";
@@ -163,6 +164,8 @@
   }
 
   function showError(message) {
+    failed = true;
+    if (starting) starting.forEach(function (animation) { animation.pause(); });
     loaderText.textContent = "FAILED TO LOAD. " + String(message).toUpperCase();
     loaderText.classList.add("error");
     loader.hidden = false;
@@ -173,6 +176,7 @@
   // Fades the loader out, then takes it out of the layout and the accessibility tree,
   // so a screen reader doesn't read "LOADING 100%" over the game.
   function hideLoader() {
+    if (failed) return;
     var removed = false;
     function remove() {
       if (removed || !loader.classList.contains("done")) return;
@@ -188,7 +192,7 @@
   // The engine is up well before the game's first frame: the scene and the level are still being built, and the
   // canvas is blank until then. The loader covers it until the game has drawn.
   function onGameReady() {
-    if (gameReady) return;
+    if (gameReady || failed) return;
     gameReady = true;
     finishProgress();
     setTimeout(hideLoader, FINISH_TIME);
